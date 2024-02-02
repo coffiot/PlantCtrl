@@ -5,8 +5,8 @@ interface PlantConfig {
   tank_allow_pumping_if_sensor_error: boolean,
   tank_useable_ml: number,
   tank_warn_percent: number,
-  tank_empty_mv: number,
-  tank_full_mv: number,
+  tank_empty_percent: number,
+  tank_full_percent: number,
   night_lamp_hour_start: number,
   night_lamp_hour_end: number,
   night_lamp_only_when_dark: boolean,
@@ -46,10 +46,10 @@ let fromWrapper = (() => {
 
   let tank_useable_ml = document.getElementById("tank_useable_ml") as HTMLInputElement;
   tank_useable_ml.onchange = updateJson
-  let tank_empty_mv = document.getElementById("tank_empty_mv") as HTMLInputElement;
-  tank_empty_mv.onchange = updateJson
-  let tank_full_mv = document.getElementById("tank_full_mv") as HTMLInputElement;
-  tank_full_mv.onchange = updateJson
+  let tank_empty_percent = document.getElementById("tank_empty_percent") as HTMLInputElement;
+  tank_empty_percent.onchange = updateJson
+  let tank_full_percent = document.getElementById("tank_full_percent") as HTMLInputElement;
+  tank_full_percent.onchange = updateJson
   let tank_warn_percent = document.getElementById("tank_warn_percent") as HTMLInputElement;
   tank_warn_percent.onchange = updateJson
   let tank_sensor_enabled = document.getElementById("tank_sensor_enabled") as HTMLInputElement;
@@ -189,8 +189,8 @@ let fromWrapper = (() => {
     tank_allow_pumping_if_sensor_error.checked = current.tank_allow_pumping_if_sensor_error;
     tank_useable_ml.value = current.tank_useable_ml.toString();
     tank_warn_percent.value = current.tank_warn_percent.toString();
-    tank_empty_mv.value = current.tank_empty_mv.toString();
-    tank_full_mv.value = current.tank_full_mv.toString();
+    tank_empty_percent.value = current.tank_empty_percent.toString();
+    tank_full_percent.value = current.tank_full_percent.toString();
 
     night_lamp_time_start.value = current.night_lamp_hour_start.toString();
     night_lamp_time_end.value = current.night_lamp_hour_end.toString();
@@ -220,8 +220,8 @@ let fromWrapper = (() => {
       tank_sensor_enabled: tank_sensor_enabled.checked,
       tank_useable_ml: +tank_useable_ml.value,
       tank_warn_percent: +tank_warn_percent.value,
-      tank_empty_mv: +tank_empty_mv.value,
-      tank_full_mv: +tank_full_mv.value,
+      tank_empty_percent: +tank_empty_percent.value,
+      tank_full_percent: +tank_full_percent.value,
       night_lamp_hour_start: +night_lamp_time_start.value,
       night_lamp_hour_end: +night_lamp_time_end.value,
       night_lamp_only_when_dark: night_lamp_only_when_dark.checked,
