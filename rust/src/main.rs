@@ -1,6 +1,5 @@
 use std::{
-    env,
-    sync::{atomic::AtomicBool, Arc, Mutex},
+    any::Any, env, sync::{atomic::AtomicBool, Arc, Mutex}
 };
 
 use chrono::{DateTime, Datelike, Duration, NaiveDateTime, Timelike};
@@ -905,6 +904,17 @@ fn update_plant_state(plantstate: &mut [PlantState; PLANT_COUNT], board: &mut st
     for plant in 0..PLANT_COUNT {
         let state = &plantstate[plant];
         let plant_config = config.plants[plant];
+
+        let _ = board.mqtt_publish(
+            &config,
+            format!("/plant{}/mode", plant+1).as_str(),
+            match plant_config.mode {
+                config::Mode::OFF => "OFF".as_bytes(),
+                config::Mode::TargetMoisture => "TargetMoisture".as_bytes(),
+                config::Mode::TimerOnly => "TimerOnly".as_bytes(),
+                config::Mode::TimerAndDeadzone => "TimerAndDeadzone".as_bytes(),
+            },
+        );
 
         let last_time = board.last_pump_time(plant);
         let europe_time = last_time.with_timezone(&Berlin);
