@@ -589,21 +589,18 @@ impl PlantCtrlBoardInteraction for PlantCtrlBoard<'_> {
         }
         for i in 0..8 {
             self.pump(i, true)?;
-            unsafe { vTaskDelay(500) };
+            unsafe { vTaskDelay(100) };
             self.pump(i, false)?;
-            unsafe { vTaskDelay(500) };
+            unsafe { vTaskDelay(100) };
         }
         for i in 0..8 {
             self.measure_moisture_hz(i, Sensor::A)?;
-            unsafe { vTaskDelay(500) };
         }
         for i in 0..8 {
             self.measure_moisture_hz(i, Sensor::B)?;
-            unsafe { vTaskDelay(500) };
         }
         for i in 0..8 {
             self.measure_moisture_hz(i, Sensor::PUMP)?;
-            unsafe { vTaskDelay(500) };
         }
 
         Ok(())
