@@ -64,10 +64,13 @@
 
 #define OUTPUT_ENABLE_SENSOR GPIO_NUM_14 /**< GPIO 14 - Enable Sensors  */
 #define OUTPUT_ENABLE_PUMP   GPIO_NUM_13 /**< GPIO 13 - Enable Pumps  */
-
 #define SENSOR_ONEWIRE      GPIO_NUM_4 /**< GPIO 12 - Temperatur sensor, Battery and other cool onewire stuff */
+#ifdef ANALOG_WATER
+#define SENSOR_TANK_ANALOG     ANALOG_WATER /**< GPIO 34 - analog water sensor (GPIO_NUM_34) */ 
+#else
 #define SENSOR_TANK_SDA     GPIO_NUM_17 /**< GPIO 17 - water sensor SDA */ 
 #define SENSOR_TANK_SCL     GPIO_NUM_16 /**< GPIO 16 - water sensor SCL */
+#endif
 #define BUTTON              GPIO_NUM_0  /**< GPIO 0 - Fix button of NodeMCU */
 
 #define CUSTOM1_PIN1        GPIO_NUM_34   /** direct gpio */
@@ -85,7 +88,11 @@
     #define FLOWMETER_PULSES_PER_ML 2.2
     #define FIRMWARE_FEATURE1   "Flow"
 #else
+    #ifdef ANALOG_WATER
+    #define FIRMWARE_FEATURE1   "Water"
+    #else
     #define FIRMWARE_FEATURE1   ""
+    #endif
 #endif
 
 #ifdef TIMED_LIGHT_PIN
@@ -96,7 +103,7 @@
 
 #define FIRMWARE_BASENAME "PlantControl"
 #define FIRMWARE_NAME FIRMWARE_BASENAME FIRMWARE_FEATURE1 FIRMWARE_FEATURE2
-#define FIRMWARE_VERSION "2.71 HW0.10b" 
+#define FIRMWARE_VERSION "3.00 HW0.10b" 
 
 #define MOIST_SENSOR_MAX_FRQ               5200 // 60kHz (500Hz margin)
 #define MOIST_SENSOR_MIN_FRQ                500 // 0.5kHz (500Hz margin)
@@ -110,6 +117,7 @@
 
 #define MQTT_TIMEOUT                (1000 * 60) /**< After 10 seconds, MQTT is expected to be connected */
 #define ESP_STALE_TIMEOUT           (MQTT_TIMEOUT+(700*1000))
+#define ESP_ADC_MAX                 4095
 
 #define MAX_PLANTS          7
 #define SOLAR_CHARGE_MIN_VOLTAGE    7   /**< Sun is rising (morning detected) */
@@ -119,6 +127,8 @@
 #define VOLT_MIN_BATT               3.0f    /**< Minimum battery voltage for normal operation */
 #define LOWVOLT_SLEEP_FACTOR        3       /**< Factor for nightsleep delay, if the battery drops below minimum (@see VOLT_MIN_BATT) */
 #define LOWVOLT_SLEEP_MINIMUM       1800    /**< At low voltage sleep at least for 30 minutes */
+
+#define WATER_LEVEL_MINIMUM         500      /**< Minimum Analog value (1023 is the maximum)*/
 
 #define MAX_CONFIG_SETTING_ITEMS 100 /**< Parameter, that can be configured in Homie */
 #define MAX_JSON_CONFIG_FILE_SIZE_CUSTOM 2500
