@@ -25,7 +25,7 @@ fn main() {
         }
         Err(_) => {
             println!("Assuming build on linux");
-            let output = Command::new("bash")
+            let output = Command::new("npx")
                 .arg("webpack")
                 .current_dir("./src_webpack")
                 .output()
