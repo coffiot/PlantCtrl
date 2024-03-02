@@ -325,32 +325,44 @@ fn safe_main() -> anyhow::Result<()> {
 
 
     let mut water_frozen = false;
+    let mut temp:Option<f32> = None;
     for _attempt in 0..5 {
         let water_temperature = board.water_temperature_c();
         match water_temperature {
-            Ok(temp) => {
-                if online_mode == OnlineMode::Online {
-                    let _ = board.mqtt_publish(
-                        &config,
-                        "/water/temperature",
-                        temp.to_string().as_bytes(),
-                    );
-                }
-                //FIXME mqtt here
-                println!("Water temp is {}", temp);
-                if temp < 4_f32 {
-                    water_frozen = true;
-                }
+            Ok(res) => {
+                temp = Some(res);
                 break;
             }
             Err(err) => {
-                if online_mode == OnlineMode::Online {
-                    let _ = board.mqtt_publish(&config, "/water/temperature", "Error".as_bytes());
-                }
-                println!("Could not get water temp {}", err)
+                println!("Could not get water temp {} attempt {}", err, _attempt)
             }
         }
     }
+    match temp {
+        Some(res) => {
+            println!("Water temp is {}", res);
+            if res < 4_f32 {
+                water_frozen = true;
+            }
+            if online_mode == OnlineMode::Online {
+                let _ = board.mqtt_publish(
+                    &config,
+                    "/water/temperature",
+                    res.to_string().as_bytes(),
+                );
+            }
+        },
+        None => {
+            if online_mode == OnlineMode::Online {
+                let _ = board.mqtt_publish(&config, "/water/temperature", "Error".as_bytes());
+            }
+        },
+    }
+
+
+
+
+
 
     let mut plantstate = [PlantState {
         ..Default::default()
@@ -560,7 +572,6 @@ fn safe_main() -> anyhow::Result<()> {
     //is light out of work trigger soon?
     //is battery low ??
     //is deep sleep
-
     mark_app_valid();
 
     unsafe { esp_deep_sleep(1000 * 1000 * 60 * deep_sleep_duration_minutes as u64) };
@@ -952,9 +963,6 @@ fn determine_next_plant(
             board.store_consecutive_pump_count(plant, 0);
         }
         println!("Plant {} state is {:?}", plant, state);
-    }
-    if online_mode == OnlineMode::Online {
-        update_plant_state(plantstate, board, config);
     }
     for plant in 0..PLANT_COUNT {
         let state = &plantstate[plant];
