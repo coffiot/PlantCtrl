@@ -105,7 +105,7 @@ fn safe_main() -> anyhow::Result<()> {
     // Bind the log crate to the ESP Logging facilities
     esp_idf_svc::log::EspLogger::initialize_default();
 
-    if esp_idf_sys::CONFIG_MAIN_TASK_STACK_SIZE < 20000 {
+    if esp_idf_sys::CONFIG_MAIN_TASK_STACK_SIZE < 25000 {
         error!(
             "stack too small: {} bail!",
             esp_idf_sys::CONFIG_MAIN_TASK_STACK_SIZE
@@ -517,7 +517,7 @@ fn safe_main() -> anyhow::Result<()> {
             let _ = board.mqtt_publish(
                 &config,
                 "/deepsleep",
-                "Entering low voltage long deep sleep".as_bytes(),
+                "low Volt 12h".as_bytes(),
             );
         }
         12 * 60
@@ -527,7 +527,7 @@ fn safe_main() -> anyhow::Result<()> {
                 let _ = board.mqtt_publish(
                     &config,
                     "/deepsleep",
-                    "Entering after pump restart deep sleep".as_bytes(),
+                    "after pump".as_bytes(),
                 );
             }
             0
@@ -536,7 +536,7 @@ fn safe_main() -> anyhow::Result<()> {
                 let _ = board.mqtt_publish(
                     &config,
                     "/deepsleep",
-                    "Entering normal mode 20m deep sleep".as_bytes(),
+                    "normal 20m".as_bytes(),
                 );
             }
             20
@@ -546,11 +546,16 @@ fn safe_main() -> anyhow::Result<()> {
             let _ = board.mqtt_publish(
                 &config,
                 "/deepsleep",
-                "Entering night mode 1h deep sleep".as_bytes(),
+                "night 1h".as_bytes(),
             );
         }
         60
     };
+    if online_mode == OnlineMode::Online {
+        let _ = board.mqtt_publish(&config, "/state", "sleep".as_bytes());
+    }
+
+    
     //determine next event
     //is light out of work trigger soon?
     //is battery low ??
