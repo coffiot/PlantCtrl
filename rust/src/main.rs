@@ -1,6 +1,6 @@
 use std::sync::{atomic::AtomicBool, Arc, Mutex};
 
-use chrono::{DateTime, Datelike, Duration, NaiveDateTime, Timelike};
+use chrono::{DateTime, Datelike, TimeDelta, Timelike};
 use chrono_tz::{Europe::Berlin, Tz};
 
 use esp_idf_hal::delay::Delay;
@@ -169,7 +169,7 @@ fn safe_main() -> anyhow::Result<()> {
         Ok(cur) => cur,
         Err(err) => {
             log::error!("time error {}", err);
-            NaiveDateTime::from_timestamp_millis(0).unwrap().and_utc()
+            DateTime::from_timestamp_millis(0).unwrap()
         }
     };
     //check if we know the time current > 2020
@@ -862,7 +862,7 @@ fn determine_state_target_moisture_for_plant(
             state.no_water = true;
         }
     }
-    let duration = Duration::minutes((plant_config.pump_cooldown_min).into());
+    let duration = TimeDelta::try_minutes(plant_config.pump_cooldown_min as i64).unwrap();
     let next_pump = board.last_pump_time(plant) + duration;
     if next_pump > cur {
         let europe_time = next_pump.with_timezone(&Berlin);
@@ -913,7 +913,7 @@ fn determine_next_plant(
                 );
             }
             config::Mode::TimerOnly => {
-                let duration = Duration::minutes((plant_config.pump_cooldown_min).into());
+                let duration = TimeDelta::try_minutes(plant_config.pump_cooldown_min as i64).unwrap();
                 let next_pump = board.last_pump_time(plant) + duration;
                 if next_pump > cur {
                     let europe_time = next_pump.with_timezone(&Berlin);
@@ -928,7 +928,7 @@ fn determine_next_plant(
                 }
             }
             config::Mode::TimerAndDeadzone => {
-                let duration = Duration::minutes((60 * plant_config.pump_cooldown_min).into());
+                let duration = TimeDelta::try_minutes(plant_config.pump_cooldown_min as i64).unwrap();
                 let next_pump = board.last_pump_time(plant) + duration;
                 if next_pump > cur {
                     let europe_time = next_pump.with_timezone(&Berlin);
