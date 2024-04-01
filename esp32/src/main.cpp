@@ -433,12 +433,21 @@ int determineNextPump(bool isLowLight)
   int pumpToUse = -1;
   for (int i = 0; i < MAX_PLANTS; i++)
   {
+    Plant plant = mPlants[i];
+    switch (plant.getSensorMode())
+    {
+      case FREQUENCY_MOD_RESISTANCE_PROBE:
+        log(LOG_LEVEL_DEBUG, 
+              String("Plant " + String(i) + " measurement: " + String(plant.getCurrentMoistureRaw()) + " hz " + String(plant.getCurrentMoisturePCT()) + "%"),
+              LOG_DEBUG_CODE);
+        break;
+    }
+
     bool wateralarm = consecutiveWateringPlant[i] >= pumpIneffectiveWarning.get();
     if (wateralarm)
     {
       log(LOG_LEVEL_ERROR, String(String(i) + " Plant still dry after " + String(consecutiveWateringPlant[i]) + " watering attempts"), LOG_PUMP_INEFFECTIVE);
     }
-    Plant plant = mPlants[i];
     if (!plant.isPumpTriggerActive())
     {
       plant.publishState(PLANTSTATE_NUM_DEACTIVATED, PLANTSTATE_STR_DEACTIVATED);
