@@ -144,7 +144,7 @@
 #ifdef HWREVISION07
 #define SOLAR_VOLT_FACTOR           (4.0306f) /**< 100k and 33k voltage dividor */
 #else
-#define SOLAR_VOLT_FACTOR           11f
+#define SOLAR_VOLT_FACTOR           11.0f
 #endif
 #define BATTSENSOR_INDEX_SOLAR      0
 #define BATTSENSOR_INDEX_BATTERY    1
@@ -160,7 +160,7 @@
 #define VOLT_MAX_BATT               4.2f
 #define VOLT_MIN_BATT               3.0f    /**< Minimum battery voltage for normal operation */
 #define LOWVOLT_SLEEP_FACTOR        3       /**< Factor for nightsleep delay, if the battery drops below minimum (@see VOLT_MIN_BATT) */
-#define LOWVOLT_SLEEP_MINIMUM       5400    /**< At low voltage sleep at least for 90 minutes */
+#define LOWVOLT_SLEEP_MINIMUM       7200    /**< At low voltage sleep at least for 120 minutes (two hours) */
 
 #define WATER_LEVEL_MINIMUM         500      /**< Minimum Analog value (1023 is the maximum)*/
 
