@@ -34,7 +34,7 @@ use std::time::Duration;
 use embedded_hal::digital::OutputPin;
 use esp_idf_hal::adc::{attenuation, AdcChannelDriver, AdcDriver};
 use esp_idf_hal::delay::Delay;
-use esp_idf_hal::gpio::{AnyInputPin, Gpio39, Gpio4, InputOutput, Level, PinDriver, Pull};
+use esp_idf_hal::gpio::{AnyInputPin, Gpio18, Gpio5, InputOutput, Level, PinDriver, Pull};
 use esp_idf_hal::pcnt::{
     PcntChannel, PcntChannelConfig, PcntControlMode, PcntCountMode, PcntDriver, PinIndex,
 };
@@ -158,21 +158,21 @@ pub struct PlantHal {}
 
 pub struct PlantCtrlBoard<'a> {
     shift_register: ShiftRegister40<
-        PinDriver<'a, esp_idf_hal::gpio::Gpio21, InputOutput>,
-        PinDriver<'a, esp_idf_hal::gpio::Gpio22, InputOutput>,
-        PinDriver<'a, esp_idf_hal::gpio::Gpio19, InputOutput>,
+        PinDriver<'a, esp_idf_hal::gpio::Gpio15, InputOutput>,
+        PinDriver<'a, esp_idf_hal::gpio::Gpio3, InputOutput>,
+        PinDriver<'a, esp_idf_hal::gpio::Gpio23, InputOutput>,
     >,
     tank_driver: AdcDriver<'a, esp_idf_hal::adc::ADC1>,
-    tank_channel: esp_idf_hal::adc::AdcChannelDriver<'a, { attenuation::DB_11 }, Gpio39>,
-    solar_is_day: PinDriver<'a, esp_idf_hal::gpio::Gpio25, esp_idf_hal::gpio::Input>,
-    boot_button: PinDriver<'a, esp_idf_hal::gpio::Gpio0, esp_idf_hal::gpio::Input>,
+    tank_channel: esp_idf_hal::adc::AdcChannelDriver<'a, { attenuation::DB_11 }, Gpio5>,
+    solar_is_day: PinDriver<'a, esp_idf_hal::gpio::Gpio8, esp_idf_hal::gpio::Input>,
+    boot_button: PinDriver<'a, esp_idf_hal::gpio::Gpio9, esp_idf_hal::gpio::Input>,
     signal_counter: PcntDriver<'a>,
-    light: PinDriver<'a, esp_idf_hal::gpio::Gpio26, InputOutput>,
-    main_pump: PinDriver<'a, esp_idf_hal::gpio::Gpio23, InputOutput>,
-    tank_power: PinDriver<'a, esp_idf_hal::gpio::Gpio27, InputOutput>,
-    general_fault: PinDriver<'a, esp_idf_hal::gpio::Gpio13, InputOutput>,
+    light: PinDriver<'a, esp_idf_hal::gpio::Gpio10, InputOutput>,
+    main_pump: PinDriver<'a, esp_idf_hal::gpio::Gpio2, InputOutput>,
+    tank_power: PinDriver<'a, esp_idf_hal::gpio::Gpio11, InputOutput>,
+    general_fault: PinDriver<'a, esp_idf_hal::gpio::Gpio6, InputOutput>,
     pub wifi_driver: EspWifi<'a>,
-    one_wire_bus: OneWire<PinDriver<'a, Gpio4, esp_idf_hal::gpio::InputOutput>>,
+    one_wire_bus: OneWire<PinDriver<'a, Gpio18, esp_idf_hal::gpio::InputOutput>>,
     mqtt_client: Option<EspMqttClient<'a>>,
     battery_driver: Bq34z100g1Driver<I2cDriver<'a>, Delay>,
 }
@@ -359,20 +359,12 @@ impl PlantCtrlBoardInteraction for PlantCtrlBoard<'_> {
         let factor = 1000 as f32 / measurement as f32;
 
         self.shift_register.decompose()[index].set_high().unwrap();
-        if plant == 0 && sensor == Sensor::A {
-            let index = plant * PINS_PER_PLANT + PLANT_MOIST_PUMP_OFFSET;
-            //self.shift_register.decompose()[index].set_high().unwrap();
-        }
         //give some time to stabilize
         delay.delay_ms(10);
         self.signal_counter.counter_resume()?;
         delay.delay_ms(measurement);
         self.signal_counter.counter_pause()?;
         self.shift_register.decompose()[index].set_low().unwrap();
-        if plant == 0 && sensor == Sensor::A {
-            let index = plant * PINS_PER_PLANT + PLANT_MOIST_PUMP_OFFSET;
-            //self.shift_register.decompose()[index].set_low().unwrap();
-        }
         let unscaled = self.signal_counter.get_counter_value()? as i32;
         let hz = (unscaled as f32 * factor) as i32;
         println!("Measuring {:?} @ {} with {}", sensor, plant, hz);
@@ -874,13 +866,13 @@ impl CreatePlantHal<'_> for PlantHal {
     fn create() -> Result<Mutex<PlantCtrlBoard<'static>>> {
         let peripherals = Peripherals::take()?;
 
-        let i2c = peripherals.i2c1;
+        let i2c = peripherals.i2c0;
         let config = I2cConfig::new()
             .scl_enable_pullup(false)
             .sda_enable_pullup(false)
             .baudrate(10_u32.kHz().into());
-        let scl = peripherals.pins.gpio16;
-        let sda = peripherals.pins.gpio17;
+        let scl = peripherals.pins.gpio19;
+        let sda = peripherals.pins.gpio20;
 
         let driver = I2cDriver::new(i2c, sda, scl, &config).unwrap();
 
@@ -893,18 +885,18 @@ impl CreatePlantHal<'_> for PlantHal {
             flash_block_data: [0; 32],
         };
 
-        let mut clock = PinDriver::input_output(peripherals.pins.gpio21)?;
+        let mut clock = PinDriver::input_output(peripherals.pins.gpio15)?;
         clock.set_pull(Pull::Floating).unwrap();
-        let mut latch = PinDriver::input_output(peripherals.pins.gpio22)?;
+        let mut latch = PinDriver::input_output(peripherals.pins.gpio3)?;
         latch.set_pull(Pull::Floating).unwrap();
-        let mut data = PinDriver::input_output(peripherals.pins.gpio19)?;
+        let mut data = PinDriver::input_output(peripherals.pins.gpio23)?;
         data.set_pull(Pull::Floating).unwrap();
         let shift_register = ShiftRegister40::new(clock.into(), latch.into(), data.into());
         for mut pin in shift_register.decompose() {
             pin.set_low().unwrap();
         }
 
-        let mut one_wire_pin = PinDriver::input_output_od(peripherals.pins.gpio4)?;
+        let mut one_wire_pin = PinDriver::input_output_od(peripherals.pins.gpio18)?;
         one_wire_pin.set_pull(Pull::Floating).unwrap();
         //TODO make to none if not possible to init
 
@@ -959,7 +951,7 @@ impl CreatePlantHal<'_> for PlantHal {
 
         let mut counter_unit1 = PcntDriver::new(
             peripherals.pcnt0,
-            Some(peripherals.pins.gpio18),
+            Some(peripherals.pins.gpio22),
             Option::<AnyInputPin>::None,
             Option::<AnyInputPin>::None,
             Option::<AnyInputPin>::None,
@@ -998,24 +990,24 @@ impl CreatePlantHal<'_> for PlantHal {
             calibration: true,
         };
         let tank_driver = AdcDriver::new(peripherals.adc1, &adc_config)?;
-        let tank_channel: AdcChannelDriver<'_, { attenuation::DB_11 }, Gpio39> =
-            AdcChannelDriver::new(peripherals.pins.gpio39)?;
+        let tank_channel: AdcChannelDriver<'_, { attenuation::DB_11 }, Gpio5> =
+            AdcChannelDriver::new(peripherals.pins.gpio5)?;
 
-        let mut solar_is_day = PinDriver::input(peripherals.pins.gpio25)?;
+        let mut solar_is_day = PinDriver::input(peripherals.pins.gpio8)?;
         solar_is_day.set_pull(Pull::Floating)?;
 
-        let mut boot_button = PinDriver::input(peripherals.pins.gpio0)?;
+        let mut boot_button = PinDriver::input(peripherals.pins.gpio9)?;
         boot_button.set_pull(Pull::Floating)?;
 
-        let mut light = PinDriver::input_output(peripherals.pins.gpio26)?;
+        let mut light = PinDriver::input_output(peripherals.pins.gpio10)?;
         light.set_pull(Pull::Floating).unwrap();
 
-        let mut main_pump = PinDriver::input_output(peripherals.pins.gpio23)?;
+        let mut main_pump = PinDriver::input_output(peripherals.pins.gpio2)?;
         main_pump.set_pull(Pull::Floating)?;
         main_pump.set_low()?;
-        let mut tank_power = PinDriver::input_output(peripherals.pins.gpio27)?;
+        let mut tank_power = PinDriver::input_output(peripherals.pins.gpio11)?;
         tank_power.set_pull(Pull::Floating)?;
-        let mut general_fault = PinDriver::input_output(peripherals.pins.gpio13)?;
+        let mut general_fault = PinDriver::input_output(peripherals.pins.gpio6)?;
         general_fault.set_pull(Pull::Floating)?;
         general_fault.set_low()?;
         let one_wire_bus = OneWire::new(one_wire_pin)
