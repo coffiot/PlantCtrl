@@ -6,26 +6,18 @@ edition = "2021"
 resolver = "2"
 rust-version = "1.71"
 
-[profile.release]
-# Explicitly disable LTO which the Xtensa codegen backend has issues
-#lto = "thin"
-opt-level = "s"
-strip = false
-#codegen-units = 1
-debug = true 
-overflow-checks = true
-panic = "unwind"
-incremental = true
-
 [profile.dev]
 # Explicitly disable LTO which the Xtensa codegen backend has issues
-#lto = "thin"
-opt-level = "s"
+lto = true
 strip = false
-#codegen-units = 1
-debug = true 
+debug = false 
 overflow-checks = true
-panic = "unwind"
+panic = "abort"
+incremental = true
+opt-level = "s"
+
+[profile.dev.build-override]
+opt-level = 1
 incremental = true
 
 [package.metadata.cargo_runner]
@@ -35,7 +27,7 @@ command = [
     "espflash",
     "save-image",
     "--chip",
-    "esp32",
+    "esp32c6",
     "image.bin"
 ]
 
