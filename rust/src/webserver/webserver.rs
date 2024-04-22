@@ -25,12 +25,12 @@ struct SSIDList<'a> {
 #[derive(Serialize, Debug)]
 struct VersionInfo<'a> {
     git_hash: &'a str,
-    build_time: &'a str
+    build_time: &'a str,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
-pub struct TestPump{
-    pump: usize
+pub struct TestPump {
+    pump: usize,
 }
 
 pub fn httpd_initial(reboot_now: Arc<AtomicBool>) -> Box<EspHttpServer<'static>> {
@@ -174,7 +174,7 @@ pub fn shared() -> Box<EspHttpServer<'static>> {
             let mut response = request.into_ok_response()?;
             let git_hash = env!("VERGEN_GIT_DESCRIBE");
             let build_time = env!("VERGEN_BUILD_TIMESTAMP");
-            let version_info = VersionInfo{
+            let version_info = VersionInfo {
                 git_hash,
                 build_time,
             };
@@ -253,39 +253,40 @@ pub fn shared() -> Box<EspHttpServer<'static>> {
         })
         .unwrap();
     server
-    .fn_handler("/boardtest", Method::Post, move |_| {
-        let mut board = BOARD_ACCESS.lock().unwrap();
-        board.test()?;
-        anyhow::Ok(())
-    })
-    .unwrap();
+        .fn_handler("/boardtest", Method::Post, move |_| {
+            let mut board = BOARD_ACCESS.lock().unwrap();
+            board.test()?;
+            anyhow::Ok(())
+        })
+        .unwrap();
     server
-    .fn_handler("/pumptest", Method::Post, |mut request| {
-        let mut buf = [0_u8; 3072];
-        let read = request.read(&mut buf);
-        if read.is_err() {
-            let error_text = read.unwrap_err().to_string();
-            println!("Could not parse testrequest {}", error_text);
-            request
-                .into_status_response(500)?
-                .write(error_text.as_bytes())?;
-            return anyhow::Ok(());
-        }
-        let actual_data = &buf[0..read.unwrap()];
-        println!("Raw data {}", from_utf8(actual_data).unwrap());
-        let pump_test: Result<TestPump, serde_json::Error> = serde_json::from_slice(actual_data);
-        if pump_test.is_err() {
-            let error_text = pump_test.unwrap_err().to_string();
-            println!("Could not parse TestPump {}", error_text);
-            request
-                .into_status_response(500)?
-                .write(error_text.as_bytes())?;
-            return Ok(());
-        }
-        let mut board = BOARD_ACCESS.lock().unwrap();
-        board.test_pump(pump_test.unwrap().pump)?;
-        anyhow::Ok(())
-    })
-    .unwrap();
+        .fn_handler("/pumptest", Method::Post, |mut request| {
+            let mut buf = [0_u8; 3072];
+            let read = request.read(&mut buf);
+            if read.is_err() {
+                let error_text = read.unwrap_err().to_string();
+                println!("Could not parse testrequest {}", error_text);
+                request
+                    .into_status_response(500)?
+                    .write(error_text.as_bytes())?;
+                return anyhow::Ok(());
+            }
+            let actual_data = &buf[0..read.unwrap()];
+            println!("Raw data {}", from_utf8(actual_data).unwrap());
+            let pump_test: Result<TestPump, serde_json::Error> =
+                serde_json::from_slice(actual_data);
+            if pump_test.is_err() {
+                let error_text = pump_test.unwrap_err().to_string();
+                println!("Could not parse TestPump {}", error_text);
+                request
+                    .into_status_response(500)?
+                    .write(error_text.as_bytes())?;
+                return Ok(());
+            }
+            let mut board = BOARD_ACCESS.lock().unwrap();
+            board.test_pump(pump_test.unwrap().pump)?;
+            anyhow::Ok(())
+        })
+        .unwrap();
     server
 }
