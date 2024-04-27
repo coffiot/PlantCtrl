@@ -18918,6 +18918,16 @@
 		)
 		(uuid "491f884a-ca01-4332-91f5-1fdea04f1b4a")
 	)
+	(text "Q is low due to reset being on ground -> in the same pot this prevents the charge cycle of another oscilator"
+		(exclude_from_sim no)
+		(at 467.106 32.766 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "535edc01-7355-4883-adfe-aeb4f4fbc903")
+	)
 	(text "Low Power supply"
 		(exclude_from_sim no)
 		(at 60.96 703.58 0)
