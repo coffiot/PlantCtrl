@@ -213,7 +213,7 @@ void espDeepSleep(bool afterPump = false)
   }
   else
   {
-    if (mBatteryVoltage < VOLT_MIN_BATT) 
+    if ( ((int) (mBatteryVoltage * 100)) < ((int) (VOLT_MIN_BATT * 100)) )
     {
       /* use the largest sleeping duration */
       if (deepSleepNightTime.get() > deepSleepTime.get()) {
@@ -772,6 +772,7 @@ void safeSetup()
   digitalWrite(OUTPUT_ENABLE_PUMP, LOW);
 
   pinMode(OUTPUT_ENABLE_SENSOR, OUTPUT);
+  digitalWrite(OUTPUT_ENABLE_SENSOR, LOW);
 
   #ifdef ANALOG_WATER
   pinMode(SENSOR_TANK_ANALOG, INPUT);
@@ -843,9 +844,11 @@ void safeSetup()
     sensorCount = sensors.getDS18Count();
     delay(50);
   }
+
+  readOneWireSensors();
   mBatteryVoltage = battery.getVoltage(BATTSENSOR_INDEX_BATTERY);
 
-  if (mBatteryVoltage >= VOLT_SENSORS_BATT)
+  if ( ((int) (mBatteryVoltage * 100)) >= ((int) (VOLT_SENSORS_BATT * 100)) )
   {
     /* read all sensors with additional power source */
     readPowerSwitchedSensors();
@@ -1102,7 +1105,7 @@ void plantcontrol()
       }
     }
     
-    if (mBatteryVoltage < VOLT_MIN_BATT)
+    if ( ((int) (mBatteryVoltage * 100)) < ((int) (VOLT_MIN_BATT * 100)) )
     {
       sensorLipo.setProperty("percent").send("0");
     }

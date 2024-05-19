@@ -54,8 +54,10 @@ void Plant::init(void)
                                                   { return ((candidate >= 0) && (candidate <= 100)); });
 
     /* Initialize Hardware */
+    pinMode(this->mPinPump, OUTPUT);
+    digitalWrite(this->mPinPump, LOW);
     ledcSetup(this->mPlantId, PWM_FREQ, PWM_BITS);
-    ledcAttachPin(mPinPump, this->mPlantId);
+    ledcAttachPin(this->mPinPump, this->mPlantId);
     ledcWrite(this->mPlantId, 0);
     pinMode(this->mPinSensor, INPUT);
 }
