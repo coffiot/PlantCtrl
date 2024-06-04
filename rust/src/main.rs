@@ -386,7 +386,6 @@ fn safe_main() -> anyhow::Result<()> {
         &mut board,
     );
 
-
     let stay_alive = STAY_ALIVE.load(std::sync::atomic::Ordering::Relaxed);
     println!("Check stay alive, current state is {}", stay_alive);
     if stay_alive {

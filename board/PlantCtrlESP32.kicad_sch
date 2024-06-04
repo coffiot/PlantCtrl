@@ -940,7 +940,16 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "\nMulti-chemistry Impedance Track™ standalone fuel gauge | battery gas gauge\n"
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "MF" "Texas Instruments"
 				(at 0 0 0)
 				(effects
 					(font
@@ -950,7 +959,7 @@
 					(hide yes)
 				)
 			)
-			(property "MF" "Texas Instruments"
+			(property "Description_1" "\nMulti-chemistry Impedance Track™ standalone fuel gauge | battery gas gauge\n"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1340,7 +1349,16 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "\n4A, Multi-Chemistry Battery Charger\nWith Photovoltaic Cell MPPT Function\n"
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "MF" "Consonance"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1350,7 +1368,7 @@
 					(hide yes)
 				)
 			)
-			(property "MF" "Consonance"
+			(property "Description_1" "\n4A, Multi-Chemistry Battery Charger\nWith Photovoltaic Cell MPPT Function\n"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2102,199 +2120,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-		)
-		(symbol "Connector:Conn_01x03_Male"
-			(pin_names
-				(offset 1.016) hide)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "J"
-				(at 0 5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x03_Male"
-				(at 0 -5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Conn_01x03_Male_1_1"
-				(polyline
-					(pts
-						(xy 1.27 -2.54) (xy 0.8636 -2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy 0.8636 0)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54) (xy 0.8636 2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 0.8636 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(pin passive line
-					(at 5.08 2.54 180)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -2.54 180)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4894,23 +4719,25 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "U37"
-				(at 0 27.94 0)
+			(property "Reference" "U"
+				(at -15.24 23.622 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left bottom)
 				)
 			)
 			(property "Value" "ESP32-C6-WROOM-1-N8"
-				(at 0 25.4 0)
+				(at -15.24 -25.4 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left bottom)
 				)
 			)
-			(property "Footprint" "esp32c6:XCVR_ESP32-C6-WROOM-1-N8"
+			(property "Footprint" "ESP32-C6-WROOM-1-N8:XCVR_ESP32-C6-WROOM-1-N8"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5070,8 +4897,8 @@
 			)
 			(symbol "ESP32-C6-WROOM-1-N8_0_0"
 				(rectangle
-					(start -15.24 22.86)
-					(end 15.24 -22.86)
+					(start -15.24 -22.86)
+					(end 15.24 22.86)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -5747,224 +5574,6 @@
 					)
 				)
 			)
-			(symbol "ESP32-C6-WROOM-1-N8_1_1"
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 20.32 -20.32 180)
-					(length 2.54)
-					(name "30_9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30_9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
 		)
 		(symbol "ESP32-DEVKITC-32D:SL2300"
 			(pin_names
@@ -6023,7 +5632,7 @@
 					)
 					(stroke
 						(width 0)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6035,7 +5644,7 @@
 					)
 					(stroke
 						(width 0.254)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6047,7 +5656,7 @@
 					)
 					(stroke
 						(width 0.254)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6059,7 +5668,7 @@
 					)
 					(stroke
 						(width 0.254)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6071,7 +5680,7 @@
 					)
 					(stroke
 						(width 0.254)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6083,7 +5692,7 @@
 					)
 					(stroke
 						(width 0)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6095,7 +5704,7 @@
 					)
 					(stroke
 						(width 0)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6107,7 +5716,7 @@
 					)
 					(stroke
 						(width 0)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6119,7 +5728,7 @@
 					)
 					(stroke
 						(width 0)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type outline)
@@ -6131,7 +5740,7 @@
 					)
 					(stroke
 						(width 0)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6143,7 +5752,7 @@
 					)
 					(stroke
 						(width 0)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6154,7 +5763,7 @@
 					(radius 2.794)
 					(stroke
 						(width 0.254)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type none)
@@ -6165,7 +5774,7 @@
 					(radius 0.254)
 					(stroke
 						(width 0)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type outline)
@@ -6176,7 +5785,7 @@
 					(radius 0.254)
 					(stroke
 						(width 0)
-						(type default)
+						(type solid)
 					)
 					(fill
 						(type outline)
@@ -6892,7 +6501,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-manual.pdf"
+			(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_MOSFETs"
 				(at 0 -12.7 0)
 				(effects
 					(font
@@ -7590,7 +7199,7 @@
 				)
 			)
 			(property "Datasheet" "http://assets.nexperia.com/documents/data-sheet/BSS84.pdf"
-				(at 0 0 0)
+				(at 5.08 -3.81 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -8002,6 +7611,12 @@
 		(uuid "1b762162-080c-4e36-b68b-d3bd15571f83")
 	)
 	(junction
+		(at 368.3 222.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1e71c6eb-62eb-41d4-bfde-df1e7aa7c319")
+	)
+	(junction
 		(at 444.5 237.49)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8054,6 +7669,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "243935e2-4f6a-429d-bbc1-4327fafdf466")
+	)
+	(junction
+		(at 368.3 219.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "252d4a75-2db7-460c-aaed-b4520213017f")
 	)
 	(junction
 		(at 425.45 92.71)
@@ -8188,12 +7809,6 @@
 		(uuid "415b2ab4-f4dd-4fee-870b-9ba95dac6a8b")
 	)
 	(junction
-		(at 327.66 233.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "419f8ad9-a226-4318-8ebd-c0a4f49d7231")
-	)
-	(junction
 		(at 571.5 148.59)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8264,12 +7879,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4c43d807-6025-4458-873e-b0e60bc37c3c")
-	)
-	(junction
-		(at 330.2 233.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4e5f151e-8f75-40e7-b098-5c8b63522d53")
 	)
 	(junction
 		(at 664.21 54.61)
@@ -8380,6 +7989,12 @@
 		(uuid "5df117be-4263-48e0-a710-5721bdeecfb9")
 	)
 	(junction
+		(at 382.27 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5e7a5161-1647-47d6-9e0b-ff9ce9e31b86")
+	)
+	(junction
 		(at 495.3 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8464,6 +8079,12 @@
 		(uuid "6b9d9747-b3ff-43d2-8486-466834aa4452")
 	)
 	(junction
+		(at 447.04 504.19)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6bee4d3f-40c6-4254-8d07-1c0c6ec2a6f4")
+	)
+	(junction
 		(at 449.58 328.422)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8494,7 +8115,7 @@
 		(uuid "718782ac-57c8-435b-9457-ce995955847d")
 	)
 	(junction
-		(at 337.82 233.68)
+		(at 368.3 214.63)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7357611e-6eb5-4b44-a3c1-ee563f8ae0ea")
@@ -8570,12 +8191,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "80f5b8a1-cdbe-4850-a609-339b8c898669")
-	)
-	(junction
-		(at 332.74 233.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "816c5aa3-e5b6-4ea6-a8c5-7c866e21f3cb")
 	)
 	(junction
 		(at 473.71 254)
@@ -8680,7 +8295,7 @@
 		(uuid "957e10ff-76bd-489f-b9fe-ab1fdb884450")
 	)
 	(junction
-		(at 340.36 233.68)
+		(at 368.3 212.09)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "95e16490-1476-42b0-b339-2eae951bab1c")
@@ -8710,10 +8325,22 @@
 		(uuid "979d0b85-f2dc-43e5-91a2-e7e9a479ccd3")
 	)
 	(junction
+		(at 382.27 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "99de8f7d-0bac-4189-8a58-7eb488261416")
+	)
+	(junction
 		(at 571.5 85.09)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9b65336d-5277-4cda-9817-8d963731baca")
+	)
+	(junction
+		(at 241.3 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9d32f91d-40f9-42f9-b044-70d19854227e")
 	)
 	(junction
 		(at 510.54 329.184)
@@ -8866,6 +8493,12 @@
 		(uuid "b3465a47-f032-463a-8cb4-a402cd509d71")
 	)
 	(junction
+		(at 382.27 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b5f987b1-82e9-4d50-afd8-20682cecf96f")
+	)
+	(junction
 		(at 468.63 177.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8986,6 +8619,12 @@
 		(uuid "d1010438-7a43-4538-9e86-217bd01f8c14")
 	)
 	(junction
+		(at 368.3 224.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d14a960b-df64-4cee-80fc-25c3debc3b63")
+	)
+	(junction
 		(at 158.115 323.85)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9010,7 +8649,7 @@
 		(uuid "d2b90904-e6cb-4742-881e-0fd35570115c")
 	)
 	(junction
-		(at 342.9 233.68)
+		(at 368.3 209.55)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d48d5ecb-021c-46d1-b6e1-8cccf5ad30d1")
@@ -9070,7 +8709,7 @@
 		(uuid "de92b6a6-7a53-41cb-a051-66e1e7d1d440")
 	)
 	(junction
-		(at 335.28 233.68)
+		(at 368.3 217.17)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dfafa1ec-5cf4-4609-89b7-e43a37c90c17")
@@ -9122,6 +8761,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e4c2dbc9-3598-4718-afb3-500c7ff75445")
+	)
+	(junction
+		(at 447.04 513.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e5f993bb-4d95-4a9a-b24b-923011bb963a")
 	)
 	(junction
 		(at 387.35 356.87)
@@ -9286,8 +8931,36 @@
 		(uuid "ff4c02dc-5696-44f6-8008-5806e9acfc7a")
 	)
 	(no_connect
+		(at 224.79 69.85)
+		(uuid "11ce84ce-44a9-4518-a182-d1fa021941ba")
+	)
+	(no_connect
 		(at 586.232 313.563)
 		(uuid "301f968e-2ec8-4ccb-9484-9b52fd4c2f33")
+	)
+	(no_connect
+		(at 184.15 67.31)
+		(uuid "6d645bf1-339f-4b38-a26a-bdd168ca591e")
+	)
+	(no_connect
+		(at 345.44 241.3)
+		(uuid "719545ae-5f44-4f43-8b18-88571e66d52d")
+	)
+	(no_connect
+		(at 184.15 85.09)
+		(uuid "73f22c4a-853b-4663-a287-174ec9a91a1b")
+	)
+	(no_connect
+		(at 184.15 69.85)
+		(uuid "80156458-0c76-4971-a355-021501422841")
+	)
+	(no_connect
+		(at 224.79 67.31)
+		(uuid "a51a1ec3-f41f-4d68-aa13-e08c63246ac6")
+	)
+	(no_connect
+		(at 342.9 241.3)
+		(uuid "afc642fd-b037-4b56-8f9c-d8d1e4407c08")
 	)
 	(no_connect
 		(at 586.232 311.023)
@@ -9296,6 +8969,10 @@
 	(no_connect
 		(at 292.1 132.08)
 		(uuid "dd3ce984-3983-4f09-82f2-e087fd9c0ec0")
+	)
+	(no_connect
+		(at 184.15 77.47)
+		(uuid "f112b500-a680-49d1-8ed2-1da1c4b8baeb")
 	)
 	(wire
 		(pts
@@ -9466,6 +9143,16 @@
 			(type default)
 		)
 		(uuid "0493a217-294f-4dbb-9ddb-266a136d82bf")
+	)
+	(wire
+		(pts
+			(xy 447.04 513.08) (xy 447.04 511.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "050384b2-02ed-4f35-bf49-9f2b56872ebf")
 	)
 	(wire
 		(pts
@@ -9646,6 +9333,16 @@
 			(type default)
 		)
 		(uuid "0de4fa0b-b6e3-42c1-a7b0-e2e7921e8012")
+	)
+	(wire
+		(pts
+			(xy 382.27 64.77) (xy 383.54 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e4a0b7f-4ba1-4e0e-b717-a158f4226979")
 	)
 	(wire
 		(pts
@@ -9909,6 +9606,16 @@
 	)
 	(wire
 		(pts
+			(xy 447.04 504.19) (xy 453.39 504.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17212720-fad1-4f83-8921-c674ba265306")
+	)
+	(wire
+		(pts
 			(xy 461.01 177.8) (xy 468.63 177.8)
 		)
 		(stroke
@@ -9956,6 +9663,16 @@
 			(type default)
 		)
 		(uuid "17d06448-1b30-4930-9792-0def7c880cc4")
+	)
+	(wire
+		(pts
+			(xy 379.73 114.3) (xy 382.27 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1935ef91-9597-4529-b7c2-05133a2e7c76")
 	)
 	(wire
 		(pts
@@ -10039,7 +9756,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 233.68) (xy 340.36 233.68)
+			(xy 368.3 214.63) (xy 368.3 212.09)
 		)
 		(stroke
 			(width 0)
@@ -10626,6 +10343,16 @@
 			(type default)
 		)
 		(uuid "2fbcb8db-1e6b-48dd-ae2b-4db7e99ff621")
+	)
+	(wire
+		(pts
+			(xy 241.3 87.63) (xy 241.3 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "300e623b-0a9c-4423-aa64-510875be6be9")
 	)
 	(wire
 		(pts
@@ -11529,16 +11256,6 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 233.68) (xy 330.2 233.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "48a640c9-b36f-44e4-81c9-99baf7f27d60")
-	)
-	(wire
-		(pts
 			(xy 596.9 54.61) (xy 596.9 68.58)
 		)
 		(stroke
@@ -11769,6 +11486,16 @@
 	)
 	(wire
 		(pts
+			(xy 224.79 87.63) (xy 241.3 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4fb87588-bd13-4f55-b134-6d17131334bf")
+	)
+	(wire
+		(pts
 			(xy 676.91 157.48) (xy 676.91 148.59)
 		)
 		(stroke
@@ -11949,6 +11676,16 @@
 	)
 	(wire
 		(pts
+			(xy 368.3 219.71) (xy 368.3 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56d33766-c4f8-4ebc-8715-f0763c1ecf02")
+	)
+	(wire
+		(pts
 			(xy 461.01 146.05) (xy 461.01 148.59)
 		)
 		(stroke
@@ -12016,16 +11753,6 @@
 			(type default)
 		)
 		(uuid "5889cb08-e49b-4130-a44f-d0f000c2064f")
-	)
-	(wire
-		(pts
-			(xy 332.74 233.68) (xy 335.28 233.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58cf2846-5835-41a3-a506-6537b4ba0d30")
 	)
 	(wire
 		(pts
@@ -12146,6 +11873,16 @@
 			(type default)
 		)
 		(uuid "5e42f433-98bf-4e44-9d07-7761669694a0")
+	)
+	(wire
+		(pts
+			(xy 368.3 217.17) (xy 368.3 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e59c730-023f-4460-8f66-df47547c1f80")
 	)
 	(wire
 		(pts
@@ -12299,7 +12036,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 233.68) (xy 337.82 233.68)
+			(xy 368.3 217.17) (xy 368.3 214.63)
 		)
 		(stroke
 			(width 0)
@@ -12326,6 +12063,16 @@
 			(type default)
 		)
 		(uuid "673b28a2-e23d-4b96-919e-fe133827a47c")
+	)
+	(wire
+		(pts
+			(xy 368.3 222.25) (xy 368.3 224.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68139349-0eb7-4e31-b240-512345811ae3")
 	)
 	(wire
 		(pts
@@ -12406,6 +12153,16 @@
 			(type default)
 		)
 		(uuid "6d7e42bd-52d2-4140-b624-b116a32783dd")
+	)
+	(wire
+		(pts
+			(xy 447.04 513.08) (xy 453.39 513.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dd8ab4a-b6ee-4931-9278-1bb300c309de")
 	)
 	(wire
 		(pts
@@ -13259,6 +13016,16 @@
 	)
 	(wire
 		(pts
+			(xy 379.73 157.48) (xy 382.27 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a506bb1-bfe1-4115-979c-51d972447e27")
+	)
+	(wire
+		(pts
 			(xy 664.21 71.12) (xy 664.21 73.66)
 		)
 		(stroke
@@ -13269,7 +13036,7 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 223.52) (xy 327.66 224.79)
+			(xy 358.14 224.79) (xy 359.41 224.79)
 		)
 		(stroke
 			(width 0)
@@ -13326,16 +13093,6 @@
 			(type default)
 		)
 		(uuid "8dc55b5c-dce3-48d7-9f8a-9f2fc2c39fac")
-	)
-	(wire
-		(pts
-			(xy 447.04 511.81) (xy 447.04 513.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8de7403f-6049-43f8-95bf-e7674bbb8126")
 	)
 	(wire
 		(pts
@@ -13596,6 +13353,16 @@
 			(type default)
 		)
 		(uuid "9860a6e4-b05f-494a-92e2-3b738b001635")
+	)
+	(wire
+		(pts
+			(xy 382.27 114.3) (xy 383.54 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9880a6fd-6361-4a47-89f6-5823cf4ec5fe")
 	)
 	(wire
 		(pts
@@ -14156,6 +13923,16 @@
 			(type default)
 		)
 		(uuid "ab58f367-af4c-4475-bded-cf4224672bd2")
+	)
+	(wire
+		(pts
+			(xy 379.73 64.77) (xy 382.27 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab721434-9793-4cce-9180-0da27e6acccf")
 	)
 	(wire
 		(pts
@@ -14769,13 +14546,23 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 233.68) (xy 345.44 233.68)
+			(xy 368.3 209.55) (xy 368.3 207.01)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "c01c6057-26a7-41bd-a6ae-2eaa74e6f199")
+	)
+	(wire
+		(pts
+			(xy 382.27 157.48) (xy 383.54 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1157d34-e75c-4b37-b860-9f2e3ab698b9")
 	)
 	(wire
 		(pts
@@ -15279,7 +15066,7 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 232.41) (xy 327.66 233.68)
+			(xy 367.03 224.79) (xy 368.3 224.79)
 		)
 		(stroke
 			(width 0)
@@ -15336,6 +15123,16 @@
 			(type default)
 		)
 		(uuid "d4801158-3d4b-43c2-a014-2039086dddde")
+	)
+	(wire
+		(pts
+			(xy 453.39 513.08) (xy 453.39 511.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4924e91-68a4-4129-aeda-d71eff3b5e76")
 	)
 	(wire
 		(pts
@@ -15489,7 +15286,7 @@
 	)
 	(wire
 		(pts
-			(xy 340.36 233.68) (xy 342.9 233.68)
+			(xy 368.3 212.09) (xy 368.3 209.55)
 		)
 		(stroke
 			(width 0)
@@ -15866,16 +15663,6 @@
 			(type default)
 		)
 		(uuid "eaae29a1-38b3-4be5-8b94-8906543e764e")
-	)
-	(wire
-		(pts
-			(xy 330.2 233.68) (xy 332.74 233.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ecc52457-1d2d-44b6-a218-ff7f998ef34f")
 	)
 	(wire
 		(pts
@@ -16691,6 +16478,16 @@
 		)
 		(uuid "3c585f09-472f-4378-9f2f-3e66fd0dd98f")
 	)
+	(text "Not using usb due to backfeeding issues"
+		(exclude_from_sim no)
+		(at 246.634 68.072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "41882370-ff6b-4dfe-b10e-87a61e219d51")
+	)
 	(text "boot fails if pulled high, strapping pin"
 		(exclude_from_sim no)
 		(at 186.944 119.634 0)
@@ -17208,6 +17005,28 @@
 			)
 		)
 	)
+	(global_label "FAULT5"
+		(shape input)
+		(at 388.62 241.3 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "064da6f3-7124-4866-9c18-c0ce888c100b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 388.62 232.2561 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 534.67 138.43 90)
@@ -17582,6 +17401,28 @@
 			)
 		)
 	)
+	(global_label "FAULT4"
+		(shape input)
+		(at 375.92 217.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "11a1b2f1-fd28-4cdf-8cfb-3bf89594966e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 384.9639 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 355.6 251.46 0)
@@ -17644,6 +17485,28 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 382.27 121.92 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "14c78378-84f9-448d-952c-e75348847e38")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 382.27 128.1215 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -17890,6 +17753,28 @@
 			)
 		)
 	)
+	(global_label "FAULT1"
+		(shape input)
+		(at 393.7 241.3 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1cfc6f5f-f420-4ac5-9c51-b27ba3d381f4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 393.7 232.2561 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "3_3V"
 		(shape input)
 		(at 621.03 140.97 180)
@@ -17903,6 +17788,28 @@
 		(uuid "1d7aeeb0-0a23-4786-9217-12d79d6e58c5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 614.2238 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OE"
+		(shape input)
+		(at 241.3 88.9 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1dc7911b-61e6-4396-9165-92655d161c8b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 241.3 93.7105 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18002,7 +17909,7 @@
 	)
 	(global_label "MS1"
 		(shape input)
-		(at 381 241.3 90)
+		(at 340.36 241.3 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -18012,7 +17919,7 @@
 		)
 		(uuid "2004a858-b5e7-433f-8213-18eb0d3d2b2f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 381 235.0986 90)
+			(at 340.36 235.0986 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18330,6 +18237,28 @@
 			)
 		)
 	)
+	(global_label "FAULT7"
+		(shape input)
+		(at 383.54 241.3 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "282ff893-88e5-4d86-9d56-bc0e03260f32")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 383.54 232.2561 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 490.22 137.16 180)
@@ -18480,6 +18409,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "SENSORS_ON"
+		(shape input)
+		(at 337.82 241.3 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2d054da9-8797-46cb-aea9-1fe4453de053")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 337.82 226.6319 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -18814,6 +18765,28 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape input)
+		(at 382.27 165.1 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "32fd1fde-b2aa-44dc-9e73-c7e57969f9f4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 382.27 171.3015 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "3_3V"
 		(shape input)
 		(at 50.8 199.644 180)
@@ -18876,6 +18849,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "FAULT7"
+		(shape input)
+		(at 375.92 209.55 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3522fd2b-ab3a-4218-b8cf-aa7c66e3b327")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 384.9639 209.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -19542,7 +19537,7 @@
 	)
 	(global_label "MS0"
 		(shape input)
-		(at 378.46 241.3 90)
+		(at 327.66 241.3 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -19552,7 +19547,7 @@
 		)
 		(uuid "426211a1-e148-4ccf-a436-e5fbfd8b5d64")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 378.46 235.0986 90)
+			(at 327.66 235.0986 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19839,6 +19834,28 @@
 		(uuid "472614c1-a2b1-4366-9d8e-904ae5de7b8a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 59.5415 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "FAULT2"
+		(shape input)
+		(at 396.24 241.3 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4742125b-cdf6-466d-989f-821c512e3f74")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 396.24 232.2561 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20218,28 +20235,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 342.9 261.62 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4e3b5514-fca4-4542-8b91-0ca5e89458e1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 342.9 267.7421 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 				(hide yes)
 			)
 		)
@@ -20640,6 +20635,50 @@
 			)
 		)
 	)
+	(global_label "FAULT8"
+		(shape input)
+		(at 381 241.3 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5a9e171e-a33a-48d2-9361-ded9405ee276")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 381 232.2561 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "FAULT1"
+		(shape input)
+		(at 375.92 224.79 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5b8c1d88-b0af-4935-9f85-e8bc761ec246")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 384.9639 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "1K_3_3"
 		(shape input)
 		(at 417.83 158.75 180)
@@ -20961,6 +21000,28 @@
 		(uuid "63850aa5-2eca-4827-9a2f-c5aed597072f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.2638 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OE"
+		(shape input)
+		(at 342.9 261.62 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "64153b6a-b9ae-4974-9b5f-9893f429cf4b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 342.9 266.4305 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21366,6 +21427,28 @@
 			)
 		)
 	)
+	(global_label "FAULT8"
+		(shape input)
+		(at 375.92 207.01 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6bfc9710-3263-4aa2-8325-469e45858483")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 384.9639 207.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 568.96 138.43 90)
@@ -21610,22 +21693,22 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 327.66 223.52 90)
+		(at 358.14 224.79 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "7199b65a-bc19-4cc8-823c-5b5f5278dce8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 327.66 217.3979 90)
+			(at 351.9385 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -22314,7 +22397,7 @@
 	)
 	(global_label "MS2"
 		(shape input)
-		(at 383.54 241.3 90)
+		(at 332.74 241.3 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -22324,7 +22407,7 @@
 		)
 		(uuid "86630e89-4c28-463b-91ee-955b38bac0a6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 383.54 235.0986 90)
+			(at 332.74 235.0986 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22622,28 +22705,6 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 292.1 261.62 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8ed31f7c-3c9e-4010-b9d5-f07620a210e3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 292.1 267.7421 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
 		(at 558.8 137.16 180)
 		(fields_autoplaced yes)
 		(effects
@@ -22902,6 +22963,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3_3V"
+		(shape input)
+		(at 241.3 80.01 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "939973dd-3886-44f2-91f1-81aa15ce6b0f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 241.3 73.2038 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -23478,6 +23561,50 @@
 			)
 		)
 	)
+	(global_label "FAULT6"
+		(shape input)
+		(at 386.08 241.3 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a8f85724-a705-4936-bf50-102c7dfe6c9e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 386.08 232.2561 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 382.27 72.39 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a900bf3d-119f-4b03-bcf0-4789d6dcb537")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 382.27 78.5915 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 655.32 156.21 180)
@@ -23634,7 +23761,7 @@
 	)
 	(global_label "MS3"
 		(shape input)
-		(at 386.08 241.3 90)
+		(at 335.28 241.3 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -23644,7 +23771,7 @@
 		)
 		(uuid "ae0ebdfc-d838-435f-9dac-e40d29815d03")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 386.08 235.0986 90)
+			(at 335.28 235.0986 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23742,6 +23869,28 @@
 			)
 		)
 	)
+	(global_label "OE"
+		(shape input)
+		(at 393.7 261.62 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "af5840e9-b5c8-4051-856c-c4fa485f7ebc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 393.7 266.4305 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "Temp"
 		(shape input)
 		(at 59.69 199.644 0)
@@ -23782,6 +23931,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "FAULT6"
+		(shape input)
+		(at 375.92 212.09 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b079a488-4c08-43d3-808e-7a77aa4a5655")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 384.9639 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -24248,6 +24419,28 @@
 			)
 		)
 	)
+	(global_label "FAULT5"
+		(shape input)
+		(at 375.92 214.63 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bda30f0c-4110-48d1-ad85-e10fd188a421")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 384.9639 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "VBAT"
 		(shape input)
 		(at 355.6 332.994 270)
@@ -24490,9 +24683,9 @@
 			)
 		)
 	)
-	(global_label "USB_D+"
+	(global_label "FAULT3"
 		(shape input)
-		(at 224.79 69.85 0)
+		(at 378.46 241.3 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -24500,9 +24693,9 @@
 			)
 			(justify left)
 		)
-		(uuid "c5587065-31f8-4696-ba71-21b6b08250ed")
+		(uuid "c5c8daf0-7bd0-4cbe-bc0b-9253803d845c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.741 69.85 0)
+			(at 378.46 232.2561 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24886,6 +25079,50 @@
 			)
 		)
 	)
+	(global_label "OE"
+		(shape input)
+		(at 292.1 261.62 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cef31227-5952-4ca8-864b-9554e26aa132")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 292.1 266.4305 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 281.94 152.4 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cf565faf-3a74-4410-a8cd-a12db903e33e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 281.94 158.6015 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "CD16"
 		(shape input)
 		(at 664.21 127 90)
@@ -25194,6 +25431,28 @@
 			)
 		)
 	)
+	(global_label "FAULT3"
+		(shape input)
+		(at 375.92 219.71 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d6861f2f-0ede-4862-81ea-cb0fa1d736d1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 384.9639 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 466.09 63.5 90)
@@ -25306,7 +25565,7 @@
 	)
 	(global_label "MS4"
 		(shape input)
-		(at 388.62 241.3 90)
+		(at 330.2 241.3 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -25316,7 +25575,7 @@
 		)
 		(uuid "da3e7915-15f1-4416-816f-0cdcb9272de8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 388.62 235.0986 90)
+			(at 330.2 235.0986 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25700,6 +25959,28 @@
 			)
 		)
 	)
+	(global_label "FAULT4"
+		(shape input)
+		(at 391.16 241.3 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e505727d-446c-48cd-9d2d-f2da43b086ea")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 391.16 232.2561 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "5K_VBAT"
 		(shape input)
 		(at 317.754 315.468 0)
@@ -25856,7 +26137,7 @@
 	)
 	(global_label "3_3V"
 		(shape input)
-		(at 379.73 157.48 0)
+		(at 383.54 157.48 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -25866,7 +26147,7 @@
 		)
 		(uuid "e751d0d6-d105-4aaa-8e83-546abbee0898")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 386.5362 157.48 0)
+			(at 390.3462 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25986,28 +26267,6 @@
 			)
 		)
 	)
-	(global_label "USB_D-"
-		(shape input)
-		(at 224.79 67.31 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "eacfcea6-072a-4bf7-96a2-81218574c7bd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.741 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "GND"
 		(shape input)
 		(at 571.5 179.07 270)
@@ -26092,6 +26351,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "FAULT2"
+		(shape input)
+		(at 375.92 222.25 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ec25ffbe-86f6-4b4f-a80c-6d2cb4166e12")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 384.9639 222.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -26230,7 +26511,7 @@
 	)
 	(global_label "3_3V"
 		(shape input)
-		(at 379.73 114.3 0)
+		(at 383.54 114.3 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -26240,7 +26521,7 @@
 		)
 		(uuid "f233013c-c157-4dd1-9ef8-ad1d865ad83f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 386.5362 114.3 0)
+			(at 390.3462 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -26492,28 +26773,6 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape input)
-		(at 393.7 261.62 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f5f6cea3-f740-4b6b-9970-dc7e0fcbc889")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 393.7 267.7421 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "MS0"
 		(shape input)
 		(at 356.87 52.07 90)
@@ -26626,7 +26885,7 @@
 	)
 	(global_label "3_3V"
 		(shape input)
-		(at 379.73 64.77 0)
+		(at 383.54 64.77 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -26636,7 +26895,7 @@
 		)
 		(uuid "f9023c38-8d6a-4007-ba98-5dbf253577d6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 386.5362 64.77 0)
+			(at 390.3462 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27110,7 +27369,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 129.54 50.8 0)
 			(effects
 				(font
@@ -27119,7 +27378,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 120.9548 48.26 0)
 			(effects
 				(font
@@ -27188,7 +27447,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 112.649 50.927 0)
 			(effects
 				(font
@@ -27197,7 +27456,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 116.5352 55.88 0)
 			(effects
 				(font
@@ -27418,7 +27677,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 36.957 100.711 0)
 			(effects
 				(font
@@ -27427,7 +27686,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 41.91 96.8248 0)
 			(effects
 				(font
@@ -27496,7 +27755,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 66.929 96.647 0)
 			(effects
 				(font
@@ -27505,7 +27764,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 68.8848 93.98 0)
 			(effects
 				(font
@@ -27557,16 +27816,17 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x03_Male")
+		(lib_id "Connector_Generic:Conn_01x03")
 		(at 48.26 118.11 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00006068f329")
 		(property "Reference" "J2"
-			(at 44.196 119.38 0)
+			(at 52.324 119.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27575,7 +27835,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03_Female"
-			(at 36.068 122.428 0)
+			(at 60.452 122.428 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27601,7 +27861,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 48.26 118.11 0)
 			(effects
 				(font
@@ -27721,7 +27981,7 @@
 				)
 			)
 		)
-		(property "Value" "Boot"
+		(property "Value" "SW_Push"
 			(at 38.1 54.7624 0)
 			(effects
 				(font
@@ -27874,7 +28134,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 36.957 66.421 0)
 			(effects
 				(font
@@ -27883,7 +28143,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 41.91 62.5348 0)
 			(effects
 				(font
@@ -27952,7 +28212,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 66.929 63.627 0)
 			(effects
 				(font
@@ -27961,7 +28221,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 68.8848 60.96 0)
 			(effects
 				(font
@@ -28064,7 +28324,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C95781"
 			(at 69.85 55.88 0)
 			(effects
 				(font
@@ -28141,7 +28401,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 50.546 214.503 0)
 			(effects
 				(font
@@ -28220,7 +28480,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C95781"
 			(at 69.85 45.72 0)
 			(effects
 				(font
@@ -28298,6 +28558,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C22975"
+			(at 26.67 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "91c60d44-f169-43c9-8fd7-4cc8c6df31fa")
 		)
@@ -28367,6 +28636,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C22975"
+			(at 31.75 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "82c4d9f8-cb37-4f80-b6b3-da112be28447")
 		)
@@ -28390,7 +28668,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "003cf768-429d-45c1-9f47-9536588dda8d")
 		(property "Reference" "S_P_3"
 			(at 502.92 66.548 90)
@@ -28484,7 +28762,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 319.7352 469.9 0)
 			(effects
 				(font
@@ -28503,6 +28781,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 318.77 466.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C14665"
 			(at 318.77 466.09 0)
 			(effects
 				(font
@@ -28533,7 +28820,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "014628bb-e83b-4a40-bb4e-e1a612452c26")
 		(property "Reference" "D5"
@@ -28666,6 +28953,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 664.21 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "6a22a372-1101-4f1d-8c4b-97d3952cb209")
 		)
@@ -28688,7 +28984,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "01e4b660-956a-4515-893b-db8d2d54ac71")
 		(property "Reference" "PUMP9"
@@ -28709,7 +29005,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 277.368 320.802 0)
 			(effects
 				(font
@@ -28779,7 +29075,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 665.6832 332.359 0)
 			(effects
 				(font
@@ -28798,6 +29094,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 664.718 328.549 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 664.718 328.549 0)
 			(effects
 				(font
@@ -28828,7 +29133,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "031f1223-428b-4313-89a8-28e0322a84b5")
 		(property "Reference" "D11"
@@ -28839,7 +29144,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "GREEN"
 			(at 356.616 482.9175 0)
 			(effects
 				(font
@@ -28866,6 +29171,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 359.41 481.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 359.41 481.33 0)
 			(effects
 				(font
@@ -28945,7 +29259,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 419.1 147.32 0)
 			(effects
 				(font
@@ -29026,6 +29340,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 150.495 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9c9d2152-657b-4584-bde5-0d2050a747c0")
 		)
@@ -29096,6 +29419,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 563.88 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "ecaa32e3-df5a-4110-9963-2b27f719f0d2")
 		)
@@ -29129,7 +29461,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 634.492 155.448 0)
 			(effects
 				(font
@@ -29138,7 +29470,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 636.5748 149.86 0)
 			(effects
 				(font
@@ -29157,6 +29489,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 637.54 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 637.54 153.67 0)
 			(effects
 				(font
@@ -29187,7 +29528,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "06503f82-60dd-4280-83cb-34d1f1c7a461")
 		(property "Reference" "D5"
@@ -29283,7 +29624,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 668.782 155.448 0)
 			(effects
 				(font
@@ -29292,7 +29633,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 670.8648 149.86 0)
 			(effects
 				(font
@@ -29311,6 +29652,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 671.83 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 671.83 153.67 0)
 			(effects
 				(font
@@ -29390,7 +29740,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 546.1 356.87 0)
 			(effects
 				(font
@@ -29479,7 +29829,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 454.66 73.66 0)
 			(effects
 				(font
@@ -29534,7 +29884,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 317.5 361.95 0)
 			(effects
 				(font
@@ -29561,7 +29911,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 317.5 361.95 0)
 			(effects
 				(font
@@ -29647,6 +29997,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 490.22 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "58ef054a-2b54-4f53-849a-0715ac1bdd90")
 		)
@@ -29716,6 +30075,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C22975"
+			(at 54.61 199.644 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8e4cbaa3-33cc-4603-a75e-ad939d158b62")
 		)
@@ -29759,7 +30127,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 563.88 95.25 0)
 			(effects
 				(font
@@ -29896,7 +30264,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 488.95 73.66 0)
 			(effects
 				(font
@@ -29931,7 +30299,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0e0edf49-6ffb-4663-b838-e1462fe4bcd9")
 		(property "Reference" "S_P_8"
 			(at 671.83 66.802 90)
@@ -30023,7 +30391,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 646.3792 303.403 0)
 			(effects
 				(font
@@ -30157,7 +30525,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "0e6bfc7c-a8ca-4acb-86b3-da7634fcf4cd")
 		(property "Reference" "CD1"
@@ -30195,6 +30563,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 278.13 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 278.13 67.31 0)
 			(effects
 				(font
@@ -30271,6 +30648,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 420.37 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "2e9cef4f-4339-41ad-8703-de0f17464990")
 		)
@@ -30305,7 +30691,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 512.445 332.994 0)
 			(effects
 				(font
@@ -30315,7 +30701,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 518.16 328.2188 0)
 			(effects
 				(font
@@ -30390,7 +30776,7 @@
 				)
 			)
 		)
-		(property "Value" "R"
+		(property "Value" "1k"
 			(at 673.1 327.787 90)
 			(effects
 				(font
@@ -30417,6 +30803,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 673.1 329.819 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C95781"
 			(at 673.1 329.819 0)
 			(effects
 				(font
@@ -30493,7 +30888,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C90319"
+		(property "LCSC" ""
+			(at 133.985 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C520271"
 			(at 133.985 299.72 0)
 			(effects
 				(font
@@ -30530,7 +30934,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "12bd129a-cf86-4865-a1bd-3dfe5a30f757")
 		(property "Reference" "D5"
@@ -30626,7 +31030,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 568.452 80.518 0)
 			(effects
 				(font
@@ -30635,7 +31039,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 570.5348 74.93 0)
 			(effects
 				(font
@@ -30662,6 +31066,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C49678"
+			(at 571.5 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c8ef1cc0-79f9-4f93-8a8d-b03d128cbe00")
 		)
@@ -30672,6 +31085,84 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "CTimer5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 281.94 148.59 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1360ea8e-5ecb-4c6d-b98b-c4259157527d")
+		(property "Reference" "C18"
+			(at 284.861 147.4216 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 284.861 149.733 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
+			(at 280.9748 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 281.94 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 281.94 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
+			(at 281.94 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4a481024-fd06-4dc1-b064-7128abe951f1")
+		)
+		(pin "2"
+			(uuid "0423095b-fbf8-4188-a859-99cb520c751f")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "C18")
 					(unit 1)
 				)
 			)
@@ -30780,7 +31271,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 499.872 155.448 0)
 			(effects
 				(font
@@ -30789,7 +31280,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 501.9548 149.86 0)
 			(effects
 				(font
@@ -30808,6 +31299,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 502.92 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 502.92 153.67 0)
 			(effects
 				(font
@@ -30887,7 +31387,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 523.24 73.66 0)
 			(effects
 				(font
@@ -30922,7 +31422,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "16613da2-af9d-44d1-b2d6-19ce769a3fa3")
 		(property "Reference" "S_P_1"
 			(at 433.07 65.024 90)
@@ -31041,6 +31541,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 624.84 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "81599349-7eb2-4c2b-82db-1dbc813be039")
 		)
@@ -31104,6 +31613,15 @@
 			)
 		)
 		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24"
+			(at 354.33 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C496123"
 			(at 354.33 64.77 0)
 			(effects
 				(font
@@ -31221,7 +31739,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_1206_3216Metric_Pad1.33x1.80mm"
 			(at 134.3152 215.9 0)
 			(effects
 				(font
@@ -31248,7 +31766,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C13585"
+		(property "LCSC" ""
+			(at 133.35 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C13585"
 			(at 133.35 212.09 0)
 			(effects
 				(font
@@ -31280,15 +31807,15 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 327.66 237.49 270)
+		(at 372.11 224.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "171bfd17-0a4e-4052-90c3-c25ba836589f")
 		(property "Reference" "P_FAULT1"
-			(at 323.85 236.5375 90)
+			(at 371.1575 228.6 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31297,7 +31824,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 323.85 233.9975 90)
+			(at 368.6175 228.6 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31306,7 +31833,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 327.66 237.49 0)
+			(at 372.11 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31315,7 +31842,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 327.66 237.49 0)
+			(at 372.11 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31324,7 +31851,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 327.66 237.49 0)
+			(at 372.11 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
+			(at 372.11 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31403,7 +31939,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 327.66 356.87 0)
 			(effects
 				(font
@@ -31443,7 +31979,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "19b9e0b1-6f3d-4e49-8289-aacdafbe4fd8")
 		(property "Reference" "J2"
 			(at 99.314 257.302 90)
@@ -31570,6 +32106,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 596.9 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "a59448ff-711b-4dc3-9ebd-6e88a3d05628")
 		)
@@ -31604,7 +32149,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 389.255 331.724 0)
 			(effects
 				(font
@@ -31613,7 +32158,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 394.97 326.9488 0)
 			(effects
 				(font
@@ -31723,6 +32268,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 558.8 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "30c79462-4363-419c-ad47-b80c5514aae1")
 		)
@@ -31756,7 +32310,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 601.472 155.448 0)
 			(effects
 				(font
@@ -31765,7 +32319,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 603.5548 149.86 0)
 			(effects
 				(font
@@ -31784,6 +32338,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 604.52 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 604.52 153.67 0)
 			(effects
 				(font
@@ -31835,7 +32398,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 167.9702 318.77 0)
 			(effects
 				(font
@@ -31862,7 +32425,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" " C15008"
+		(property "LCSC" ""
+			(at 167.005 314.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C45783"
 			(at 167.005 314.96 0)
 			(effects
 				(font
@@ -31910,7 +32482,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 430.022 79.248 0)
 			(effects
 				(font
@@ -31919,7 +32491,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 432.1048 73.66 0)
 			(effects
 				(font
@@ -31938,6 +32510,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 433.07 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 433.07 77.47 0)
 			(effects
 				(font
@@ -32023,6 +32604,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C2930032"
+			(at 87.503 298.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "246c7951-7100-41f1-9e3a-a38753c45e2b")
 		)
@@ -32062,7 +32652,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 634.492 80.518 0)
 			(effects
 				(font
@@ -32071,7 +32661,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 636.5748 74.93 0)
 			(effects
 				(font
@@ -32090,6 +32680,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 637.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 637.54 78.74 0)
 			(effects
 				(font
@@ -32120,7 +32719,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "259a9ea1-51b5-4996-afc6-3a5d2a7eae89")
 		(property "Reference" "SD5"
 			(at 561.848 87.884 0)
@@ -32165,6 +32764,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 560.07 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "72b1f292-c81f-47ac-8180-d8b7c1c1e5f4")
 		)
@@ -32198,7 +32806,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 516.255 449.58 0)
 			(effects
 				(font
@@ -32207,7 +32815,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 511.5052 458.47 0)
 			(effects
 				(font
@@ -32311,6 +32919,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 490.22 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "43a7ab7c-9704-4361-98cb-d7adf30e4bd1")
 		)
@@ -32373,6 +32990,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 447.04 499.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C2907096"
 			(at 447.04 499.11 0)
 			(effects
 				(font
@@ -32451,6 +33077,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 461.01 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "0bbee04c-3045-4da9-92dd-cc559f8ded31")
 		)
@@ -32519,6 +33154,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 591.82 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "d379b601-032e-4dfd-9f03-b5770f326e58")
 		)
@@ -32562,7 +33206,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 563.88 168.91 0)
 			(effects
 				(font
@@ -32670,7 +33314,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 421.9702 464.185 0)
 			(effects
 				(font
@@ -32689,6 +33333,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 421.005 460.375 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 421.005 460.375 0)
 			(effects
 				(font
@@ -32765,6 +33418,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 667.512 233.172 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b73a317a-5c56-472f-9d4b-ff429ae81bbd")
 		)
@@ -32828,6 +33490,15 @@
 			)
 		)
 		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24"
+			(at 354.33 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C496123"
 			(at 354.33 157.48 0)
 			(effects
 				(font
@@ -32924,7 +33595,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "33118f95-4a5b-4e2e-80da-75478f55ad77")
 		(property "Reference" "D5"
@@ -33004,76 +33675,6 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 447.04 508 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3347b0b5-aed3-4fe5-bb19-ac44299bd99b")
-		(property "Reference" "C74"
-			(at 450.85 506.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "200nF"
-			(at 450.85 509.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 448.0052 511.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 447.04 508 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 447.04 508 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "090e3de7-16c1-4677-8ee7-07dd3b2cb4be")
-		)
-		(pin "2"
-			(uuid "00798881-19f2-4089-ba6c-78f4479e383c")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "C74")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
 		(at 468.63 153.67 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -33090,7 +33691,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 465.582 155.448 0)
 			(effects
 				(font
@@ -33099,7 +33700,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 467.6648 149.86 0)
 			(effects
 				(font
@@ -33118,6 +33719,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 468.63 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 468.63 153.67 0)
 			(effects
 				(font
@@ -33281,6 +33891,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C780769"
+			(at 146.812 201.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "137f50c4-153b-4f74-aeb0-e8821ec75a01")
 		)
@@ -33321,7 +33940,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "35eda72b-2b20-40f5-b9da-c6101f5ff3fd")
 		(property "Reference" "TP1"
@@ -33387,7 +34006,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "379cdf12-9f9d-4247-8d67-dbaa7b1edf82")
 		(property "Reference" "S_P_2"
 			(at 468.63 66.802 90)
@@ -33500,6 +34119,15 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 461.01 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C212284"
 			(at 461.01 99.06 0)
 			(effects
 				(font
@@ -33650,6 +34278,25 @@
 				(hide yes)
 			)
 		)
+		(property "Description_1" "\n4A, Multi-Chemistry Battery Charger\nWith Photovoltaic Cell MPPT Function\n"
+			(at 423.545 486.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C150555"
+			(at 423.545 486.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f8271661-eef6-4f1e-9743-00e6c72a7bbb")
 		)
@@ -33696,7 +34343,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "38ddd4b3-ab82-4cf2-9ba9-1bbde465d66e")
 		(property "Reference" "SD1"
 			(at 423.418 86.614 0)
@@ -33741,6 +34388,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 421.64 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "52abf2d5-f7df-424b-b649-423f40c2534a")
 		)
@@ -33764,7 +34420,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3997e6bf-100d-4827-bac3-64f28f2df9f3")
 		(property "Reference" "S_P_15"
 			(at 635 147.32 90)
@@ -33965,6 +34621,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C5144558"
+			(at 337.82 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "cf2d89ea-ad7a-410f-8e72-eb5182a257df")
 		)
@@ -34053,7 +34718,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 640.715 315.1378 0)
 			(effects
 				(font
@@ -34096,16 +34761,17 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x03_Male")
+		(lib_id "Connector_Generic:Conn_01x03")
 		(at 582.422 271.272 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3b98b622-85f5-4eae-b614-d341d3b713b1")
 		(property "Reference" "J1"
-			(at 578.358 272.542 0)
+			(at 586.486 272.542 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34114,7 +34780,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03_Female"
-			(at 570.23 275.59 0)
+			(at 594.614 275.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34140,7 +34806,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 582.422 271.272 0)
 			(effects
 				(font
@@ -34174,7 +34840,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3c80f110-8369-4317-99e0-98baf78d1108")
 		(property "Reference" "J2"
 			(at 464.82 248.285 0)
@@ -34276,7 +34942,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 601.472 80.518 0)
 			(effects
 				(font
@@ -34285,7 +34951,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 603.5548 74.93 0)
 			(effects
 				(font
@@ -34304,6 +34970,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 604.52 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 604.52 78.74 0)
 			(effects
 				(font
@@ -34355,7 +35030,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 598.17 168.91 0)
 			(effects
 				(font
@@ -34443,7 +35118,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "3e2f0808-1485-4423-82a5-fb6327bb31bf")
 		(property "Reference" "PUMP6"
@@ -34464,7 +35139,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 477.52 320.04 0)
 			(effects
 				(font
@@ -34513,7 +35188,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "3edcb6c0-10d5-433c-99e2-b7226e393cf8")
 		(property "Reference" "D98"
@@ -34525,7 +35200,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "BLUE"
 			(at 403.86 486.0925 90)
 			(effects
 				(font
@@ -34553,6 +35228,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 400.05 483.235 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
 			(at 400.05 483.235 0)
 			(effects
 				(font
@@ -34631,6 +35315,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 400.05 475.615 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f862c337-c67c-4882-b377-489f9a51bdc1")
 		)
@@ -34653,7 +35346,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "421c599b-4cd1-4d3c-92b5-76708c5e738f")
 		(property "Reference" "TP8"
@@ -34720,7 +35413,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "42bc44fc-f4fb-40fd-b081-848be7d1f05c")
 		(property "Reference" "PUMP5"
@@ -34741,7 +35434,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 447.04 320.04 0)
 			(effects
 				(font
@@ -34785,15 +35478,15 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 345.44 237.49 270)
+		(at 372.11 207.01 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "431add7c-2a24-4eae-ae69-26f50675a95a")
 		(property "Reference" "P_FAULT8"
-			(at 341.63 236.5375 90)
+			(at 371.1575 210.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34802,7 +35495,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 341.63 233.9975 90)
+			(at 368.6175 210.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34811,7 +35504,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 345.44 237.49 0)
+			(at 372.11 207.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34820,7 +35513,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 345.44 237.49 0)
+			(at 372.11 207.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34829,7 +35522,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 345.44 237.49 0)
+			(at 372.11 207.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
+			(at 372.11 207.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34899,6 +35601,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 150.495 320.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C118911"
 			(at 150.495 320.04 0)
 			(effects
 				(font
@@ -34978,6 +35689,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 624.84 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "66ac6317-c906-4290-ac95-aeec4e08280a")
 		)
@@ -35000,7 +35720,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "44ad3365-09c5-4acc-a334-941b9df2f3eb")
 		(property "Reference" "SD9"
 			(at 423.418 161.544 0)
@@ -35037,6 +35757,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 421.64 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 421.64 158.75 0)
 			(effects
 				(font
@@ -35088,7 +35817,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 414.02 361.95 0)
 			(effects
 				(font
@@ -35115,7 +35844,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 414.02 361.95 0)
 			(effects
 				(font
@@ -35156,7 +35885,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "45d7a4e3-109a-456b-b3ab-e661efdc9a80")
 		(property "Reference" "SolarIn2"
 			(at 269.24 461.645 0)
@@ -35269,7 +35998,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 473.71 231.14 0)
 			(effects
 				(font
@@ -35355,7 +36084,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 474.98 265.43 0)
 			(effects
 				(font
@@ -35444,7 +36173,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 523.24 148.59 0)
 			(effects
 				(font
@@ -35527,7 +36256,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 360.68 356.87 0)
 			(effects
 				(font
@@ -35616,7 +36345,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 424.18 356.87 0)
 			(effects
 				(font
@@ -35702,6 +36431,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 524.51 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "e674dfe4-bb78-4f1d-a2c6-30908acfade5")
 		)
@@ -35735,7 +36473,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 668.782 80.518 0)
 			(effects
 				(font
@@ -35744,7 +36482,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 670.8648 74.93 0)
 			(effects
 				(font
@@ -35763,6 +36501,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 671.83 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 671.83 78.74 0)
 			(effects
 				(font
@@ -35813,7 +36560,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 54.102 263.906 0)
 			(effects
 				(font
@@ -35840,7 +36587,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 54.102 263.906 0)
 			(effects
 				(font
@@ -35886,7 +36633,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.491k"
+		(property "Value" "2.491K"
 			(at 471.17 499.11 0)
 			(effects
 				(font
@@ -35922,6 +36669,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C2930072"
+			(at 468.63 497.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8a0315f9-e256-4687-b72e-17a5bc091548")
 		)
@@ -35932,6 +36688,84 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "R32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 453.39 508 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4cf8d8c0-168d-48c3-9ae8-1b6216f641bd")
+		(property "Reference" "C20"
+			(at 457.835 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 459.105 502.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
+			(at 454.3552 511.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 453.39 508 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 453.39 508 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
+			(at 453.39 508 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "dafdc4cf-f8df-46e5-9f8e-c082c402c655")
+		)
+		(pin "2"
+			(uuid "f5110051-0ef0-42db-ab05-7ad584d8d08d")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "C20")
 					(unit 1)
 				)
 			)
@@ -35990,6 +36824,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C6986"
+			(at 292.1 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "10a7a161-f530-4b0c-bc1f-192334e5a1e1")
 		)
@@ -36031,7 +36874,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4e8494c4-b893-44d6-b2e2-cd2bc9dfe367")
 		(property "Reference" "S_P_6"
 			(at 604.52 66.802 90)
@@ -36105,7 +36948,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4ebf7bf2-20bd-48f8-ad30-efeea43feec0")
 		(property "Reference" "S_P_12"
 			(at 534.67 147.32 90)
@@ -36227,7 +37070,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 590.55 73.66 0)
 			(effects
 				(font
@@ -36309,7 +37152,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 341.63 462.28 0)
 			(effects
 				(font
@@ -36349,7 +37192,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "513e2127-a6ab-4b4e-bd8a-1ba1ef0e9dc0")
 		(property "Reference" "D5"
@@ -36481,6 +37324,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 150.495 303.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "42bff092-b7d8-42a9-9922-8917db40f1c9")
 		)
@@ -36552,7 +37404,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 623.57 73.66 0)
 			(effects
 				(font
@@ -36626,6 +37478,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 468.63 488.315 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C2907149"
 			(at 468.63 488.315 0)
 			(effects
 				(font
@@ -36741,7 +37602,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "556d0d32-2548-4493-8b29-6dea6d8ebb66")
 		(property "Reference" "D5"
@@ -36826,7 +37687,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "559263d0-487d-489c-9d5e-c1ccbadeede2")
 		(property "Reference" "SD7"
 			(at 627.888 87.884 0)
@@ -36871,6 +37732,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 626.11 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "415187d3-5981-44da-bf89-6a353dea45e6")
 		)
@@ -36893,7 +37763,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "5825a8e9-b336-46d0-82df-239d5a99dac3")
 		(property "Reference" "D5"
@@ -37027,7 +37897,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 492.76 129.54 0)
 			(effects
 				(font
@@ -37109,6 +37979,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 425.45 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "2cdefed9-285d-4515-9578-4d2c632833ea")
 		)
@@ -37131,7 +38010,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "5b64d75d-2004-49a4-b8d2-de19648ebfe7")
 		(property "Reference" "SIGNAL1"
@@ -37169,6 +38048,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 297.18 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 297.18 67.31 0)
 			(effects
 				(font
@@ -37237,6 +38125,15 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 420.37 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C212284"
 			(at 420.37 167.64 0)
 			(effects
 				(font
@@ -37394,7 +38291,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 561.34 54.61 0)
 			(effects
 				(font
@@ -37429,7 +38326,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "5d16c1c7-49b4-4e2a-a8ee-e19a57c1c517")
 		(property "Reference" "battery1"
 			(at 699.77 307.975 0)
@@ -37440,7 +38337,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x02_Socket"
+		(property "Value" "XT30"
 			(at 699.77 305.435 0)
 			(effects
 				(font
@@ -37468,6 +38365,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 698.5 307.975 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C108769"
 			(at 698.5 307.975 0)
 			(effects
 				(font
@@ -37544,7 +38450,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 444.5 231.14 0)
 			(effects
 				(font
@@ -37584,7 +38490,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "5f9b896c-7554-4260-a44c-1ec6e751f7df")
 		(property "Reference" "SD13"
 			(at 561.848 162.814 0)
@@ -37621,6 +38527,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 560.07 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 560.07 160.02 0)
 			(effects
 				(font
@@ -37670,7 +38585,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 525.145 445.77 0)
 			(effects
 				(font
@@ -37697,7 +38612,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 525.145 445.77 0)
 			(effects
 				(font
@@ -37783,6 +38698,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C5144558"
+			(at 388.62 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "0b9540c5-694f-41df-82bf-6ed18bdf86a6")
 		)
@@ -37854,7 +38778,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "639e21ac-5572-4dd3-8e5d-f5059e40fd12")
 		(property "Reference" "S_P_9"
 			(at 430.53 146.05 90)
@@ -38005,7 +38929,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "63e9631d-ca47-4964-89e4-7c459387d5a9")
 		(property "Reference" "SD3"
 			(at 493.268 89.154 0)
@@ -38050,6 +38974,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 491.49 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e0bcb29d-11ee-4ef8-ba9c-28e4e96ca617")
 		)
@@ -38084,7 +39017,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 421.005 331.978 0)
 			(effects
 				(font
@@ -38093,7 +39026,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 426.72 327.2028 0)
 			(effects
 				(font
@@ -38157,7 +39090,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "64a248e6-b018-447f-9935-42c3a77e798c")
 		(property "Reference" "ExtCharge1"
@@ -38168,7 +39101,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02"
+		(property "Value" "XT30"
 			(at 262.128 427.228 0)
 			(effects
 				(font
@@ -38176,7 +39109,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_AMASS:AMASS_XT30UPB-M_1x02_P5.0mm_Vertical"
+		(property "Footprint" "Connector_AMASS:AMASS_XT30UPB-F_1x02_P5.0mm_Vertical"
 			(at 262.128 433.578 0)
 			(effects
 				(font
@@ -38195,6 +39128,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 262.128 433.578 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C108769"
 			(at 262.128 433.578 0)
 			(effects
 				(font
@@ -38262,6 +39204,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 287.02 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C5144558"
 			(at 287.02 251.46 0)
 			(effects
 				(font
@@ -38361,7 +39312,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_1206_3216Metric_Pad1.33x1.80mm"
 			(at 94.3102 317.5 0)
 			(effects
 				(font
@@ -38388,7 +39339,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C13585"
+		(property "LCSC" ""
+			(at 93.345 313.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C13585"
 			(at 93.345 313.69 0)
 			(effects
 				(font
@@ -38550,6 +39510,15 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 529.59 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C212284"
 			(at 529.59 99.06 0)
 			(effects
 				(font
@@ -38792,7 +39761,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 657.86 73.66 0)
 			(effects
 				(font
@@ -38875,7 +39844,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 594.36 54.61 0)
 			(effects
 				(font
@@ -38921,7 +39890,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 542.925 332.994 0)
 			(effects
 				(font
@@ -38930,7 +39899,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 548.64 328.2188 0)
 			(effects
 				(font
@@ -39022,7 +39991,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-manual.pdf"
+		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_MOSFETs"
 			(at 413.385 447.04 0)
 			(effects
 				(font
@@ -39031,7 +40000,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "P-MOSFET transistor, drain/source/gate"
 			(at 426.085 447.04 0)
 			(effects
 				(font
@@ -39060,6 +40029,15 @@
 		)
 		(property "Sim.Pins" "1=D 2=G 3=S"
 			(at 410.845 447.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C2833150"
+			(at 426.085 447.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -39140,6 +40118,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 563.88 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "800c998e-9b8c-47cf-98f0-7f1874f32b81")
 		)
@@ -39173,7 +40160,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 568.452 155.448 0)
 			(effects
 				(font
@@ -39182,7 +40169,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 570.5348 149.86 0)
 			(effects
 				(font
@@ -39201,6 +40188,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 571.5 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 571.5 153.67 0)
 			(effects
 				(font
@@ -39252,7 +40248,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 698.5 168.91 0)
 			(effects
 				(font
@@ -39387,6 +40383,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 314.96 466.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "36a5906d-c5d5-42de-ac45-ad8ddf131ff3")
 		)
@@ -39429,7 +40434,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 53.975 316.23 0)
 			(effects
 				(font
@@ -39456,7 +40461,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 53.975 316.23 0)
 			(effects
 				(font
@@ -39511,7 +40516,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 494.03 167.64 0)
 			(effects
 				(font
@@ -39648,7 +40653,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 527.05 129.54 0)
 			(effects
 				(font
@@ -39693,7 +40698,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 499.872 80.518 0)
 			(effects
 				(font
@@ -39702,7 +40707,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 501.9548 74.93 0)
 			(effects
 				(font
@@ -39721,6 +40726,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 502.92 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 502.92 78.74 0)
 			(effects
 				(font
@@ -39752,7 +40766,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6fc21bc0-4f1f-4a73-b17b-aa2e5391055e")
 		(property "Reference" "S_P_5"
 			(at 571.5 66.548 90)
@@ -39871,7 +40885,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 447.04 265.43 0)
 			(effects
 				(font
@@ -39960,7 +40974,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 485.14 356.87 0)
 			(effects
 				(font
@@ -40128,6 +41142,25 @@
 				(hide yes)
 			)
 		)
+		(property "Description_1" "\nMulti-chemistry Impedance Track™ standalone fuel gauge | battery gas gauge\n"
+			(at 604.012 313.563 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C91302"
+			(at 604.012 313.563 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "33f9c117-d5a1-4a37-abbc-d6e8550109e3")
 		)
@@ -40234,6 +41267,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C23024"
+			(at 661.416 280.289 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8ae8bea4-94b4-4ce7-aba6-6b946ce8e13a")
 		)
@@ -40275,7 +41317,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 130.175 302.5648 0)
 			(effects
 				(font
@@ -40302,7 +41344,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" ""
+			(at 126.365 303.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 126.365 303.53 0)
 			(effects
 				(font
@@ -40340,7 +41391,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "7a1a2d26-5287-4618-b73a-2caad22e5c5c")
 		(property "Reference" "S_P_4"
 			(at 537.464 66.802 90)
@@ -40461,6 +41512,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 529.59 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "2f0ae54e-d34b-4e0d-b367-ff8e3cde022e")
 		)
@@ -40484,7 +41544,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "7b38464c-ebeb-403d-b8ad-183b9023e6c9")
 		(property "Reference" "S_P_11"
 			(at 500.38 147.32 90)
@@ -40558,7 +41618,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "7c62f4d3-1cf7-4fa2-a112-701dfb3880ab")
 		(property "Reference" "LIGHT1"
@@ -40577,7 +41637,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 182.88 315.595 0)
 			(effects
 				(font
@@ -40674,6 +41734,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C2930072"
+			(at 396.24 501.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "20e6785a-b514-42e8-b8c5-c88f621991ad")
 		)
@@ -40744,6 +41813,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 495.3 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "7f2ab94c-49bf-45ce-ae76-a0053931fa07")
 		)
@@ -40787,7 +41865,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 529.59 93.98 0)
 			(effects
 				(font
@@ -40875,7 +41953,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "7d96651a-292d-43cc-aa2d-419126cd57a5")
 		(property "Reference" "D5"
@@ -40972,7 +42050,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "25V 10uF"
+		(property "Value" "10uF"
 			(at 481.33 452.755 0)
 			(effects
 				(font
@@ -40981,7 +42059,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_1206_3216Metric_Pad1.33x1.80mm"
 			(at 479.1202 455.295 0)
 			(effects
 				(font
@@ -41000,6 +42078,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 478.155 451.485 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C13585"
 			(at 478.155 451.485 0)
 			(effects
 				(font
@@ -41136,7 +42223,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SMB"
+		(property "Footprint" "PCM_Diode_SMD_Handsoldering_AKL:D_SMAFL"
 			(at 447.04 451.485 0)
 			(effects
 				(font
@@ -41155,6 +42242,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 447.04 451.485 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C5359893"
 			(at 447.04 451.485 0)
 			(effects
 				(font
@@ -41205,7 +42301,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 75.565 313.055 0)
 			(effects
 				(font
@@ -41216,7 +42312,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://assets.nexperia.com/documents/data-sheet/BSS84.pdf"
 			(at 70.485 311.15 0)
 			(effects
 				(font
@@ -41226,7 +42322,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23"
 			(at 70.485 311.15 0)
 			(effects
 				(font
@@ -41235,7 +42331,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C238680"
 			(at 70.485 311.15 0)
 			(effects
 				(font
@@ -41269,7 +42365,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8081e0c8-926f-45f6-b7a5-d43c8b9f78c7")
 		(property "Reference" "SD11"
 			(at 493.268 162.814 0)
@@ -41306,6 +42402,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 491.49 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 491.49 160.02 0)
 			(effects
 				(font
@@ -41357,7 +42462,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 698.5 93.98 0)
 			(effects
 				(font
@@ -41541,7 +42646,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "25V 10uF"
+		(property "Value" "10uF"
 			(at 368.3 454.66 0)
 			(effects
 				(font
@@ -41550,7 +42655,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_1206_3216Metric_Pad1.33x1.80mm"
 			(at 375.6152 459.74 0)
 			(effects
 				(font
@@ -41569,6 +42674,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 374.65 455.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C13585"
 			(at 374.65 455.93 0)
 			(effects
 				(font
@@ -41599,7 +42713,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8332b305-364d-4759-9189-c5914c392da8")
 		(property "Reference" "SD14"
 			(at 594.868 162.814 0)
@@ -41636,6 +42750,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 593.09 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 593.09 160.02 0)
 			(effects
 				(font
@@ -41715,7 +42838,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 627.38 54.61 0)
 			(effects
 				(font
@@ -41770,7 +42893,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 732.79 93.98 0)
 			(effects
 				(font
@@ -41904,6 +43027,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 455.93 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "3b8919eb-6201-408e-a19e-9a9528750e5d")
 		)
@@ -41974,6 +43106,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C22809"
+			(at 661.416 289.941 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "34fcc7c7-186b-42bc-ba79-5411fc79ecb6")
 		)
@@ -42017,7 +43158,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 659.8412 337.439 0)
 			(effects
 				(font
@@ -42036,6 +43177,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 658.876 333.629 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 658.876 333.629 0)
 			(effects
 				(font
@@ -42066,7 +43216,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "866d3e46-9c45-4fae-aa67-7dab00a7b166")
 		(property "Reference" "SD4"
 			(at 527.558 89.154 0)
@@ -42111,6 +43261,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 525.78 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4c4b7aef-e2f2-447f-9ba0-b9cd9f89d653")
 		)
@@ -42144,7 +43303,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 534.162 155.448 0)
 			(effects
 				(font
@@ -42153,7 +43312,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 536.2448 149.86 0)
 			(effects
 				(font
@@ -42180,6 +43339,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C49678"
+			(at 537.21 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4468c420-9a9c-418f-a2fc-dcc031fa853c")
 		)
@@ -42190,6 +43358,84 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "CTimer12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 382.27 68.58 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8793efec-f52a-461f-8d41-b3868a5faaf2")
+		(property "Reference" "C11"
+			(at 385.191 67.4116 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 385.191 69.723 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
+			(at 381.3048 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 382.27 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 382.27 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
+			(at 382.27 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ce0d3fd9-1d5e-4edb-bdce-7f773ac72354")
+		)
+		(pin "2"
+			(uuid "b46b9aa6-ec62-4a71-ba75-58475741da25")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "C11")
 					(unit 1)
 				)
 			)
@@ -42221,7 +43467,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 170.18 200.9648 0)
 			(effects
 				(font
@@ -42248,7 +43494,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" ""
+			(at 166.37 201.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 166.37 201.93 0)
 			(effects
 				(font
@@ -42285,7 +43540,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "88feae08-49c6-4fc2-bdef-83122d86f68c")
 		(property "Reference" "D2"
@@ -42296,7 +43551,7 @@
 				)
 			)
 		)
-		(property "Value" "YELLOW"
+		(property "Value" "RED"
 			(at 116.84 109.5375 0)
 			(effects
 				(font
@@ -42323,6 +43578,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 113.03 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
 			(at 113.03 107.95 0)
 			(effects
 				(font
@@ -42402,7 +43666,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 627.38 129.54 0)
 			(effects
 				(font
@@ -42482,6 +43746,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 274.828 436.118 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "0f97c6ef-a4e9-4d12-91bd-38d9384fcd9d")
 		)
@@ -42523,7 +43796,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 630.682 289.7378 0)
 			(effects
 				(font
@@ -42620,6 +43893,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 629.92 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "67308f90-7fad-421f-948b-1797ba396544")
 		)
@@ -42653,7 +43935,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 534.162 80.518 0)
 			(effects
 				(font
@@ -42662,7 +43944,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 536.2448 74.93 0)
 			(effects
 				(font
@@ -42681,6 +43963,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 537.21 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 537.21 78.74 0)
 			(effects
 				(font
@@ -42712,7 +44003,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8c1cc4cb-dd97-4baa-b136-e58cd7cf200c")
 		(property "Reference" "S_P_13"
 			(at 568.96 147.32 90)
@@ -42773,6 +44064,84 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "S_P_13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 447.04 508 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8cc505d6-2f4b-4be7-b90f-225be9d93905")
+		(property "Reference" "C19"
+			(at 451.485 505.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 452.755 502.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
+			(at 448.0052 511.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 447.04 508 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 447.04 508 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
+			(at 447.04 508 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c176f8e6-b200-487e-8209-2eaf67f91d65")
+		)
+		(pin "2"
+			(uuid "92f46c39-7cf5-4cfb-a51f-75b52a6f2f84")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "C19")
 					(unit 1)
 				)
 			)
@@ -42890,7 +44259,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 182.5752 209.55 0)
 			(effects
 				(font
@@ -42917,7 +44286,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" " C15008"
+		(property "LCSC" ""
+			(at 181.61 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C45783"
 			(at 181.61 205.74 0)
 			(effects
 				(font
@@ -42966,7 +44344,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 481.965 332.486 0)
 			(effects
 				(font
@@ -42976,7 +44354,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 487.68 327.7108 0)
 			(effects
 				(font
@@ -43052,7 +44430,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 288.29 165.735 0)
 			(effects
 				(font
@@ -43061,7 +44439,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 291.1348 160.02 0)
 			(effects
 				(font
@@ -43080,6 +44458,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 292.1 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 292.1 163.83 0)
 			(effects
 				(font
@@ -43148,6 +44535,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 621.919 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C95781"
 			(at 621.919 233.68 0)
 			(effects
 				(font
@@ -43227,7 +44623,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 488.95 148.59 0)
 			(effects
 				(font
@@ -43310,7 +44706,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 422.91 53.34 0)
 			(effects
 				(font
@@ -43332,6 +44728,84 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "D6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 382.27 161.29 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "954bc2e7-1526-443f-83b5-022c19b70e49")
+		(property "Reference" "C15"
+			(at 385.191 160.1216 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 385.191 162.433 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
+			(at 381.3048 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 382.27 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 382.27 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
+			(at 382.27 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9f0ba98f-15b4-4ad1-845f-1e81115003df")
+		)
+		(pin "2"
+			(uuid "73fe896a-f67e-4440-a0ac-265a4dd5f6b0")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "C15")
 					(unit 1)
 				)
 			)
@@ -43365,7 +44839,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 732.79 168.91 0)
 			(effects
 				(font
@@ -43499,7 +44973,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 91.44 263.652 0)
 			(effects
 				(font
@@ -43533,7 +45007,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "98d6a17e-b104-496f-9b81-7bd622cbba50")
 		(property "Reference" "C76"
 			(at 492.76 448.691 0)
@@ -43614,7 +45088,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 357.505 331.978 0)
 			(effects
 				(font
@@ -43623,7 +45097,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 363.22 327.2028 0)
 			(effects
 				(font
@@ -43682,15 +45156,15 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 330.2 237.49 270)
+		(at 372.11 222.25 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9a9e143b-5050-4e66-b9ad-35cb2089e66c")
 		(property "Reference" "P_FAULT2"
-			(at 327.66 237.998 90)
+			(at 372.618 224.79 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43699,7 +45173,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 326.39 233.9975 90)
+			(at 368.6175 226.06 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43708,7 +45182,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 330.2 237.49 0)
+			(at 372.11 222.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43717,7 +45191,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 330.2 237.49 0)
+			(at 372.11 222.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43726,7 +45200,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.2 237.49 0)
+			(at 372.11 222.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
+			(at 372.11 222.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43804,6 +45287,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 278.13 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3f028261-82be-4520-8cb6-fcaae5161da0")
 		)
@@ -43847,7 +45339,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 665.48 93.98 0)
 			(effects
 				(font
@@ -43935,7 +45427,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "9c02d1c9-6f4d-4be6-bb7f-095ac22cd0d5")
 		(property "Reference" "PUMP8"
@@ -43956,7 +45448,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 538.48 320.04 0)
 			(effects
 				(font
@@ -44005,7 +45497,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "9cabae55-ca5c-444f-a646-cf32ab1c938c")
 		(property "Reference" "PUMP2"
@@ -44026,7 +45518,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 353.06 320.04 0)
 			(effects
 				(font
@@ -44123,6 +45615,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 297.18 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "62ae1bec-d414-4e8d-9bb3-4fa225acc877")
 		)
@@ -44194,7 +45695,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 623.57 148.59 0)
 			(effects
 				(font
@@ -44277,7 +45778,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 661.67 129.54 0)
 			(effects
 				(font
@@ -44359,6 +45860,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 596.9 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "7d6e9f2a-93d7-42d5-a964-7e71b38a01b4")
 		)
@@ -44402,7 +45912,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 529.59 168.91 0)
 			(effects
 				(font
@@ -44536,6 +46046,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 558.8 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "fe31a6de-f54a-42be-a2b6-1d24671047a2")
 		)
@@ -44607,7 +46126,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 515.62 356.87 0)
 			(effects
 				(font
@@ -44667,7 +46186,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 159.0802 311.15 0)
 			(effects
 				(font
@@ -44694,7 +46213,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" " C15008"
+		(property "LCSC" ""
+			(at 158.115 307.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C45783"
 			(at 158.115 307.34 0)
 			(effects
 				(font
@@ -44769,6 +46297,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 466.09 444.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C2903489"
 			(at 466.09 444.5 0)
 			(effects
 				(font
@@ -45021,6 +46558,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 659.13 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "91b1d88d-23b2-4c81-81e9-a75cb7c2a684")
 		)
@@ -45091,6 +46637,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C7589230"
+			(at 525.145 462.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "86ef3ad7-341e-42ae-bcfb-cc3407788d86")
 		)
@@ -45146,7 +46701,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 474.98 361.95 0)
 			(effects
 				(font
@@ -45173,7 +46728,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 474.98 361.95 0)
 			(effects
 				(font
@@ -45225,7 +46780,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 451.485 332.232 0)
 			(effects
 				(font
@@ -45234,7 +46789,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 457.2 327.4568 0)
 			(effects
 				(font
@@ -45319,7 +46874,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 632.46 168.91 0)
 			(effects
 				(font
@@ -45513,7 +47068,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 382.27 361.95 0)
 			(effects
 				(font
@@ -45540,7 +47095,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 382.27 361.95 0)
 			(effects
 				(font
@@ -45627,6 +47182,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C861451"
+			(at 314.96 455.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3efd7084-38c2-47c5-bf30-40dc76607a4c")
 		)
@@ -45644,15 +47208,15 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 337.82 237.49 270)
+		(at 372.11 214.63 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "a9103520-32cb-46b0-aca5-fcb38da6f871")
 		(property "Reference" "P_FAULT5"
-			(at 334.01 236.5375 90)
+			(at 371.1575 218.44 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45661,7 +47225,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 334.01 233.9975 90)
+			(at 368.6175 218.44 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45670,7 +47234,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 337.82 237.49 0)
+			(at 372.11 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45679,7 +47243,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 337.82 237.49 0)
+			(at 372.11 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45688,7 +47252,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 337.82 237.49 0)
+			(at 372.11 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
+			(at 372.11 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45729,7 +47302,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 430.022 154.178 0)
 			(effects
 				(font
@@ -45738,7 +47311,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 432.1048 148.59 0)
 			(effects
 				(font
@@ -45757,6 +47330,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 433.07 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 433.07 152.4 0)
 			(effects
 				(font
@@ -45808,7 +47390,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 666.242 249.682 0)
 			(effects
 				(font
@@ -45835,7 +47417,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 666.242 249.682 0)
 			(effects
 				(font
@@ -45876,7 +47458,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "ac405f89-a067-4329-ab8a-ddf9b8604c54")
 		(property "Reference" "S_P_14"
 			(at 601.98 147.32 90)
@@ -46034,7 +47616,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "aca8686e-aff2-4166-85c4-f2cbe9ddc5e0")
 		(property "Reference" "I2C3"
 			(at 62.5856 301.4472 90)
@@ -46160,6 +47742,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 284.48 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "d17116e3-c092-4f83-bda4-e27dd4fce912")
 		)
@@ -46177,7 +47768,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 327.66 228.6 0)
+		(at 363.22 224.79 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -46186,7 +47777,7 @@
 		(fields_autoplaced yes)
 		(uuid "af178e6f-15f2-4cc0-b4b3-7ea7b744ed64")
 		(property "Reference" "R98"
-			(at 325.12 229.235 0)
+			(at 363.855 227.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -46195,7 +47786,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 325.12 226.695 0)
+			(at 361.315 227.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -46204,7 +47795,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 325.882 228.6 90)
+			(at 363.22 226.568 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -46213,7 +47804,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 327.66 228.6 0)
+			(at 363.22 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -46222,7 +47813,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 327.66 228.6 0)
+			(at 363.22 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 363.22 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -46273,7 +47873,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 505.46 361.95 0)
 			(effects
 				(font
@@ -46300,7 +47900,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 505.46 361.95 0)
 			(effects
 				(font
@@ -46340,7 +47940,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "af84268b-3582-43cd-bb08-e521691e5e49")
 		(property "Reference" "SD6"
 			(at 594.868 87.884 0)
@@ -46385,6 +47985,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 593.09 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "89b47b98-f243-4ed0-897e-f997ecc0afc1")
 		)
@@ -46407,7 +48016,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b2acf35b-8527-41bc-b122-745761ed8c05")
 		(property "Reference" "D5"
@@ -46538,6 +48147,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 425.45 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "cff70773-66ff-4f80-af6d-d888eacec9aa")
 		)
@@ -46560,7 +48178,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b3a50683-5f78-484a-8207-2560e632bc90")
 		(property "Reference" "IsDay1"
 			(at 359.41 498.475 90)
@@ -46671,7 +48289,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 287.274 357.632 0)
 			(effects
 				(font
@@ -46752,6 +48370,15 @@
 			)
 		)
 		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24"
+			(at 354.33 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C496123"
 			(at 354.33 114.3 0)
 			(effects
 				(font
@@ -46897,7 +48524,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 419.1 72.39 0)
 			(effects
 				(font
@@ -47030,7 +48657,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 191.4652 217.17 0)
 			(effects
 				(font
@@ -47057,7 +48684,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" " C15008"
+		(property "LCSC" ""
+			(at 190.5 213.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C45783"
 			(at 190.5 213.36 0)
 			(effects
 				(font
@@ -47149,6 +48785,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C2071868"
+			(at 106.807 303.403 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8dec93e4-1843-490b-9286-a2f7c2c64c56")
 		)
@@ -47189,7 +48834,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b7871f68-aed6-43b7-8e34-6b3511c7a691")
 		(property "Reference" "PUMP7"
@@ -47210,7 +48855,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 508 320.04 0)
 			(effects
 				(font
@@ -47253,6 +48898,73 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 233.68 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "b7aae4c3-da2d-486d-bf09-355c603c5f32")
+		(property "Reference" "TP2"
+			(at 236.22 81.7879 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "OE"
+			(at 236.22 84.3279 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm"
+			(at 238.76 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 238.76 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 233.68 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5084b22a-8851-42ba-b440-9a414bf9691a")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "ESP32-DEVKITC-32D:SL2300")
 		(at 444.5 361.95 0)
 		(unit 1)
@@ -47280,7 +48992,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 444.5 361.95 0)
 			(effects
 				(font
@@ -47307,7 +49019,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 444.5 361.95 0)
 			(effects
 				(font
@@ -47396,7 +49108,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 458.47 54.61 0)
 			(effects
 				(font
@@ -47508,7 +49220,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "bb8dd331-89fa-4efd-b804-823bb21d1395")
 		(property "Reference" "D5"
@@ -47678,7 +49390,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "bf083f22-5823-4c87-a76d-aef17403b41a")
 		(property "Reference" "SD10"
 			(at 458.978 162.814 0)
@@ -47723,6 +49435,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 457.2 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "658e2100-e249-468f-9654-9cd59ba0e0dc")
 		)
@@ -47745,7 +49466,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "bf9a07a3-eb45-49b1-917e-8007235fdd95")
 		(property "Reference" "SD2"
 			(at 458.978 87.884 0)
@@ -47782,6 +49503,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 457.2 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 457.2 85.09 0)
 			(effects
 				(font
@@ -47861,7 +49591,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 527.05 54.61 0)
 			(effects
 				(font
@@ -47896,7 +49626,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c21fe901-8b64-4cb1-b766-c2fd692e78d3")
 		(property "Reference" "S_P_7"
 			(at 637.54 66.802 90)
@@ -48018,7 +49748,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 594.36 129.54 0)
 			(effects
 				(font
@@ -48047,15 +49777,15 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 332.74 237.49 270)
+		(at 372.11 219.71 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c31e6d3d-d30d-4cf7-afc4-a8e44f0212b7")
 		(property "Reference" "P_FAULT3"
-			(at 328.93 236.5375 90)
+			(at 371.1575 223.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -48064,7 +49794,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 328.93 233.9975 90)
+			(at 368.6175 223.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -48073,7 +49803,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 332.74 237.49 0)
+			(at 372.11 219.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -48082,7 +49812,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 332.74 237.49 0)
+			(at 372.11 219.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -48091,7 +49821,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 332.74 237.49 0)
+			(at 372.11 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
+			(at 372.11 219.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -48133,7 +49872,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "R_Shunt < 40mohm"
+		(property "Value" "30m"
 			(at 684.022 329.184 0)
 			(effects
 				(font
@@ -48161,6 +49900,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 681.99 327.279 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C728311"
 			(at 681.99 327.279 0)
 			(effects
 				(font
@@ -48197,7 +49945,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "c7849e1a-9f1d-4880-ab0a-bb41ae0e68b3")
 		(property "Reference" "C9"
@@ -48286,7 +50034,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 274.828 362.712 0)
 			(effects
 				(font
@@ -48313,7 +50061,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 274.828 362.712 0)
 			(effects
 				(font
@@ -48401,6 +50149,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 629.92 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "fda54dbc-0123-4911-9a46-c347fe853d97")
 		)
@@ -48472,7 +50229,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 454.66 148.59 0)
 			(effects
 				(font
@@ -48500,6 +50257,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 382.27 118.11 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cab256a0-591d-43ac-97fe-e3db87023d38")
+		(property "Reference" "C12"
+			(at 385.191 116.9416 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 385.191 119.253 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
+			(at 381.3048 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 382.27 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 382.27 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
+			(at 382.27 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b2243572-7efd-45a7-bc6f-5927167666b5")
+		)
+		(pin "2"
+			(uuid "a76598f2-3fe3-4078-9dfd-cf79b37893be")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
 		(at 466.09 146.05 0)
 		(mirror x)
@@ -48507,7 +50342,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "cab4df22-069e-424f-bdee-a1badcf60aeb")
 		(property "Reference" "S_P_10"
 			(at 466.09 147.32 90)
@@ -48684,7 +50519,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 72.136 259.334 90)
 			(effects
 				(font
@@ -48703,6 +50538,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 72.136 261.112 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" " C2828866"
 			(at 72.136 261.112 0)
 			(effects
 				(font
@@ -48744,7 +50588,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 465.582 80.518 0)
 			(effects
 				(font
@@ -48753,7 +50597,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 467.6648 74.93 0)
 			(effects
 				(font
@@ -48772,6 +50616,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 468.63 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 468.63 78.74 0)
 			(effects
 				(font
@@ -48823,7 +50676,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 350.52 361.95 0)
 			(effects
 				(font
@@ -48850,7 +50703,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 350.52 361.95 0)
 			(effects
 				(font
@@ -48911,7 +50764,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 142.5702 307.34 0)
 			(effects
 				(font
@@ -48930,6 +50783,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 141.605 303.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C14665"
 			(at 141.605 303.53 0)
 			(effects
 				(font
@@ -48960,7 +50822,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "ce64de9b-27c4-4097-a2ce-d480f234c1c1")
 		(property "Reference" "C79"
 			(at 554.99 446.151 0)
@@ -49024,15 +50886,15 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 342.9 237.49 270)
+		(at 372.11 209.55 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "ced1297a-035e-477a-9c49-f48779e7e47e")
 		(property "Reference" "P_FAULT7"
-			(at 339.09 236.5375 90)
+			(at 371.1575 213.36 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49041,7 +50903,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 339.09 233.9975 90)
+			(at 368.6175 213.36 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49050,7 +50912,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 342.9 237.49 0)
+			(at 372.11 209.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49059,7 +50921,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 342.9 237.49 0)
+			(at 372.11 209.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49068,7 +50930,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 342.9 237.49 0)
+			(at 372.11 209.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
+			(at 372.11 209.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49193,7 +51064,7 @@
 				)
 			)
 		)
-		(property "Value" "1k ? unclear if required"
+		(property "Value" "1k"
 			(at 156.972 90.17 90)
 			(effects
 				(font
@@ -49220,6 +51091,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 180.34 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C95781"
 			(at 180.34 87.63 0)
 			(effects
 				(font
@@ -49299,7 +51179,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 392.43 356.87 0)
 			(effects
 				(font
@@ -49388,7 +51268,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 661.67 54.61 0)
 			(effects
 				(font
@@ -49417,15 +51297,15 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 340.36 237.49 270)
+		(at 372.11 212.09 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d0cff7c2-81e0-49bd-b373-895b8249039f")
 		(property "Reference" "P_FAULT6"
-			(at 336.55 236.5375 90)
+			(at 371.1575 215.9 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49434,7 +51314,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 336.55 233.9975 90)
+			(at 368.6175 215.9 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49443,7 +51323,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 340.36 237.49 0)
+			(at 372.11 212.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49452,7 +51332,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 340.36 237.49 0)
+			(at 372.11 212.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49461,7 +51341,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 340.36 237.49 0)
+			(at 372.11 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
+			(at 372.11 212.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49538,6 +51427,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C2933202"
+			(at 396.24 475.615 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b22bc509-5d72-4823-9650-ae3ec9d5f74d")
 		)
@@ -49606,6 +51504,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 659.13 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "40f717f2-b482-4928-86a7-3df9ed0d7d02")
 		)
@@ -49628,7 +51535,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "d273d7b6-bc09-4969-b958-71613aab8f33")
 		(property "Reference" "PUMP4"
@@ -49649,7 +51556,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 416.56 320.04 0)
 			(effects
 				(font
@@ -49698,7 +51605,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "d5bbe20c-b124-4664-9f1a-763ba5f0b6e0")
 		(property "Reference" "D5"
@@ -49783,7 +51690,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "d6463491-6b0c-4c56-a803-1a561e555f73")
 		(property "Reference" "D10"
@@ -49823,6 +51730,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 274.828 428.498 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
 			(at 274.828 428.498 0)
 			(effects
 				(font
@@ -49977,6 +51893,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 524.51 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "bf1f4784-9bae-4a7f-be22-f9da329067b7")
 		)
@@ -50103,7 +52028,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 598.17 93.98 0)
 			(effects
 				(font
@@ -50237,7 +52162,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 91.44 256.032 0)
 			(effects
 				(font
@@ -50271,7 +52196,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "ddf1113a-50c6-4b9f-a704-a95f99ded398")
 		(property "Reference" "SD15"
 			(at 627.888 162.814 0)
@@ -50316,6 +52241,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 626.11 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "0a106e12-de66-4ce3-adf3-8409b1587cee")
 		)
@@ -50350,7 +52284,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 324.485 331.724 0)
 			(effects
 				(font
@@ -50359,7 +52293,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 330.2 326.9488 0)
 			(effects
 				(font
@@ -50423,7 +52357,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "dfa265ee-4056-4490-90b7-8430fe35ce45")
 		(property "Reference" "PUMP1"
@@ -50444,7 +52378,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 320.04 320.04 0)
 			(effects
 				(font
@@ -50633,6 +52567,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C2930032"
+			(at 127.762 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "21132094-2701-463b-8fd4-70c0c3e0478d")
 		)
@@ -50649,6 +52592,85 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "R106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 241.3 83.82 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e10db123-1ebe-4912-adbd-89879715c8ba")
+		(property "Reference" "R34"
+			(at 243.84 82.5499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 243.84 85.0899 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 243.078 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 241.3 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 241.3 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 241.3 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "efed0a27-88cf-4221-bcf5-88aa205b1768")
+		)
+		(pin "1"
+			(uuid "fc05bc21-c173-4070-b99e-ad802b84f05f")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "R34")
 					(unit 1)
 				)
 			)
@@ -50699,6 +52721,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 351.79 464.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C2927686"
 			(at 351.79 464.82 0)
 			(effects
 				(font
@@ -50787,7 +52818,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 557.53 73.66 0)
 			(effects
 				(font
@@ -50870,7 +52901,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 454.66 356.87 0)
 			(effects
 				(font
@@ -50956,6 +52987,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 455.93 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "8f4d76ba-7d47-4419-a178-5ed3c41e97f6")
 		)
@@ -51027,7 +53067,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 492.76 54.61 0)
 			(effects
 				(font
@@ -51167,7 +53207,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
 			(at 641.5532 327.787 0)
 			(effects
 				(font
@@ -51186,6 +53226,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 640.588 323.977 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
 			(at 640.588 323.977 0)
 			(effects
 				(font
@@ -51217,7 +53266,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "e9a1a8db-7a09-4fa6-987b-4b679b619628")
 		(property "Reference" "S_P_16"
 			(at 669.29 147.32 90)
@@ -51290,7 +53339,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "ea587382-6128-4b11-a440-43affdaaa027")
 		(property "Reference" "PUMP3"
@@ -51311,7 +53360,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
 			(at 384.81 320.04 0)
 			(effects
 				(font
@@ -51360,7 +53409,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "eb5a6fda-d618-4386-8c57-d62f452b6d41")
 		(property "Reference" "TP25"
@@ -51472,6 +53521,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 327.66 483.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b33b5896-aa51-40b7-bbd2-8630220d2437")
 		)
@@ -51505,7 +53563,7 @@
 				)
 			)
 		)
-		(property "Value" "R"
+		(property "Value" "1k"
 			(at 673.1 322.707 90)
 			(effects
 				(font
@@ -51540,6 +53598,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 673.1 324.739 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "84271bcb-e600-4d5a-aa55-02a5b7a0a85b")
 		)
@@ -51562,7 +53629,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "edc15427-b163-4349-be98-b42b20a3f5b7")
 		(property "Reference" "SD8"
 			(at 662.178 87.884 0)
@@ -51599,6 +53666,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 660.4 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 660.4 85.09 0)
 			(effects
 				(font
@@ -51718,7 +53794,7 @@
 				)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "22uF"
 			(at 285.242 326.39 90)
 			(effects
 				(font
@@ -51726,7 +53802,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0805_2012Metric_Pad1.18x1.45mm"
 			(at 289.052 329.4888 0)
 			(effects
 				(font
@@ -51836,6 +53912,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 113.03 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a0f52168-f46c-45e8-92d7-8efb3962bd57")
 		)
@@ -51906,6 +53991,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 495.3 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "478e9634-8f6c-4605-a7e2-c4d3a09ec3f6")
 		)
@@ -51966,6 +54060,15 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 591.82 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C212284"
 			(at 591.82 93.98 0)
 			(effects
 				(font
@@ -52045,7 +54148,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 561.34 129.54 0)
 			(effects
 				(font
@@ -52079,7 +54182,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "f425808c-0508-41b4-a31f-7be79ef999cd")
 		(property "Reference" "SD12"
 			(at 527.558 162.814 0)
@@ -52116,6 +54219,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 525.78 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 525.78 160.02 0)
 			(effects
 				(font
@@ -52195,7 +54307,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 657.86 148.59 0)
 			(effects
 				(font
@@ -52354,6 +54466,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 337.82 483.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "12247ca2-596e-4e6a-beb6-410148e63b4a")
 		)
@@ -52425,7 +54546,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 557.53 148.59 0)
 			(effects
 				(font
@@ -52472,7 +54593,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "2A 25V"
+		(property "Value" "SS54"
 			(at 280.543 422.148 90)
 			(effects
 				(font
@@ -52481,7 +54602,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SMA"
+		(property "Footprint" "PCM_Diode_SMD_Handsoldering_AKL:D_SMAFL"
 			(at 278.638 424.688 0)
 			(effects
 				(font
@@ -52518,6 +54639,15 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 278.638 424.688 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C5359893"
 			(at 278.638 424.688 0)
 			(effects
 				(font
@@ -52679,7 +54809,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C90319"
+		(property "LCSC" ""
+			(at 173.99 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C520271"
 			(at 173.99 198.12 0)
 			(effects
 				(font
@@ -52893,6 +55032,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C5366877"
+			(at 204.47 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "29_3"
 			(uuid "0b9d29e5-cc9a-4607-b325-ef613ef166a9")
 		)
@@ -53004,42 +55152,6 @@
 		(pin "5"
 			(uuid "0fdcccfd-a067-4e88-981c-7cf71ec5d6f0")
 		)
-		(pin "30_5"
-			(uuid "1abcfae3-1a59-4733-91c0-ff13dd87ffae")
-		)
-		(pin "30_3"
-			(uuid "6cab25ae-a3f6-476e-92c2-b8f6d34aef93")
-		)
-		(pin "30_1"
-			(uuid "b5908608-1ff4-4c1f-a38f-317b85f30491")
-		)
-		(pin "30_2"
-			(uuid "17ecdbfd-844d-4eb5-8182-07649911e77b")
-		)
-		(pin "30_4"
-			(uuid "b63a37c3-0cd1-44a2-b716-c5128077eb7e")
-		)
-		(pin "30_7"
-			(uuid "2db98c44-b7a0-4730-ab93-78e294bf884c")
-		)
-		(pin "30_8"
-			(uuid "b7fc7324-a338-4f4a-8bd1-bc9f60443917")
-		)
-		(pin "30_9"
-			(uuid "b8c7b6fe-8302-4998-bb79-43f2b4410b82")
-		)
-		(pin "30_12"
-			(uuid "b6800c68-18ac-494c-b1b3-49d32916757e")
-		)
-		(pin "30_10"
-			(uuid "e24412ce-856e-4493-893a-abaa0bf70071")
-		)
-		(pin "30_11"
-			(uuid "d4c540b5-0014-4b30-a8a7-07b92eb0ba69")
-		)
-		(pin "30_6"
-			(uuid "c12d50d8-d616-4397-aa04-e1f938530bd2")
-		)
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
@@ -53077,7 +55189,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 665.48 168.91 0)
 			(effects
 				(font
@@ -53160,15 +55272,15 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 335.28 237.49 270)
+		(at 372.11 217.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fa24fedd-7ba1-4838-8629-0f537f89bbee")
 		(property "Reference" "P_FAULT4"
-			(at 331.47 236.5375 90)
+			(at 371.1575 220.98 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53177,7 +55289,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 331.47 233.9975 90)
+			(at 368.6175 220.98 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53186,7 +55298,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 335.28 237.49 0)
+			(at 372.11 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53195,7 +55307,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 335.28 237.49 0)
+			(at 372.11 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53204,7 +55316,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 335.28 237.49 0)
+			(at 372.11 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
+			(at 372.11 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53283,7 +55404,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 422.91 128.27 0)
 			(effects
 				(font
@@ -53442,6 +55563,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 359.41 473.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f3aa1240-bd1e-4a6e-85bc-89be4c15cc64")
 		)
@@ -53464,7 +55594,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fb1f82f5-b488-4bfc-8aff-38fede4a4c6e")
 		(property "Reference" "SD16"
 			(at 662.178 162.814 0)
@@ -53501,6 +55631,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 660.4 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
 			(at 660.4 160.02 0)
 			(effects
 				(font
@@ -53630,7 +55769,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 632.46 93.98 0)
 			(effects
 				(font
@@ -53739,7 +55878,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 494.03 92.71 0)
 			(effects
 				(font
@@ -53848,7 +55987,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "PCM_Package_TO_SOT_SMD_AKL:SOT-23"
 			(at 535.94 361.95 0)
 			(effects
 				(font
@@ -53875,7 +56014,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C350314"
+		(property "LCSC_PART_NUMBER" "C5364313"
 			(at 535.94 361.95 0)
 			(effects
 				(font
@@ -53961,6 +56100,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C20415550"
+			(at 453.39 444.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a201c329-38b9-402f-84ab-af66656a3ac6")
 		)
@@ -54023,6 +56171,15 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 664.21 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C212284"
 			(at 664.21 99.06 0)
 			(effects
 				(font
@@ -54102,7 +56259,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 458.47 129.54 0)
 			(effects
 				(font
@@ -54185,7 +56342,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" ""
+		(property "LCSC_PART_NUMBER" "C916425"
 			(at 590.55 148.59 0)
 			(effects
 				(font
