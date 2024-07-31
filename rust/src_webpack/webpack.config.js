@@ -3,7 +3,7 @@ const path = require('path');
 
 module.exports = {
   mode: "development",
-  entry: ['./src/form.ts','./src/ota.ts','./src/wifi.ts'],
+  entry: ['./src/form.ts','./src/ota.ts','./src/wifi.ts', "./src/battery.ts"],
   devtool: 'inline-source-map',
   module: {
     rules: [
