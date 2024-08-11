@@ -18,8 +18,15 @@
   </form>
 
   <h2>Battery Firmeware (bq34z100 may be R2)</h2>
-  <button id="flash5ah12vlifepo">Flash 6AH 12V Lifepo replacement (built in)</button>
-  <div style="height: 100px; display: block; overflow-y: auto;" id = "flash_message"></div>
+  <form id="upload_form" method="post">
+    <input type="file" name="battery_flash_file" id="battery_flash_file"><br>
+    <progress id="progressBar" value="0" max="100" style="width:300px;"></progress>
+    <input type="button" name="battery_flash_button" id="battery_flash_button"><br>
+    <h3 id="status"></h3>
+    <div style="height: 100px; display: block; overflow-y: auto;" id = "battery_flash_message"></div>
+  </form>
+
+  
   <h2>config</h2>
 
   <div id="configform">

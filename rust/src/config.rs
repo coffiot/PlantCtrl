@@ -70,7 +70,7 @@ impl Default for Plant {
             pump_hour_start: 8,
             pump_hour_end: 20,
             mode: Mode::OFF,
-            sensor_b: false
+            sensor_b: false,
         }
     }
 }

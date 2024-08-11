@@ -17,6 +17,16 @@
             </form>
         </div>
 
+        <h2>Battery Firmeware (bq34z100 may be R2)</h2>
+        <form id="upload_form" method="post">
+          <input type="file" name="battery_flash_file" id="battery_flash_file"><br>
+          <progress id="battery_flash_progressBar" value="0" max="100" style="width:300px;"></progress>
+          <input type="button" name="battery_flash_button" id="battery_flash_button"><br>
+          <h3 id="battery_flash_status"></h3>
+          <p id="battery_flash_loaded_n_total"></p>
+          <div style="height: 100px; display: block; overflow-y: auto;" id = "battery_flash_message"></div>
+        </form>
+
         <div>
             <h2>WIFI</h2>
             <input type="button" id="scan" value="Scan">
