@@ -327,7 +327,8 @@ let fromWrapper = (() => {
       updateJson()
       fetch("/set_config", {
         method :"POST",
-        body: json.value
+        body: json.value,
+        
       })
       .then(response => response.text())
       .then(text => submit_status.innerText = text)
