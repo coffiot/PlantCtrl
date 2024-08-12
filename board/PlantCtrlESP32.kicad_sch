@@ -16460,16 +16460,6 @@
 		)
 		(uuid "234f63f9-9a2c-4be4-959e-c63254bdf769")
 	)
-	(text "All NPN are wrongly pined for common types!\n"
-		(exclude_from_sim no)
-		(at 508.508 215.646 0)
-		(effects
-			(font
-				(size 15 15)
-			)
-		)
-		(uuid "2d9b22f8-0267-40d2-b6ee-41daff296e78")
-	)
 	(text "ESP32"
 		(exclude_from_sim no)
 		(at 81.28 30.734 0)
@@ -16523,6 +16513,16 @@
 			(justify left bottom)
 		)
 		(uuid "491f884a-ca01-4332-91f5-1fdea04f1b4a")
+	)
+	(text "Change is solar pin? USB boot mode"
+		(exclude_from_sim no)
+		(at 286.766 551.688 0)
+		(effects
+			(font
+				(size 5 5)
+			)
+		)
+		(uuid "4ef2c8f1-2d7a-4d3c-a869-fae9e17e4c52")
 	)
 	(text "Low Power supply"
 		(exclude_from_sim no)
