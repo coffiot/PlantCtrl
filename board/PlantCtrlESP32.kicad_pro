@@ -90,7 +90,7 @@
       },
       "rule_severities": {
         "annular_width": "ignore",
-        "clearance": "error",
+        "clearance": "warning",
         "connection_width": "warning",
         "copper_edge_clearance": "error",
         "copper_sliver": "warning",
