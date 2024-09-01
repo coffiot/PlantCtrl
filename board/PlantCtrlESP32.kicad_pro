@@ -1234,7 +1234,7 @@
       "group_symbols": true,
       "name": "",
       "sort_asc": true,
-      "sort_field": "LCSC_PART_NUMBER"
+      "sort_field": "Value"
     },
     "connection_grid_size": 50.0,
     "drawing": {
