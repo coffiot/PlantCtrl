@@ -9,10 +9,9 @@ use std::{
 
 use crate::{espota::OtaUpdate, BOARD_ACCESS};
 use core::result::Result::Ok;
-use embedded_svc::http::{Method};
+use embedded_svc::http::Method;
 use esp_idf_hal::delay::Delay;
 use esp_idf_svc::http::server::{Configuration, EspHttpServer};
-use esp_idf_sys::vTaskDelay;
 use heapless::String;
 use serde::{Deserialize, Serialize};
 
