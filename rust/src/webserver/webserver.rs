@@ -15,10 +15,7 @@ use esp_idf_svc::http::server::{Configuration, EspHttpServer};
 use heapless::String;
 use serde::{Deserialize, Serialize};
 
-use crate::{
-    config::{Config, WifiConfig},
-    plant_hal::PlantCtrlBoardInteraction,
-};
+use crate::config::Config;
 
 #[derive(Serialize, Debug)]
 struct SSIDList<'a> {
@@ -36,138 +33,9 @@ pub struct TestPump {
     pump: usize,
 }
 
-pub fn httpd_initial(reboot_now: Arc<AtomicBool>) -> Box<EspHttpServer<'static>> {
-    let mut server = shared();
-    server
-        .fn_handler("/", Method::Get, move |request| {
-            let mut response = request.into_ok_response()?;
-            response.write(include_bytes!("initial_config.html"))?;
-            anyhow::Ok(())
-        })
-        .unwrap();
-
-    server
-        .fn_handler("/wifiscan", Method::Post, move |request| {
-            let mut response = request.into_ok_response()?;
-            let mut board = BOARD_ACCESS.lock().unwrap();
-            match board.wifi_scan() {
-                Err(error) => {
-                    response.write(format!("Error scanning wifi: {}", error).as_bytes())?;
-                }
-                Ok(scan_result) => {
-                    let mut ssids: Vec<&String<32>> = Vec::new();
-                    scan_result.iter().for_each(|s| ssids.push(&s.ssid));
-                    let ssid_json = serde_json::to_string(&SSIDList { ssids })?;
-                    println!("Sending ssid list {}", &ssid_json);
-                    response.write(ssid_json.as_bytes())?;
-                }
-            }
-            anyhow::Ok(())
-        })
-        .unwrap();
-
-    server
-        .fn_handler("/wifisave", Method::Post, move |mut request| {
-            let mut buf = [0_u8; 2048];
-            let read = request.read(&mut buf);
-            if read.is_err() {
-                let error_text = read.unwrap_err().to_string();
-                println!("Could not parse wificonfig {}", error_text);
-                request
-                    .into_status_response(500)?
-                    .write(error_text.as_bytes())?;
-                return anyhow::Ok(());
-            }
-            let actual_data = &buf[0..read.unwrap()];
-            println!("raw {:?}", actual_data);
-            println!("Raw data {}", from_utf8(actual_data).unwrap());
-            let wifi_config: Result<WifiConfig, serde_json::Error> =
-                serde_json::from_slice(actual_data);
-            if wifi_config.is_err() {
-                let error_text = wifi_config.unwrap_err().to_string();
-                println!("Could not parse wificonfig {}", error_text);
-                request
-                    .into_status_response(500)?
-                    .write(error_text.as_bytes())?;
-                return anyhow::Ok(());
-            }
-            let mut board = BOARD_ACCESS.lock().unwrap();
-            board.set_wifi(&wifi_config.unwrap())?;
-            let mut response = request.into_status_response(202)?;
-            response.write("saved".as_bytes())?;
-            reboot_now.store(true, std::sync::atomic::Ordering::Relaxed);
-            anyhow::Ok(())
-        })
-        .unwrap();
-    server
-}
-
 pub fn httpd(reboot_now: Arc<AtomicBool>) -> Box<EspHttpServer<'static>> {
-    let mut server = shared();
-
-    server
-        .fn_handler("/", Method::Get, move |request| {
-            let mut response = request.into_ok_response()?;
-            response.write(include_bytes!("config.html"))?;
-            anyhow::Ok(())
-        })
-        .unwrap();
-
-    server
-        .fn_handler("/get_config", Method::Get, move |request| {
-            let mut response = request.into_ok_response()?;
-            let mut board = BOARD_ACCESS.lock().unwrap();
-            match board.get_config() {
-                Ok(config) => {
-                    let config_json = serde_json::to_string(&config)?;
-                    response.write(config_json.as_bytes())?;
-                }
-                Err(_) => {
-                    let config_json = serde_json::to_string(&Config::default())?;
-                    response.write(config_json.as_bytes())?;
-                }
-            }
-            anyhow::Ok(())
-        })
-        .unwrap();
-
-    server
-        .fn_handler("/set_config", Method::Post, move |mut request| {
-            let mut buf = [0_u8; 3072];
-            let read = request.read(&mut buf);
-            if read.is_err() {
-                let error_text = read.unwrap_err().to_string();
-                println!("Could not parse config {}", error_text);
-                request
-                    .into_status_response(500)?
-                    .write(error_text.as_bytes())?;
-                return anyhow::Ok(());
-            }
-            let actual_data = &buf[0..read.unwrap()];
-            println!("Raw data {}", from_utf8(actual_data).unwrap());
-            let config: Result<Config, serde_json::Error> = serde_json::from_slice(actual_data);
-            if config.is_err() {
-                let error_text = config.unwrap_err().to_string();
-                println!("Could not parse config {}", error_text);
-                request
-                    .into_status_response(500)?
-                    .write(error_text.as_bytes())?;
-                return Ok(());
-            }
-            let mut board = BOARD_ACCESS.lock().unwrap();
-            board.set_config(&config.unwrap())?;
-            let mut response = request.into_status_response(202)?;
-            response.write("saved".as_bytes())?;
-            reboot_now.store(true, std::sync::atomic::Ordering::Relaxed);
-            Ok(())
-        })
-        .unwrap();
-    server
-}
-
-pub fn shared() -> Box<EspHttpServer<'static>> {
     let server_config = Configuration {
-        stack_size: 8192,
+        stack_size: 32768,
         ..Default::default()
     };
     let mut server: Box<EspHttpServer<'static>> =
@@ -293,6 +161,7 @@ pub fn shared() -> Box<EspHttpServer<'static>> {
         .unwrap();
     server
         .fn_handler("/flashbattery", Method::Post, move |mut request| {
+
             let mut board = BOARD_ACCESS.lock().unwrap();
             let mut buffer: [u8; 128] = [0; 128];
             let mut line_buffer: VecDeque<u8> = VecDeque::new();
@@ -302,6 +171,7 @@ pub fn shared() -> Box<EspHttpServer<'static>> {
 
             let mut toggle = true;
             let delay = Delay::new(1);
+            todo!("Write to storage before attempting to flash!");
             loop {
                 delay.delay_us(2);
                 let read = request.read(&mut buffer).unwrap();
@@ -313,7 +183,7 @@ pub fn shared() -> Box<EspHttpServer<'static>> {
                         line_buffer.read_to_string(&mut line).unwrap();
                         let msg = format!("Finished reading, but there is still some leftover in buffer and no full line {line}<br>");
                         println!("{}", msg);
-                        let mut response = request.into_status_response(400_u16).unwrap();          
+                        let mut response = request.into_status_response(400_u16).unwrap();
                         response.write(msg.as_bytes()).unwrap();
                         response.flush().unwrap();
                         return anyhow::Ok(())
@@ -321,11 +191,10 @@ pub fn shared() -> Box<EspHttpServer<'static>> {
                     break;
                 }
                 let to_write = &buffer[0..read];
-                
+
                 line_buffer.write_all(to_write).unwrap();
                 board.general_fault(toggle);
                 toggle = !toggle;
-                
                 loop {
                     let has_line = line_buffer.contains(&b'\n');
                     if !has_line {
@@ -338,7 +207,7 @@ pub fn shared() -> Box<EspHttpServer<'static>> {
                     let validate = board.flash_bq34_z100(&line2, is_dry_run);
                     delay.delay_us(2);
                     if validate.is_err() {
-                        let mut response = request.into_status_response(400_u16).unwrap();          
+                        let mut response = request.into_status_response(400_u16).unwrap();
                         let err = validate.unwrap_err();
                         let err_str = err.to_string();
                         let err_msg = err_str.as_bytes();
@@ -350,11 +219,88 @@ pub fn shared() -> Box<EspHttpServer<'static>> {
                     }
                 }
             }
-            let mut response = request.into_status_response(200_u16).unwrap();          
+            let mut response = request.into_status_response(200_u16).unwrap();
             let msg = format!("Finished writing {total_read} bytes<br>");
             response.write(msg.as_bytes()).unwrap();
             board.general_fault(false);
             anyhow::Ok(())
+        })
+        .unwrap();
+
+    server
+        .fn_handler("/wifiscan", Method::Post, move |request| {
+            let mut response = request.into_ok_response()?;
+            let mut board = BOARD_ACCESS.lock().unwrap();
+            match board.wifi_scan() {
+                Err(error) => {
+                    response.write(format!("Error scanning wifi: {}", error).as_bytes())?;
+                }
+                Ok(scan_result) => {
+                    let mut ssids: Vec<&String<32>> = Vec::new();
+                    scan_result.iter().for_each(|s| ssids.push(&s.ssid));
+                    let ssid_json = serde_json::to_string(&SSIDList { ssids })?;
+                    println!("Sending ssid list {}", &ssid_json);
+                    response.write(ssid_json.as_bytes())?;
+                }
+            }
+            anyhow::Ok(())
+        })
+        .unwrap();
+    server
+        .fn_handler("/", Method::Get, move |request| {
+            let mut response = request.into_ok_response()?;
+            response.write(include_bytes!("config.html"))?;
+            anyhow::Ok(())
+        })
+        .unwrap();
+
+    server
+        .fn_handler("/get_config", Method::Get, move |request| {
+            let mut response = request.into_ok_response()?;
+            let mut board = BOARD_ACCESS.lock().unwrap();
+            match board.get_config() {
+                Ok(config) => {
+                    let config_json = serde_json::to_string(&config)?;
+                    response.write(config_json.as_bytes())?;
+                }
+                Err(_) => {
+                    let config_json = serde_json::to_string(&Config::default())?;
+                    response.write(config_json.as_bytes())?;
+                }
+            }
+            anyhow::Ok(())
+        })
+        .unwrap();
+
+    server
+        .fn_handler("/set_config", Method::Post, move |mut request| {
+            let mut buf = [0_u8; 3072];
+            let read = request.read(&mut buf);
+            if read.is_err() {
+                let error_text = read.unwrap_err().to_string();
+                println!("Could not parse config {}", error_text);
+                request
+                    .into_status_response(500)?
+                    .write(error_text.as_bytes())?;
+                return anyhow::Ok(());
+            }
+            let actual_data = &buf[0..read.unwrap()];
+            println!("Raw data {}", from_utf8(actual_data).unwrap());
+            let config: Result<Config, serde_json::Error> = serde_json::from_slice(actual_data);
+            if config.is_err() {
+                let error_text = config.unwrap_err().to_string();
+                println!("Could not parse config {}", error_text);
+                request
+                    .into_status_response(500)?
+                    .write(error_text.as_bytes())?;
+                return Ok(());
+            }
+            let mut board = BOARD_ACCESS.lock().unwrap();
+            board.set_config(&config.unwrap())?;
+            let mut response = request.into_status_response(202)?;
+            response.write("saved".as_bytes())?;
+            reboot_now.store(true, std::sync::atomic::Ordering::Relaxed);
+            Ok(())
         })
         .unwrap();
     server

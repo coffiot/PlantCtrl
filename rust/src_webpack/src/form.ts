@@ -1,4 +1,7 @@
 interface PlantConfig {
+  ap_ssid: string,
+  ssid: string,
+  password: string,
   mqtt_url: string,
   base_topic: string,
   tank_sensor_enabled: boolean,
@@ -24,11 +27,52 @@ interface PlantConfig {
   }[]
 }
 
+interface SSIDList {
+  ssids : [string]
+}
+
 interface TestPump{
   pump: number
 }
 
 let plants = document.getElementById("plants") as HTMLInputElement;
+
+let scanWifiBtn = document.getElementById("scan") as HTMLButtonElement;
+if(scanWifiBtn){
+  scanWifiBtn.onclick = scanWifi;
+}
+
+export function scanWifi(){
+  var scanButton = (document.getElementById("scan") as HTMLButtonElement);
+  scanButton.disabled = true;
+
+  var ajax = new XMLHttpRequest();
+  ajax.responseType = 'json';
+  ajax.onreadystatechange = () => {
+    if (ajax.readyState === 4) {
+      callback(ajax.response);
+    }
+  };
+  ajax.onerror = (evt) => {
+    console.log(evt)
+    scanButton.disabled = false;
+    alert("Failed to start see console")
+  }
+  ajax.open("POST", "/wifiscan");
+  ajax.send();
+}
+
+function callback(data:SSIDList){
+  var ssidlist = document.getElementById("ssidlist")
+  ssidlist.innerHTML = ''
+
+  for (var ssid of data.ssids) {
+    var wi = document.createElement("option");
+    wi.value = ssid;
+    ssidlist.appendChild(wi);
+  }
+}
+
 
 let fromWrapper = (() => {
 
@@ -42,7 +86,12 @@ let fromWrapper = (() => {
     }
   }
 
-  
+  var ap_ssid = (document.getElementById("ap_ssid") as HTMLInputElement);
+  ap_ssid.onchange = updateJson
+  var ssid = (document.getElementById("ssid") as HTMLInputElement);
+  ssid.onchange = updateJson
+  var password = (document.getElementById("password") as HTMLInputElement);
+  password.onchange = updateJson
   let mqtt_url = document.getElementById("mqtt_url") as HTMLInputElement;
   mqtt_url.onchange = updateJson
   let base_topic = document.getElementById("base_topic") as HTMLInputElement;
@@ -235,6 +284,11 @@ let fromWrapper = (() => {
 
   function sync(current: PlantConfig) {
     plantcount = current.plants.length
+    
+    ap_ssid.value = current.ap_ssid;
+    ssid.value = current.ssid;
+    password.value = current.password;
+
     mqtt_url.value = current.mqtt_url;
     base_topic.value = current.base_topic;
     max_consecutive_pump_count.value = current.max_consecutive_pump_count.toString();
@@ -274,6 +328,9 @@ let fromWrapper = (() => {
 
   function updateJson() {
     var current: PlantConfig = {
+      ap_ssid: ap_ssid.value,
+      ssid: ssid.value,
+      password: password.value,
       max_consecutive_pump_count: +max_consecutive_pump_count.value,
       mqtt_url: mqtt_url.value,
       base_topic: base_topic.value,
@@ -339,7 +396,12 @@ let fromWrapper = (() => {
 
   fetch("/get_config")
     .then(response => response.json())
-    .then(json => { createForm(json as PlantConfig); }
+    .then(loaded => { 
+        var currentConfig = loaded as PlantConfig;
+        createForm(currentConfig); 
+        var pretty = JSON.stringify(currentConfig, undefined, 1);
+        json.value = pretty;
+      }
     )
 })
 if (plants) {
