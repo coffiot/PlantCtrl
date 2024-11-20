@@ -87,7 +87,7 @@ eeprom24x = "0.7.2"
 #esp-idf-sys = { git = "https://github.com/esp-rs/esp-idf-sys.git" }
 #esp-idf-svc = { git = "https://github.com/esp-rs/esp-idf-svc.git" }
 ds323x = { git = "https://github.com/empirephoenix/ds323x-rs.git" }
-bq34z100 = { path = "../../bq34z100_rust" }
+#bq34z100 = { path = "../../bq34z100_rust" }
 
 [build-dependencies]
 embuild = "0.32.0"
