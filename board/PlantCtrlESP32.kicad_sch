@@ -8457,6 +8457,12 @@
 		(uuid "0bf93224-513b-43b0-b34e-b83cf88ace50")
 	)
 	(junction
+		(at 287.02 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0c1a2e2b-69cb-4ba8-9ed6-a21b6fe1cbe7")
+	)
+	(junction
 		(at 31.75 59.69)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8521,12 +8527,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1e71c6eb-62eb-41d4-bfde-df1e7aa7c319")
-	)
-	(junction
-		(at 444.5 280.67)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1ec24ea8-049a-4547-addf-26eafaa81113")
 	)
 	(junction
 		(at 468.63 85.09)
@@ -12802,7 +12802,7 @@
 	)
 	(wire
 		(pts
-			(xy 287.02 128.27) (xy 287.02 132.08)
+			(xy 287.02 128.27) (xy 287.02 129.54)
 		)
 		(stroke
 			(width 0)
@@ -13229,16 +13229,6 @@
 			(type default)
 		)
 		(uuid "7a3ebb50-4f58-4e1a-a5ff-481fddcdfef7")
-	)
-	(wire
-		(pts
-			(xy 444.5 280.67) (xy 444.5 292.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a9a9650-b9a8-436c-8029-e24751d2221a")
 	)
 	(wire
 		(pts
@@ -14512,6 +14502,16 @@
 	)
 	(wire
 		(pts
+			(xy 287.02 129.54) (xy 287.02 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ada2d200-6a4f-42a6-91cf-1c0fb24761e4")
+	)
+	(wire
+		(pts
 			(xy 502.92 82.55) (xy 502.92 86.36)
 		)
 		(stroke
@@ -14832,7 +14832,7 @@
 	)
 	(wire
 		(pts
-			(xy 444.5 276.86) (xy 444.5 280.67)
+			(xy 444.5 276.86) (xy 444.5 292.1)
 		)
 		(stroke
 			(width 0)
@@ -21725,28 +21725,6 @@
 			)
 		)
 	)
-	(global_label "SIGNAL"
-		(shape input)
-		(at 224.79 90.17 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "665b125c-32af-4eac-b20b-f2b9f3f9ad59")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 233.5731 90.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "PUMP2"
 		(shape input)
 		(at 281.94 280.67 90)
@@ -26776,6 +26754,28 @@
 		(uuid "e566655c-5952-4069-9a70-c7934e7ab94b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 367.03 40.7886 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CD_Probe"
+		(shape input)
+		(at 224.79 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e5fc8039-2e3c-4d37-a2b7-76c0322c7dd3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 236.0714 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53055,7 +53055,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 444.5 280.67 90)
+		(at 287.02 129.54 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -53064,7 +53064,7 @@
 		(fields_autoplaced yes)
 		(uuid "eb5a6fda-d618-4386-8c57-d62f452b6d41")
 		(property "Reference" "TP25"
-			(at 441.198 275.59 90)
+			(at 283.718 124.46 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53072,7 +53072,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 441.198 278.13 90)
+			(at 283.718 127 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53080,7 +53080,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm"
-			(at 444.5 275.59 0)
+			(at 287.02 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53089,7 +53089,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 444.5 275.59 0)
+			(at 287.02 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53098,7 +53098,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 444.5 280.67 0)
+			(at 287.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
