@@ -8,5 +8,6 @@ target
 Cargo.lock
 node_modules/
 rust/src/webserver/bundle.js
+rust/src/webserver/index.html
 rust/build/
 rust/image.bin

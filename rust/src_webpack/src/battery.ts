@@ -1,3 +1,6 @@
+declare var PUBLIC_URL: string;
+
+
 let battery_flash_button = document.getElementById("battery_flash_button") as HTMLButtonElement;
 let battery_flash_file = document.getElementById("battery_flash_file") as HTMLInputElement;
 let battery_flash_message = document.getElementById("battery_flash_message") as HTMLElement;
@@ -36,6 +39,6 @@ battery_flash_button.onclick = async function (){
   //ajax.open("POST", "/flashbattery");
   //ajax.send(battery_flash_file.files[0]);
 
-  ajax.open("POST", "/flashbattery?flash=true");
+  ajax.open("POST", PUBLIC_URL + "/flashbattery?flash=true");
   ajax.send(battery_flash_file.files[0]);
 };

@@ -1,3 +1,6 @@
+declare var PUBLIC_URL: string;
+console.log("Url is " + PUBLIC_URL);
+
 interface PlantConfig {
   ap_ssid: string,
   ssid: string,
@@ -64,14 +67,14 @@ function setTime(){
     time : new Date().toISOString()
   }
   var pretty = JSON.stringify(value, undefined, 1);
-          fetch("/time", {
+          fetch(PUBLIC_URL + "/time", {
             method :"POST",
             body: pretty
           })
 }
 
 function updateTime(){
-  fetch("/data")
+  fetch(PUBLIC_URL +"/data")
   .then(response => response.json())
   .then(json => json as GetData)
   .then(time => {
@@ -119,7 +122,7 @@ export function scanWifi(){
     scanButton.disabled = false;
     alert("Failed to start see console")
   }
-  ajax.open("POST", "/wifiscan");
+  ajax.open("POST", PUBLIC_URL+"/wifiscan");
   ajax.send();
 }
 
@@ -453,7 +456,7 @@ let fromWrapper = (() => {
     
     submitFormBtn.onclick = function (){
       updateJson()
-      fetch("/set_config", {
+      fetch(PUBLIC_URL+"/set_config", {
         method :"POST",
         body: json.value,
         
@@ -465,7 +468,7 @@ let fromWrapper = (() => {
 
   }
 
-  fetch("/get_config")
+  fetch(PUBLIC_URL+"/get_config")
     .then(response => response.json())
     .then(loaded => { 
         var currentConfig = loaded as PlantConfig;
