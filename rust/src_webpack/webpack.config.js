@@ -13,7 +13,7 @@ if (isDevServer){
 
 module.exports = {
   mode: "development",
-  entry: ['./src/form.ts','./src/ota.ts', "./src/battery.ts"],
+  entry: ['./src/index.ts'],
   devtool: 'inline-source-map',
   plugins: [
     new CopyPlugin({
@@ -35,14 +35,18 @@ module.exports = {
   module: {
     rules: [
       {
+      test: /\.html$/,
+      type: 'asset/source'
+    },
+      {
         test: /\.tsx?$/,
         use: 'ts-loader',
         exclude: /node_modules/,
-      },
+      }
     ]
   },
   resolve: {
-    extensions: ['.tsx', '.ts', '.js'],
+    extensions: ['.tsx', '.ts', '.js', '.html'],
   },
   output: {
     filename: 'bundle.js',
