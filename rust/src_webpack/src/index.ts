@@ -6,16 +6,33 @@ console.log("Url is " + PUBLIC_URL);
 import { TimeView } from "./timeview";
 import { PlantView, PlantViews } from "./plant";
 import { NetworkConfigView } from "./network";
+import { NightLampView } from "./nightmode";
+import { TankConfigView } from "./tanks";
 
 
 export class Controller {
-  readonly timeView: TimeView
-  readonly plantViews: PlantViews
+  readonly timeView: TimeView;
+  readonly plantViews: PlantViews;
   readonly networkView: NetworkConfigView;
+  readonly tankView: TankConfigView;
+  readonly nightLampView: NightLampView;
   constructor() {
-    this.timeView = new TimeView()
+    this.timeView = new TimeView(this)
     this.plantViews = new PlantViews(this)
     this.networkView = new NetworkConfigView(this)
+    this.tankView = new TankConfigView(this)
+    this.nightLampView = new NightLampView(this)
+  }
+
+  syncRTCFromBrowser(){
+    var value: SetTime = {
+      time: new Date().toISOString()
+    }
+    var pretty = JSON.stringify(value, undefined, 1);
+    fetch(PUBLIC_URL + "/time", {
+      method: "POST",
+      body: pretty
+    })
   }
 
   configChanged() {
@@ -40,15 +57,9 @@ export class Controller {
       .then(response => response.json())
       .then(json => json as GetData)
       .then(time => {
+
         controller.timeView.update(time.native, time.rtc)
-
-        time.moisture_a.forEach((a, index) => {
-          controller.plantViews.getPlant(index).setMoistureA(a);
-        })
-        time.moisture_b.forEach((b, index) => {
-          controller.plantViews.getPlant(index).setMoistureB(b);
-        })
-
+        controller.plantViews.update(time.moisture_a, time.moisture_b)
         setTimeout(controller.updateRealTimeData, 1000);
       })
       .catch(error => {
@@ -57,6 +68,36 @@ export class Controller {
       });
   }
 
+  getConfig(): PlantControllerConfig{
+    return {
+      network: controller.networkView.getConfig(),
+      tank: controller.tankView.getConfig(),
+      nightLamp: controller.nightLampView.getConfig(),
+      plants: controller.plantViews.getConfig()
+    }
+  }
+
+  scanWifi() {
+    var ajax = new XMLHttpRequest();
+    ajax.responseType = 'json';
+    ajax.onreadystatechange = () => {
+      if (ajax.readyState === 4) {
+        this.networkView.setScanResult(ajax.response as SSIDList)
+      }
+    };
+    ajax.onerror = (evt) => {
+      alert("Failed to start see console")
+    }
+    ajax.open("POST", PUBLIC_URL + "/wifiscan");
+    ajax.send();
+  }
+
+  setConfig(current: PlantControllerConfig) {
+    this.tankView.setConfig(current.tank);
+    this.networkView.setConfig(current.network);
+    this.nightLampView.setConfig(current.nightLamp);
+    this.plantViews.setConfig(current.plants);
+  }
 }
 
 const controller = new Controller();
@@ -66,178 +107,18 @@ setTimeout(controller.updateRealTimeData, 1000);
 
 
 
-let scanWifiBtn = document.getElementById("scan") as HTMLButtonElement;
-if (scanWifiBtn) {
-  scanWifiBtn.onclick = scanWifi;
-}
-
-
-export function scanWifi() {
-  var scanButton = (document.getElementById("scan") as HTMLButtonElement);
-  scanButton.disabled = true;
-
-  var ajax = new XMLHttpRequest();
-  ajax.responseType = 'json';
-  ajax.onreadystatechange = () => {
-    if (ajax.readyState === 4) {
-      callback(ajax.response);
-    }
-  };
-  ajax.onerror = (evt) => {
-    console.log(evt)
-    scanButton.disabled = false;
-    alert("Failed to start see console")
-  }
-  ajax.open("POST", PUBLIC_URL + "/wifiscan");
-  ajax.send();
-}
-
-function callback(data: SSIDList) {
-  var ssidlist = document.getElementById("ssidlist") as HTMLElement
-  ssidlist.innerHTML = ''
-
-  for (var ssid of data.ssids) {
-    var wi = document.createElement("option");
-    wi.value = ssid;
-    ssidlist.appendChild(wi);
-  }
-}
-
-function addTimeOptions(select: HTMLSelectElement) {
-  for (let i = 0; i < 24; i++) {
-    let option = document.createElement("option");
-    option.innerText = i.toString();
-    select.appendChild(option);
-  }
-}
-
-class TankConfigView {
-  max_consecutive_pump_count: HTMLInputElement;
-  tank_useable_ml: HTMLInputElement;
-  tank_empty_percent: HTMLInputElement;
-  tank_full_percent: HTMLInputElement;
-  tank_warn_percent: HTMLInputElement;
-  tank_sensor_enabled: HTMLInputElement;
-  tank_allow_pumping_if_sensor_error: HTMLInputElement;
-
-  constructor(controller:Controller){
-    this.max_consecutive_pump_count = document.getElementById("max_consecutive_pump_count") as HTMLInputElement;
-    this.max_consecutive_pump_count.onchange = controller.configChanged
-    this.tank_useable_ml = document.getElementById("tank_useable_ml") as HTMLInputElement;
-    this.tank_useable_ml.onchange = controller.configChanged
-    this.tank_empty_percent = document.getElementById("tank_empty_percent") as HTMLInputElement;
-    this.tank_empty_percent.onchange = controller.configChanged
-    this.tank_full_percent = document.getElementById("tank_full_percent") as HTMLInputElement;
-    this.tank_full_percent.onchange = controller.configChanged
-    this.tank_warn_percent = document.getElementById("tank_warn_percent") as HTMLInputElement;
-    this.tank_warn_percent.onchange = controller.configChanged
-    this.tank_sensor_enabled = document.getElementById("tank_sensor_enabled") as HTMLInputElement;
-    this.tank_sensor_enabled.onchange = controller.configChanged
-    this.tank_allow_pumping_if_sensor_error = document.getElementById("tank_allow_pumping_if_sensor_error") as HTMLInputElement;
-    this.tank_allow_pumping_if_sensor_error.onchange = controller.configChanged
-  }
-}
-
-class NightLampView {
-  night_lamp_only_when_dark: HTMLInputElement;
-  night_lamp_time_start: HTMLSelectElement;
-  night_lamp_time_end: HTMLSelectElement;
-  constructor(){
-    this.night_lamp_only_when_dark = document.getElementById("night_lamp_only_when_dark") as HTMLInputElement;
-    this.night_lamp_only_when_dark.onchange = updateJson
-    this.night_lamp_time_start = document.getElementById("night_lamp_time_start") as HTMLSelectElement;
-    this.night_lamp_time_start.onchange = updateJson
-    for (let i = 0; i < 24; i++) {
-      let option = document.createElement("option");
-      if (i == 20){
-          option.selected = true
-      }
-      option.innerText = i.toString();
-      this.night_lamp_time_start.appendChild(option);
-    }
-    this.night_lamp_time_end = document.getElementById("night_lamp_time_end") as HTMLSelectElement;
-    this.night_lamp_time_end.onchange = updateJson
-
-
-    for (let i = 0; i < 24; i++) {
-      let option = document.createElement("option");
-      if (i == 1){
-          option.selected = true
-      }
-      option.innerText = i.toString();
-      this.night_lamp_time_end.appendChild(option);
-    }
-  }
-}
-
-
 
 function updateJson() {
-  var current: PlantControllerConfig = {
-    network: controller.networkView.getConfig(),
-    tank_sensor_enabled: tank_sensor_enabled.checked,
-    tank_useable_ml: +tank_useable_ml.value,
-    tank_warn_percent: +tank_warn_percent.value,
-    tank_empty_percent: +tank_empty_percent.value,
-    tank_full_percent: +tank_full_percent.value,
-    night_lamp_hour_start: +night_lamp_time_start.value,
-    night_lamp_hour_end: +night_lamp_time_end.value,
-    night_lamp_only_when_dark: night_lamp_only_when_dark.checked,
-    plants: []
-  }
+  const current = controller.getConfig();
 
-  for (let i = 0; i < 8; i++) {
-    current.plants[i] = controller.plantViews.getPlant(i).getConfig();
-  }
-  //sync(current);
   console.log(current);
 
   var pretty = JSON.stringify(current, undefined, 1);
   console.log(pretty)
-  //json.value = pretty;
 }
 
 let fromWrapper = (() => {
-
-  let plantcount = 0;
-
-
-
-
   let json = document.getElementById('json') as HTMLInputElement
-
-
-  function sync(current: PlantControllerConfig) {
-    plantcount = current.plants.length
-
-    ap_ssid.value = current.ap_ssid;
-    ssid.value = current.ssid;
-    password.value = current.password;
-
-    mqtt_url.value = current.mqtt_url;
-    base_topic.value = current.base_topic;
-    max_consecutive_pump_count.value = current.max_consecutive_pump_count.toString();
-
-    tank_useable_ml.disabled = !current.tank_sensor_enabled;
-    tank_warn_percent.disabled = !current.tank_sensor_enabled;
-    tank_sensor_enabled.checked = current.tank_sensor_enabled;
-    tank_allow_pumping_if_sensor_error.checked = current.tank_allow_pumping_if_sensor_error;
-    tank_useable_ml.value = current.tank_useable_ml.toString();
-    tank_warn_percent.value = current.tank_warn_percent.toString();
-    tank_empty_percent.value = current.tank_empty_percent.toString();
-    tank_full_percent.value = current.tank_full_percent.toString();
-
-    night_lamp_time_start.value = current.night_lamp_hour_start.toString();
-    night_lamp_time_end.value = current.night_lamp_hour_end.toString();
-
-    for (let i = 0; i < current.plants.length; i++) {
-      const plantConfig = current.plants[i];
-      const plantView = controller.plantViews.getPlant(i);
-      plantView.setConfig(plantConfig)
-    }
-  }
-
-
   let submitFormBtn = document.getElementById("submit") as HTMLButtonElement
   let submit_status = document.getElementById("submit_status") as HTMLElement
 
@@ -261,7 +142,7 @@ let fromWrapper = (() => {
     .then(response => response.json())
     .then(loaded => {
       var currentConfig = loaded as PlantControllerConfig;
-      sync(currentConfig);
+      controller.setConfig(currentConfig);
       var pretty = JSON.stringify(currentConfig, undefined, 1);
       json.value = pretty;
     }
