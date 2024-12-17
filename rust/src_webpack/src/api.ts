@@ -24,7 +24,7 @@ interface TankConfig {
 interface PlantControllerConfig {
   network: NetworkConfig,
   tank: TankConfig,
-  nightLamp: NightLampConfig,
+  night_lamp: NightLampConfig,
   plants: PlantConfig[]
 }
 

@@ -10,18 +10,59 @@ import { NightLampView } from "./nightmode";
 import { TankConfigView } from "./tanks";
 
 
+export class SubmitView{
+  json: HTMLInputElement;
+  submitFormBtn: HTMLButtonElement;
+  submit_status: HTMLElement;
+
+  constructor(controller: Controller){
+    this.json = document.getElementById('json') as HTMLInputElement
+    this.submitFormBtn = document.getElementById("submit") as HTMLButtonElement
+    this.submit_status = document.getElementById("submit_status") as HTMLElement
+    this.submitFormBtn.onclick = () => {
+      controller.uploadConfig(this.json.value, (status:string) => {
+        this.submit_status.innerHTML = status;
+      });
+   }
+  }
+
+  setJson(pretty: string) {
+    this.json.value = pretty
+  }
+}
+
 export class Controller {
+  downloadConfig() {
+    fetch(PUBLIC_URL + "/get_config")
+    .then(response => response.json())
+    .then(loaded => {
+      var currentConfig = loaded as PlantControllerConfig;
+      this.setConfig(currentConfig);
+      //sync json view initially
+      this.configChanged();
+    })
+  }
+  uploadConfig(json: string, statusCallback: (status: string) => void) {
+    fetch(PUBLIC_URL + "/set_config", {
+      method: "POST",
+      body: json,
+    })
+      .then(response => response.text())
+      .then(text => statusCallback(text))
+  }
   readonly timeView: TimeView;
   readonly plantViews: PlantViews;
   readonly networkView: NetworkConfigView;
   readonly tankView: TankConfigView;
   readonly nightLampView: NightLampView;
+  readonly submitView: SubmitView;
   constructor() {
     this.timeView = new TimeView(this)
     this.plantViews = new PlantViews(this)
-    this.networkView = new NetworkConfigView(this)
+    this.networkView = new NetworkConfigView(this, PUBLIC_URL)
     this.tankView = new TankConfigView(this)
     this.nightLampView = new NightLampView(this)
+    this.submitView = new SubmitView(this)
   }
 
   syncRTCFromBrowser(){
@@ -36,7 +77,10 @@ export class Controller {
   }
 
   configChanged() {
-    updateJson()
+    const current = controller.getConfig();
+    var pretty = JSON.stringify(current, undefined, 1);
+    console.log(pretty)
+    controller.submitView.setJson(pretty);
   }
 
   testPlant(plantId: number) {
@@ -72,7 +116,7 @@ export class Controller {
     return {
       network: controller.networkView.getConfig(),
       tank: controller.tankView.getConfig(),
-      nightLamp: controller.nightLampView.getConfig(),
+      night_lamp: controller.nightLampView.getConfig(),
       plants: controller.plantViews.getConfig()
     }
   }
@@ -95,60 +139,13 @@ export class Controller {
   setConfig(current: PlantControllerConfig) {
     this.tankView.setConfig(current.tank);
     this.networkView.setConfig(current.network);
-    this.nightLampView.setConfig(current.nightLamp);
+    this.nightLampView.setConfig(current.night_lamp);
     this.plantViews.setConfig(current.plants);
   }
 }
-
 const controller = new Controller();
 setTimeout(controller.updateRealTimeData, 1000);
-
-
-
-
-
-
-function updateJson() {
-  const current = controller.getConfig();
-
-  console.log(current);
-
-  var pretty = JSON.stringify(current, undefined, 1);
-  console.log(pretty)
-}
-
-let fromWrapper = (() => {
-  let json = document.getElementById('json') as HTMLInputElement
-  let submitFormBtn = document.getElementById("submit") as HTMLButtonElement
-  let submit_status = document.getElementById("submit_status") as HTMLElement
-
-  if (submitFormBtn) {
-
-    submitFormBtn.onclick = function () {
-      updateJson()
-      fetch(PUBLIC_URL + "/set_config", {
-        method: "POST",
-        body: json.value,
-
-      })
-        .then(response => response.text())
-        .then(text => submit_status.innerText = text)
-
-    };
-
-  }
-
-  fetch(PUBLIC_URL + "/get_config")
-    .then(response => response.json())
-    .then(loaded => {
-      var currentConfig = loaded as PlantControllerConfig;
-      controller.setConfig(currentConfig);
-      var pretty = JSON.stringify(currentConfig, undefined, 1);
-      json.value = pretty;
-    }
-    )
-})
-fromWrapper()
+controller.downloadConfig();
 
 
 

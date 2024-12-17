@@ -514,9 +514,10 @@ impl PlantCtrlBoard<'_> {
         unsafe { gpio_hold_en(self.general_fault.pin()) };
     }
 
-    pub fn wifi_ap(&mut self) -> Result<()> {
+    pub fn wifi_ap(&mut self, ap_ssid: Option<heapless::String<32>>) -> Result<()> {
+        let ssid = ap_ssid.unwrap_or(heapless::String::from_str("PlantCtrl Emergency Mode").unwrap());
         let apconfig = AccessPointConfiguration {
-            ssid: heapless::String::from_str("PlantCtrl").unwrap(),
+            ssid,
             auth_method: AuthMethod::None,
             ssid_hidden: false,
             ..Default::default()
@@ -643,6 +644,7 @@ impl PlantCtrlBoard<'_> {
     }
 
     pub fn get_rtc_time(&mut self) -> Result<DateTime<Utc>> {
+        
         match self.rtc.datetime() {
             OkStd(rtc_time) => {
                 return Ok(rtc_time.and_utc());
@@ -743,11 +745,18 @@ impl PlantCtrlBoard<'_> {
             .base_topic
             .as_ref()
             .context("missing base topic")?;
+        if base_topic.is_empty() {
+            bail!("Mqtt base_topic was empty")
+        }
         let mqtt_url = config
             .network
             .mqtt_url
             .as_ref()
             .context("missing mqtt url")?;
+        if mqtt_url.is_empty() {
+            bail!("Mqtt url was empty")
+        }
+
 
         let last_will_topic = format!("{}/state", base_topic);
         let mqtt_client_config = MqttClientConfiguration {
@@ -805,26 +814,41 @@ impl PlantCtrlBoard<'_> {
                         }
                     }
                 }
-                embedded_svc::mqtt::client::EventPayload::Connected(_) => {
+                esp_idf_svc::mqtt::client::EventPayload::Connected(_) => {
                     mqtt_connected_event_received_copy
                         .store(true, std::sync::atomic::Ordering::Relaxed);
                     mqtt_connected_event_ok_copy.store(true, std::sync::atomic::Ordering::Relaxed);
                     println!("Mqtt connected");
                 }
-                embedded_svc::mqtt::client::EventPayload::Disconnected => {
+                esp_idf_svc::mqtt::client::EventPayload::Disconnected => {
                     mqtt_connected_event_received_copy
                         .store(true, std::sync::atomic::Ordering::Relaxed);
                     mqtt_connected_event_ok_copy.store(false, std::sync::atomic::Ordering::Relaxed);
                     println!("Mqtt disconnected");
                 }
-                embedded_svc::mqtt::client::EventPayload::Error(esp_error) => {
+                esp_idf_svc::mqtt::client::EventPayload::Error(esp_error) => {
                     println!("EspMqttError reported {:?}", esp_error);
                     mqtt_connected_event_received_copy
                         .store(true, std::sync::atomic::Ordering::Relaxed);
                     mqtt_connected_event_ok_copy.store(false, std::sync::atomic::Ordering::Relaxed);
                     println!("Mqtt error");
                 }
-                _ => {}
+                esp_idf_svc::mqtt::client::EventPayload::BeforeConnect => {
+                    println!("Mqtt before connect")
+                },
+                esp_idf_svc::mqtt::client::EventPayload::Subscribed(_) => {
+                    println!("Mqtt subscribed")
+                },
+                esp_idf_svc::mqtt::client::EventPayload::Unsubscribed(_) => {
+                    println!("Mqtt unsubscribed")
+                },
+                esp_idf_svc::mqtt::client::EventPayload::Published(_) => {
+                    println!("Mqtt published")
+                },
+                esp_idf_svc::mqtt::client::EventPayload::Deleted(_) => {
+                    println!("Mqtt deleted")
+                },
+
             }
         })?;
 

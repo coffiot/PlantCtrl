@@ -6,7 +6,7 @@ const isDevServer = process.env.WEBPACK_SERVE;
 console.log("Dev server is " + isDevServer);
 var host;
 if (isDevServer){
-  host = 'http://10.23.43.24';
+  host = 'http://192.168.1.172';
 } else {
   host = '';
 }
@@ -36,7 +36,7 @@ module.exports = {
     rules: [
       {
       test: /\.html$/,
-      type: 'asset/source'
+      type: 'asset/source',
     },
       {
         test: /\.tsx?$/,

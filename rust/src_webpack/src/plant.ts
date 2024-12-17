@@ -1,5 +1,5 @@
 
-declare const PLANT_COUNT = 8;
+const PLANT_COUNT = 8;
 
 
 import { Controller } from ".";

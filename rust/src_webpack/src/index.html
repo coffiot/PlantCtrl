@@ -31,6 +31,7 @@
   </form>
 
   <div>
+    <div id="remote_ip">remote ip</div>
     <h2>WIFI</h2>
     <input type="button" id="scan" value="Scan">
     <br>
@@ -52,12 +53,12 @@
   <div id="configform">
     <h3>Mqtt:</h3>
     <div>
-      <input type="text" id="mqtt_url">
       MQTT Url
+      <input type="text" id="mqtt_url" placeholder="mqtt://192.168.1.1:1883">
     </div>
     <div>
-      <input type="text" id="base_topic">
       Base Topic
+      <input type="text" id="base_topic" placeholder="plants/one">
     </div>
 
 
@@ -114,13 +115,6 @@
     </form>
 
     <h3>Plants:</h3>
-
-
-    <div>
-      <input type="number" min="2" max="100" id="max_consecutive_pump_count">
-      Max consecutive pump count:
-    </div>
-
     <div id="plants"></div>
   </div>
   <button id="submit">Submit</button>

@@ -1,7 +1,6 @@
 import { Controller } from ".";
 
 export class TankConfigView {
-    private readonly max_consecutive_pump_count: HTMLInputElement;
     private readonly tank_useable_ml: HTMLInputElement;
     private readonly tank_empty_percent: HTMLInputElement;
     private readonly tank_full_percent: HTMLInputElement;
@@ -10,8 +9,6 @@ export class TankConfigView {
     private readonly tank_allow_pumping_if_sensor_error: HTMLInputElement;
   
     constructor(controller:Controller){
-      this.max_consecutive_pump_count = document.getElementById("max_consecutive_pump_count") as HTMLInputElement;
-      this.max_consecutive_pump_count.onchange = controller.configChanged
       this.tank_useable_ml = document.getElementById("tank_useable_ml") as HTMLInputElement;
       this.tank_useable_ml.onchange = controller.configChanged
       this.tank_empty_percent = document.getElementById("tank_empty_percent") as HTMLInputElement;
