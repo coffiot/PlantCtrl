@@ -1,4 +1,4 @@
-import { Controller } from ".";
+import { Controller } from "./main";
 
 export class NightLampView {
     private readonly night_lamp_only_when_dark: HTMLInputElement;

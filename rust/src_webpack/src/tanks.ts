@@ -1,4 +1,4 @@
-import { Controller } from ".";
+import { Controller } from "./main";
 
 export class TankConfigView {
     private readonly tank_useable_ml: HTMLInputElement;

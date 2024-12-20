@@ -2,9 +2,22 @@
 const PLANT_COUNT = 8;
 
 
-import { Controller } from ".";
+import { Controller } from "./main";
 
 export class PlantViews {
+    private readonly measure_moisture: HTMLButtonElement;
+    private readonly plants: PlantView[] = []
+    private readonly plantsDiv: HTMLDivElement
+  
+    constructor(syncConfig:Controller) {
+      this.measure_moisture = document.getElementById("measure_moisture") as HTMLButtonElement
+      this.measure_moisture.onclick = syncConfig.measure_moisture
+      this.plantsDiv = document.getElementById("plants") as HTMLDivElement;
+      for (let plantId = 0; plantId < PLANT_COUNT; plantId++) {
+        this.plants[plantId] = new PlantView(plantId, this.plantsDiv, syncConfig);
+      }
+    }
+
     getConfig(): PlantConfig[] {
       const rv: PlantConfig[] = [];
       for (let i = 0; i < PLANT_COUNT; i++) {
@@ -25,15 +38,6 @@ export class PlantViews {
         const plantConfig = plants[plantId];
         const plantView = this.plants[plantId];
         plantView.setConfig(plantConfig)
-      }
-    }
-    private readonly plants: PlantView[] = []
-    private readonly plantsDiv: HTMLDivElement
-  
-    constructor(syncConfig:Controller) {
-      this.plantsDiv = document.getElementById("plants") as HTMLDivElement;
-      for (let plantId = 0; plantId < PLANT_COUNT; plantId++) {
-        this.plants[plantId] = new PlantView(plantId, this.plantsDiv, syncConfig);
       }
     }
   }
@@ -62,6 +66,7 @@ export class PlantView {
       const template = require('./plant.html') as string;
       const plantRaw = template.replaceAll("${plantId}", String(plantId));
       this.plantDiv.innerHTML = plantRaw
+      this.plantDiv.classList.add("col-auto" )
       parent.appendChild(this.plantDiv)
   
       this.header = document.getElementById("plant_"+plantId+"_header")!
