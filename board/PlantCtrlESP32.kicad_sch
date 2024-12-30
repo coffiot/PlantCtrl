@@ -8715,12 +8715,6 @@
 		(uuid "4406cfee-0ff2-44ef-a1ef-e6149581217c")
 	)
 	(junction
-		(at 29.21 149.86)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "447db467-5e2a-4cce-9c81-3e3ccb72d2ba")
-	)
-	(junction
 		(at 69.85 59.69)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8839,6 +8833,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "56ab9f7a-a80d-45b5-9f13-38a6ae5e5a2f")
+	)
+	(junction
+		(at 227.33 196.85)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "59cefdea-f0fc-4a2c-8ab5-1fb284bbff64")
 	)
 	(junction
 		(at 48.26 264.16)
@@ -9115,12 +9115,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "89c9668d-eb10-4371-9427-2b0654758741")
-	)
-	(junction
-		(at 400.05 487.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8badbd3a-472d-49c6-9995-2681ebcad861")
 	)
 	(junction
 		(at 563.88 93.98)
@@ -9813,10 +9807,6 @@
 		(uuid "6e3bf7f5-ac34-42e8-8ef5-a375f9ec4670")
 	)
 	(no_connect
-		(at 184.15 69.85)
-		(uuid "80156458-0c76-4971-a355-021501422841")
-	)
-	(no_connect
 		(at 35.56 364.49)
 		(uuid "a8b1637e-8d2e-4941-b9bd-532be9ff9ba7")
 	)
@@ -9839,16 +9829,6 @@
 	(no_connect
 		(at 184.15 87.63)
 		(uuid "f3c5dacd-33c5-408d-ad7a-be143502967e")
-	)
-	(wire
-		(pts
-			(xy 26.67 157.48) (xy 26.67 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "003b740f-4a16-46ca-93c7-dff311fe3df9")
 	)
 	(wire
 		(pts
@@ -10582,16 +10562,6 @@
 	)
 	(wire
 		(pts
-			(xy 396.24 487.68) (xy 400.05 487.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1c9083a6-61da-4efe-9171-1328453ec2d4")
-	)
-	(wire
-		(pts
 			(xy 43.18 59.69) (xy 45.72 59.69)
 		)
 		(stroke
@@ -10899,16 +10869,6 @@
 			(type default)
 		)
 		(uuid "26109e48-a0da-4bdf-a301-6e28f291122e")
-	)
-	(wire
-		(pts
-			(xy 26.67 149.86) (xy 29.21 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "268996a4-bb7b-4591-b8fb-c8c860dffe7f")
 	)
 	(wire
 		(pts
@@ -11322,16 +11282,6 @@
 	)
 	(wire
 		(pts
-			(xy 400.05 532.13) (xy 400.05 530.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33bae766-2da5-486a-a8dd-2f183fcff0c2")
-	)
-	(wire
-		(pts
 			(xy 157.48 204.47) (xy 177.8 204.47)
 		)
 		(stroke
@@ -11419,16 +11369,6 @@
 			(type default)
 		)
 		(uuid "36fb2534-a0fa-4e4b-9102-ad8e414c6c0f")
-	)
-	(wire
-		(pts
-			(xy 134.62 99.06) (xy 135.89 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "371c971e-6b66-4df7-a243-a5d5ccdce0c9")
 	)
 	(wire
 		(pts
@@ -11702,7 +11642,7 @@
 	)
 	(wire
 		(pts
-			(xy 400.05 487.68) (xy 408.94 487.68)
+			(xy 396.24 487.68) (xy 408.94 487.68)
 		)
 		(stroke
 			(width 0)
@@ -11962,16 +11902,6 @@
 	)
 	(wire
 		(pts
-			(xy 29.21 149.86) (xy 31.75 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47cb655a-7d5f-42f5-8fb9-9dc8db09491f")
-	)
-	(wire
-		(pts
 			(xy 571.5 102.87) (xy 571.5 104.14)
 		)
 		(stroke
@@ -12099,16 +12029,6 @@
 			(type default)
 		)
 		(uuid "4bb38bb9-7c08-4826-a42b-21192907f190")
-	)
-	(wire
-		(pts
-			(xy 31.75 162.56) (xy 31.75 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c94b08a-6754-4afa-8c03-64c765276d3a")
 	)
 	(wire
 		(pts
@@ -12582,16 +12502,6 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 78.74) (xy 135.89 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f5acbb1-454b-436d-84bc-046cc2466e3f")
-	)
-	(wire
-		(pts
 			(xy 494.03 95.25) (xy 495.3 95.25)
 		)
 		(stroke
@@ -12619,16 +12529,6 @@
 			(type default)
 		)
 		(uuid "61df7ba6-a8b3-467d-b471-b52d92ddbbf9")
-	)
-	(wire
-		(pts
-			(xy 29.21 147.32) (xy 29.21 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "637594b4-cbfb-4a87-a4e8-9c6559a1a51d")
 	)
 	(wire
 		(pts
@@ -12959,6 +12859,16 @@
 			(type default)
 		)
 		(uuid "7062752c-bac0-4a90-ba0a-2039d85f6f34")
+	)
+	(wire
+		(pts
+			(xy 227.33 194.31) (xy 227.33 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70866635-ddea-48d8-8718-83534d7ee14b")
 	)
 	(wire
 		(pts
@@ -13662,6 +13572,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 132.08) (xy 157.48 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c027af5-0ec1-4c51-959c-ea99286f05f4")
+	)
+	(wire
+		(pts
 			(xy 596.9 52.07) (xy 596.9 54.61)
 		)
 		(stroke
@@ -13829,6 +13749,16 @@
 			(type default)
 		)
 		(uuid "93b1113b-4209-47c8-917a-501270d0c279")
+	)
+	(wire
+		(pts
+			(xy 224.79 204.47) (xy 224.79 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93c17db2-793e-4a58-8c7e-ff5af9ec0b01")
 	)
 	(wire
 		(pts
@@ -14132,6 +14062,16 @@
 	)
 	(wire
 		(pts
+			(xy 229.87 209.55) (xy 229.87 204.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0dea2ad-b1d7-490e-8617-4f6f933c9a95")
+	)
+	(wire
+		(pts
 			(xy 609.6 73.66) (xy 604.52 73.66)
 		)
 		(stroke
@@ -14419,6 +14359,16 @@
 			(type default)
 		)
 		(uuid "aaa71886-d930-4a1a-aad8-ee2df8a65b07")
+	)
+	(wire
+		(pts
+			(xy 402.59 529.59) (xy 402.59 532.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aaaeaaec-3703-4054-b732-5eec16fbde76")
 	)
 	(wire
 		(pts
@@ -14902,6 +14852,16 @@
 	)
 	(wire
 		(pts
+			(xy 402.59 532.13) (xy 408.94 532.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba3a80d9-4cee-46f4-995d-5be424ea3566")
+	)
+	(wire
+		(pts
 			(xy 495.3 52.07) (xy 495.3 54.61)
 		)
 		(stroke
@@ -15139,16 +15099,6 @@
 			(type default)
 		)
 		(uuid "c51cf681-2103-41e9-9648-9bac1fb74b5b")
-	)
-	(wire
-		(pts
-			(xy 400.05 487.68) (xy 400.05 515.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5f8ae60-ad83-4cec-9d6c-ec62086dc252")
 	)
 	(wire
 		(pts
@@ -15872,6 +15822,16 @@
 	)
 	(wire
 		(pts
+			(xy 186.69 132.08) (xy 187.96 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3114c64-3a58-46b0-a670-c83661c7de49")
+	)
+	(wire
+		(pts
 			(xy 281.94 316.23) (xy 332.74 316.23)
 		)
 		(stroke
@@ -16029,16 +15989,6 @@
 			(type default)
 		)
 		(uuid "e82d5892-f1fd-448e-960a-e703861f3c2f")
-	)
-	(wire
-		(pts
-			(xy 408.94 532.13) (xy 400.05 532.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8863f55-56df-4e33-9164-b59db2a34a6f")
 	)
 	(wire
 		(pts
@@ -16332,6 +16282,16 @@
 	)
 	(wire
 		(pts
+			(xy 224.79 196.85) (xy 227.33 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5e7d45d-4790-4305-9401-f604f4076991")
+	)
+	(wire
+		(pts
 			(xy 596.9 177.8) (xy 604.52 177.8)
 		)
 		(stroke
@@ -16620,6 +16580,16 @@
 		)
 		(uuid "ff6c8093-0e9d-48cc-a0b2-ce9d9921002f")
 	)
+	(wire
+		(pts
+			(xy 227.33 196.85) (xy 229.87 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff6dab05-366f-49e5-b875-92ab1629809b")
+	)
 	(rectangle
 		(start 367.665 474.345)
 		(end 494.665 567.055)
@@ -16633,8 +16603,20 @@
 		(uuid 177d7a59-b5da-4618-b191-f57de6952d72)
 	)
 	(rectangle
+		(start 218.694 185.674)
+		(end 237.236 216.662)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid 1ed1aee0-8efb-486a-a550-066a86d5c669)
+	)
+	(rectangle
 		(start 20.066 32.766)
-		(end 246.126 129.032)
+		(end 246.126 148.59)
 		(stroke
 			(width 0)
 			(type default)
@@ -16691,18 +16673,6 @@
 			(type none)
 		)
 		(uuid 5a194c2a-63fc-4ad6-a347-6317b2ff20a7)
-	)
-	(rectangle
-		(start 20.574 138.684)
-		(end 39.116 169.672)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type none)
-		)
-		(uuid 5fd2f328-d60b-41ee-86ab-a2143f0df960)
 	)
 	(rectangle
 		(start 20.32 289.56)
@@ -16810,16 +16780,15 @@
 		)
 		(uuid "20faafe0-72b9-4938-9962-6f2e0699f404")
 	)
-	(text "outputs PWM signal at boot"
+	(text "To Allow Wakeup via interrupt"
 		(exclude_from_sim no)
-		(at 185.42 124.46 0)
+		(at 157.734 70.104 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
 		)
-		(uuid "234f63f9-9a2c-4be4-959e-c63254bdf769")
+		(uuid "2a2b2787-1ab7-4400-91a4-ad0dd84a1701")
 	)
 	(text "ESP32"
 		(exclude_from_sim no)
@@ -16854,17 +16823,6 @@
 		)
 		(uuid "3c585f09-472f-4378-9f2f-3e66fd0dd98f")
 	)
-	(text "boot fails if pulled high, strapping pin"
-		(exclude_from_sim no)
-		(at 186.69 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "491f884a-ca01-4332-91f5-1fdea04f1b4a")
-	)
 	(text "Low Power supply"
 		(exclude_from_sim no)
 		(at 140.97 182.88 0)
@@ -16886,17 +16844,6 @@
 			(justify left bottom)
 		)
 		(uuid "5a25d527-8125-42e4-ad95-3d0a1a90d5e3")
-	)
-	(text "must be left floating or LOW to enter flashing mode"
-		(exclude_from_sim no)
-		(at 190.5 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5dad6a24-7bb4-4915-a07c-fe7a822b65e3")
 	)
 	(text "MAIN DATA BUS"
 		(exclude_from_sim no)
@@ -16941,6 +16888,17 @@
 		)
 		(uuid "7c43c38b-1b52-4f8c-b5d2-e690dc50ceeb")
 	)
+	(text "I2C\n"
+		(exclude_from_sim no)
+		(at 224.79 184.15 0)
+		(effects
+			(font
+				(size 3 3)
+			)
+			(justify left bottom)
+		)
+		(uuid "7ded9190-4a97-4053-98a7-9fc80b60531c")
+	)
 	(text "Temp Sensor"
 		(exclude_from_sim no)
 		(at 29.21 193.04 0)
@@ -16974,17 +16932,6 @@
 			)
 		)
 		(uuid "944ae023-87ba-4ded-9b4d-5c17c1c6c8ec")
-	)
-	(text "outputs PWM signal at boot, strapping pin"
-		(exclude_from_sim no)
-		(at 186.69 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ae02be6f-1e54-4027-94ca-fc76d8b0e98b")
 	)
 	(text "Sensor Systems"
 		(exclude_from_sim no)
@@ -17049,28 +16996,6 @@
 			)
 		)
 		(uuid "dc811744-0c73-43e0-9d1f-cef99de4fba9")
-	)
-	(text "outputs PWM signal at boot, strapping pin"
-		(exclude_from_sim no)
-		(at 185.42 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "de53920f-9ba2-43b0-b8a7-7fcb3aba9cc0")
-	)
-	(text "I2C\n"
-		(exclude_from_sim no)
-		(at 26.67 137.16 0)
-		(effects
-			(font
-				(size 3 3)
-			)
-			(justify left bottom)
-		)
-		(uuid "e0c09860-f1bd-4531-a6cd-a7c83eab9a00")
 	)
 	(label "3_3V_cool"
 		(at 158.75 198.12 0)
@@ -17897,28 +17822,6 @@
 			)
 		)
 	)
-	(global_label "SDA"
-		(shape input)
-		(at 143.51 104.14 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "13fdd44f-72e5-4eae-805e-fa2e0b3cf6ed")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 143.51 110.0391 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "SerialOut"
 		(shape input)
 		(at 401.32 283.21 90)
@@ -18185,7 +18088,7 @@
 	)
 	(global_label "SDA"
 		(shape input)
-		(at 160.02 116.84 0)
+		(at 177.8 116.84 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -18195,7 +18098,7 @@
 		)
 		(uuid "1c205131-2195-4fc5-98ca-0cab3ff1b276")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 165.8397 116.84 0)
+			(at 183.6197 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18535,28 +18438,6 @@
 			)
 		)
 	)
-	(global_label "SCL"
-		(shape input)
-		(at 26.67 162.56 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "24c2813a-284e-4b88-8ffa-5e4e34460715")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 26.67 168.3986 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "PUMP5"
 		(shape input)
 		(at 289.56 280.67 90)
@@ -18645,6 +18526,28 @@
 			)
 		)
 	)
+	(global_label "SOL_CHARGE"
+		(shape input)
+		(at 402.59 529.59 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "26764b97-2494-43e7-ae94-9e5f280c0718")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 402.59 515.3452 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "G11"
 		(shape input)
 		(at 346.71 170.18 270)
@@ -18724,6 +18627,28 @@
 		(uuid "29a12e70-de19-4d58-b74a-e54659c44eda")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 484.0185 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 156.21 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "29a5ca9f-ceff-4d1f-9d68-01494322a3e8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 150.0879 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19125,6 +19050,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "WORKING"
+		(shape input)
+		(at 142.24 104.14 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "303310f5-7f76-473a-84ff-825ecc4bddd1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 142.24 93.2818 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -21395,6 +21342,28 @@
 			)
 		)
 	)
+	(global_label "CHARGING"
+		(shape input)
+		(at 342.9 284.48 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5e794677-6a89-45ab-9d7d-6a58fa80eebd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 342.9 272.7146 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 441.96 284.48 180)
@@ -21505,9 +21474,9 @@
 			)
 		)
 	)
-	(global_label "SDA"
+	(global_label "SOL_CHARGE"
 		(shape input)
-		(at 31.75 162.56 270)
+		(at 132.08 123.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21515,9 +21484,9 @@
 			)
 			(justify right)
 		)
-		(uuid "615c43a9-a2e7-4e39-905a-e52b15b0cd57")
+		(uuid "615f741a-c055-4957-8606-080a51d69bd5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 31.75 168.4591 90)
+			(at 132.08 137.4348 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22057,7 +22026,7 @@
 	)
 	(global_label "SCL"
 		(shape input)
-		(at 160.02 114.3 0)
+		(at 177.8 114.3 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -22067,7 +22036,29 @@
 		)
 		(uuid "6cf9fe14-5e08-46ff-90e9-f506b43eab29")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 165.8586 114.3 0)
+			(at 183.6386 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "WORKING"
+		(shape input)
+		(at 345.44 284.48 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6d8d73db-e384-48d5-a893-62e7823b97e8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 345.44 273.6218 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22447,6 +22438,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3_3V"
+		(shape input)
+		(at 127 104.14 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7819de76-139f-4642-b987-a0963a3dc923")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 127 97.3338 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -23441,6 +23454,28 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape input)
+		(at 186.69 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "90976bfa-da90-48df-a55c-ae16ad01172e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 180.5679 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "CD1"
 		(shape input)
 		(at 354.33 77.47 270)
@@ -23613,6 +23648,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3_3V"
+		(shape input)
+		(at 203.2 132.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "963bb78d-0589-4750-a604-ac055856b873")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.9268 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -24387,6 +24444,28 @@
 			)
 		)
 	)
+	(global_label "3_3V"
+		(shape input)
+		(at 172.72 132.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ab9167b4-e3ed-49ec-8766-5617330005c2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 179.4468 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "VBAT"
 		(shape input)
 		(at 121.92 196.85 180)
@@ -25025,28 +25104,6 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape input)
-		(at 134.62 99.06 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bbe3c9d6-dd9a-4955-93b4-32415077c876")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 128.4979 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "3_3V"
 		(shape input)
 		(at 41.91 217.17 180)
@@ -25443,28 +25500,6 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape input)
-		(at 134.62 78.74 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c65a59ea-0872-4a85-bf79-48db9d89c992")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 128.4979 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "S5"
 		(shape input)
 		(at 576.58 82.55 270)
@@ -25555,7 +25590,7 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 160.02 111.76 0)
+		(at 177.8 111.76 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -25565,7 +25600,7 @@
 		)
 		(uuid "c8795ea6-2e82-4215-b93e-8b6ce6fa344f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 166.2215 111.76 0)
+			(at 184.0015 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25610,6 +25645,28 @@
 		(uuid "c8e8548b-59e3-4b4e-a2c1-1c34752f69eb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 513.8938 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BOOT_SEL"
+		(shape input)
+		(at 184.15 69.85 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c950d1b6-641b-4e11-8c00-113a9a15f552")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 172.5662 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25769,28 +25826,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "3_3V"
-		(shape input)
-		(at 29.21 147.32 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ccf3c5c6-5f22-44cb-a700-c3fa37023831")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 29.21 140.5138 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -26411,6 +26446,28 @@
 			)
 		)
 	)
+	(global_label "SCL"
+		(shape input)
+		(at 195.58 137.16 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "dd5109ca-9fdb-4b4b-b768-3dd33dfb1e43")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 195.58 142.9986 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "S2"
 		(shape input)
 		(at 356.87 127 270)
@@ -26583,6 +26640,28 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CHARGING"
+		(shape input)
+		(at 121.92 123.19 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e24dc637-a8af-41d0-8d4b-5e789693f8b1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 121.92 134.9554 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -26763,6 +26842,28 @@
 			)
 		)
 	)
+	(global_label "3_3V"
+		(shape input)
+		(at 227.33 194.31 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e5b704d2-4235-4e7d-b3a2-0594734c1a60")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 227.33 187.5038 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "CD_Probe"
 		(shape input)
 		(at 224.79 90.17 0)
@@ -26917,28 +27018,6 @@
 			)
 		)
 	)
-	(global_label "SCL"
-		(shape input)
-		(at 143.51 83.82 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e9ee7625-9d8a-49ac-9e09-79f036d4ccdc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 143.51 89.6586 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "3_3V"
 		(shape input)
 		(at 655.32 66.04 180)
@@ -27023,28 +27102,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "3_3V"
-		(shape input)
-		(at 151.13 78.74 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ebab8007-f807-478b-a117-d292a13e8c56")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 157.8568 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -27181,24 +27238,24 @@
 			)
 		)
 	)
-	(global_label "3_3V"
+	(global_label "SDA"
 		(shape input)
-		(at 151.13 99.06 0)
+		(at 165.1 137.16 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "f0bba61e-0f58-4a6d-a5fe-9d30cac4ba46")
+		(uuid "f1419d7c-408e-4e41-bbb1-bdff4c110874")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 157.8568 99.06 0)
+			(at 165.1 143.0591 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -27313,6 +27370,28 @@
 			)
 		)
 	)
+	(global_label "SDA"
+		(shape input)
+		(at 229.87 209.55 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f3b2073d-60d7-4232-bd46-8ff6e2ad49d5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 229.87 215.4491 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 297.18 78.74 270)
@@ -27348,6 +27427,28 @@
 		(uuid "f46fc727-f36f-4fca-bc9c-bf16778175b0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 311.6062 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "SCL"
+		(shape input)
+		(at 224.79 209.55 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f47d34dc-d97d-4a69-b73d-e4d550bc3fda")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 224.79 215.3886 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27524,6 +27625,28 @@
 		(uuid "f7662f34-1266-49ba-b488-b28417224428")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 585.0138 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 142.24 119.38 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f7d6e606-79fc-444d-811b-73268abe3d0b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 142.24 125.5815 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29132,162 +29255,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 26.67 153.67 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "00000000-0000-0000-0000-000060c19e10")
-		(property "Reference" "R11"
-			(at 21.59 153.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "2k2"
-			(at 21.59 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 24.892 153.67 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 26.67 153.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 26.67 153.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C22975"
-			(at 26.67 153.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "91c60d44-f169-43c9-8fd7-4cc8c6df31fa")
-		)
-		(pin "2"
-			(uuid "c6d06a5f-994d-40ec-95c8-8701baaa21f2")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 31.75 153.67 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "00000000-0000-0000-0000-000060c1a741")
-		(property "Reference" "R12"
-			(at 33.528 152.5016 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "2k2"
-			(at 33.528 154.813 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 29.972 153.67 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 31.75 153.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 31.75 153.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C22975"
-			(at 31.75 153.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "82c4d9f8-cb37-4f80-b6b3-da112be28447")
-		)
-		(pin "2"
-			(uuid "7088409c-ef6b-4a63-81f5-b94eb2cb01ac")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
 		(at 500.38 71.12 0)
 		(mirror x)
@@ -30829,86 +30796,6 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "D14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:BAS40-04")
-		(at 143.51 81.28 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0dff9d68-1635-4090-b802-2f180e986264")
-		(property "Reference" "D13"
-			(at 143.51 73.025 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAT54S"
-			(at 143.51 75.3364 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 137.16 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 140.462 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 143.51 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C916425"
-			(at 143.51 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3bfb457b-6848-4e01-91b0-21ad378309d3")
-		)
-		(pin "2"
-			(uuid "46a5abaf-7adc-47bc-a8a7-c19a3887c214")
-		)
-		(pin "3"
-			(uuid "8051db8c-4de3-4d83-84fd-1d415ac67a85")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D13")
 					(unit 1)
 				)
 			)
@@ -33345,6 +33232,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Diode:BAS40-04")
+		(at 195.58 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2676c7a6-4040-4f13-9b09-1eccd0cdb6e9")
+		(property "Reference" "D13"
+			(at 195.58 126.365 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT54S"
+			(at 195.58 128.6764 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 189.23 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 192.532 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 195.58 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C916425"
+			(at 195.58 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9f30cd1a-d4db-4b4f-8a68-d70a9a5ea8a4")
+		)
+		(pin "2"
+			(uuid "1534d539-66f3-4bd6-9f36-fc614421dc38")
+		)
+		(pin "3"
+			(uuid "c3ea917c-6203-4f87-985b-4b2d54391ba3")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "D13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 510.54 497.84 0)
 		(unit 1)
@@ -34224,6 +34191,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 229.87 200.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "345969a1-6815-4f15-b3a7-8dc3e9ad8d68")
+		(property "Reference" "R12"
+			(at 231.648 199.4916 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k2"
+			(at 231.648 201.803 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 228.092 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 229.87 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 229.87 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C22975"
+			(at 229.87 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f564961c-fe45-40fa-9328-ad95c30b6a9d")
+		)
+		(pin "2"
+			(uuid "4e7de623-5ab6-47c8-bdf8-503601ac5a61")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Regulator_Switching:AP63205WU")
 		(at 147.32 201.93 0)
 		(unit 1)
@@ -34322,6 +34367,82 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "U22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 142.24 115.57 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "34b56029-ee83-4edd-86f8-aaed0fe4a6f4")
+		(property "Reference" "CD2"
+			(at 149.606 114.808 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GREEN"
+			(at 149.606 117.348 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 142.24 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 142.24 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 142.24 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6fffaba2-072f-405f-90bb-f3b864ef0b64")
+		)
+		(pin "2"
+			(uuid "ef6e363e-112d-403e-beb9-433cc14d63cd")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "CD2")
 					(unit 1)
 				)
 			)
@@ -35456,114 +35577,34 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:LED")
-		(at 400.05 527.05 90)
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 127 123.19 0)
+		(mirror x)
 		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(fields_autoplaced yes)
-		(uuid "3edcb6c0-10d5-433c-99e2-b7226e393cf8")
-		(property "Reference" "D98"
-			(at 403.86 527.3675 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "BLUE"
-			(at 403.86 529.9075 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 400.05 527.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 400.05 527.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 400.05 527.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C205441"
-			(at 400.05 527.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4c262e51-6bce-4a94-aa8f-ba907d56dcf2")
-		)
-		(pin "2"
-			(uuid "d39c450a-e3ed-4f58-81d1-fb33a58a1bb5")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D98")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 400.05 519.43 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
+		(exclude_from_sim yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3f0a3fe3-ea00-480c-999c-f3f042ea0950")
-		(property "Reference" "R25"
-			(at 402.59 518.16 0)
+		(uuid "3fac4174-7785-46c1-bd49-7d239f474996")
+		(property "Reference" "JP2"
+			(at 127 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "10k"
-			(at 402.59 520.7 0)
+		(property "Value" "SolderJumper_3_Bridged12"
+			(at 127 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(hide yes)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 398.272 519.43 90)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged2Bar12_RoundedPad1.0x1.5mm"
+			(at 127 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35572,7 +35613,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 400.05 519.43 0)
+			(at 127 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35580,17 +35621,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
-			(at 400.05 519.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C212284"
-			(at 400.05 519.43 0)
+		(property "Description" "3-pole Solder Jumper, pins 1+2 closed/bridged"
+			(at 127 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35599,15 +35631,18 @@
 			)
 		)
 		(pin "1"
-			(uuid "f862c337-c67c-4882-b377-489f9a51bdc1")
+			(uuid "28ad2b19-cb8b-423b-87d9-c013714c753f")
 		)
 		(pin "2"
-			(uuid "83adfdc2-c407-4bc1-aaa8-57b1e316903e")
+			(uuid "96e4070e-595e-43b9-8d09-5d2f60680a4b")
+		)
+		(pin "3"
+			(uuid "7062c79d-1d31-4066-8ffa-39213b8c0fc8")
 		)
 		(instances
-			(project "PlantCtrlESP32"
+			(project ""
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R25")
+					(reference "JP2")
 					(unit 1)
 				)
 			)
@@ -37046,6 +37081,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 142.24 107.95 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4e525870-011e-4e71-85da-d397b93fa159")
+		(property "Reference" "R36"
+			(at 144.78 106.6799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "5k"
+			(at 144.78 109.2199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 144.018 107.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 142.24 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 142.24 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cb05a475-d967-4832-8d45-de17af920a13")
+		)
+		(pin "2"
+			(uuid "03b21bc7-1a5e-4161-bd67-c6b6a0bfa1e6")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "R36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Timer:TLC555xP")
 		(at 292.1 144.78 90)
 		(unit 1)
@@ -37691,73 +37805,6 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "R30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 342.9 284.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "53763cb0-69f2-4bd5-a22b-4fae3a399243")
-		(property "Reference" "TP2"
-			(at 345.44 279.9079 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 345.44 282.4479 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm"
-			(at 347.98 284.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 347.98 284.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 342.9 284.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "39e4b20a-87d8-4868-abb6-f2838d2ee9cf")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -39783,6 +39830,86 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "R59")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:BAS40-04")
+		(at 165.1 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "67ed0d15-b7a8-4b03-a8f1-bbc995d6637a")
+		(property "Reference" "D52"
+			(at 165.1 126.365 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT54S"
+			(at 165.1 128.6764 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 158.75 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.052 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 165.1 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C916425"
+			(at 165.1 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3d52092d-882e-4f3f-8427-016ad959b31f")
+		)
+		(pin "2"
+			(uuid "a4d850bb-cad9-4d41-982f-0b6177882fa0")
+		)
+		(pin "3"
+			(uuid "dbf9e060-723b-418b-98ef-f905c02ce4ab")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "D52")
 					(unit 1)
 				)
 			)
@@ -42495,7 +42622,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 154.94 114.3 0)
+		(at 172.72 114.3 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -42504,7 +42631,7 @@
 		(dnp yes)
 		(uuid "809ba94c-b054-4325-aa4d-0544348446ae")
 		(property "Reference" "J1"
-			(at 159.004 115.57 0)
+			(at 176.784 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42513,7 +42640,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03_Female"
-			(at 167.132 118.618 0)
+			(at 184.912 118.618 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42522,7 +42649,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 154.94 114.3 0)
+			(at 172.72 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42531,7 +42658,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 154.94 114.3 0)
+			(at 172.72 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42540,7 +42667,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 154.94 114.3 0)
+			(at 172.72 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43509,6 +43636,85 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
+		(at 127 107.95 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "88814eb6-ed45-44c6-806c-0c056d9a4dda")
+		(property "Reference" "D53"
+			(at 130.81 108.2675 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "BLUE"
+			(at 130.81 110.8075 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 127 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 127 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 127 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C205441"
+			(at 127 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8d9daae3-2337-4704-bcd3-eac142c83497")
+		)
+		(pin "2"
+			(uuid "6d837a62-8f81-4c8a-bd1f-8e89194d388e")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "D53")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
 		(at 113.03 107.95 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -44139,86 +44345,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Diode:BAS40-04")
-		(at 143.51 101.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "8d86feac-0b5e-42a0-912a-75f8db5a7d80")
-		(property "Reference" "D52"
-			(at 143.51 93.345 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAT54S"
-			(at 143.51 95.6564 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 137.16 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 140.462 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 143.51 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C916425"
-			(at 143.51 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "86b117fe-8626-4032-93dc-6c2b532e55a8")
-		)
-		(pin "2"
-			(uuid "bcd987b9-3791-4ed9-8141-1691104ebc51")
-		)
-		(pin "3"
-			(uuid "8b7b7015-4462-4b49-b0c8-fb838ac2fd9f")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D52")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 181.61 205.74 0)
 		(unit 1)
@@ -44715,6 +44841,84 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 224.79 200.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "95a7503e-8c47-4b3b-96d7-4ec0c7eda9b2")
+		(property "Reference" "R11"
+			(at 219.71 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k2"
+			(at 219.71 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 223.012 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 224.79 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 224.79 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C22975"
+			(at 224.79 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ae01111e-e6bf-4162-9e28-fd18be82264f")
+		)
+		(pin "2"
+			(uuid "0389c17d-9c21-4fed-ae07-21e1d2e802a3")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -48071,70 +48275,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 347.98 505.46 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "b3a50683-5f78-484a-8207-2560e632bc90")
-		(property "Reference" "IsDay1"
-			(at 352.425 497.84 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 349.885 497.84 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm"
-			(at 353.06 505.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 353.06 505.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 347.98 505.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "54421a04-131a-4587-b283-c1856a42bafd")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "IsDay1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Diode:BAS40-04")
 		(at 287.02 401.32 270)
 		(unit 1)
@@ -50478,73 +50618,6 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "Q14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 345.44 284.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "cde457c6-2c04-4c7c-8c8b-5127e019c9ba")
-		(property "Reference" "TP1"
-			(at 347.98 279.9079 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 347.98 282.4479 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm"
-			(at 350.52 284.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 350.52 284.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 345.44 284.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f3ff99d1-5dbd-47d9-b696-a8319c492e8a")
-		)
-		(instances
-			(project ""
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -55593,6 +55666,85 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "Q15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 127 115.57 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fdd5a463-8f50-48cf-a78a-ba6afaf63ab3")
+		(property "Reference" "R25"
+			(at 129.54 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 129.54 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 125.222 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 127 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 127 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C212284"
+			(at 127 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9018b10c-c82d-45e9-97cc-b88842a22d96")
+		)
+		(pin "2"
+			(uuid "e0213643-468e-4994-ade8-05aaff423478")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "R25")
 					(unit 1)
 				)
 			)

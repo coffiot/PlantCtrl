@@ -9,6 +9,9 @@ export class TankConfigView {
     private readonly tank_allow_pumping_if_sensor_error: HTMLInputElement;
   
     constructor(controller:Controller){
+      (document.getElementById("tankview") as HTMLElement).innerHTML = require("./tankview.html")
+
+
       this.tank_useable_ml = document.getElementById("tank_useable_ml") as HTMLInputElement;
       this.tank_useable_ml.onchange = controller.configChanged
       this.tank_empty_percent = document.getElementById("tank_empty_percent") as HTMLInputElement;

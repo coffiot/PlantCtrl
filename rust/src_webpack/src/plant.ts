@@ -135,7 +135,6 @@ export class PlantView {
       this.maxConsecutivePumpCount.onchange = function(){
         controller.configChanged()
       }
-      console.log(this)
     }
 
     update(a: number, b: number) {

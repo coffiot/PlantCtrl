@@ -1,4 +1,3 @@
-<div class="container-xxl">
   <link rel="stylesheet" href="bootstrap-grid.css">
   <style>
     .progressPane{
@@ -66,69 +65,29 @@
   </style>
 
 
-  <div id="progressPane" class="progressPane">
-    <div class="progressPaneCenter">
-      <div id="progressPaneBar" class="progress" data-label="50% Complete">
-        <span id="progressPaneSpan" class="value" style="width:100%;"></span>
-      </div>
-    </div>
-      
-  </div>
 
+
+  <div class="container-xxl">
   <input type="button" id="test" value="Test">
-  <h2>Current Firmware</h2>
-  <div>
-    <div id="firmware_buildtime">Buildtime loading</div>
-    <div id="firmware_githash">Build githash loading</div>
+  
+  <div id="firmwareview">
+
   </div>
   
-  <h2>firmeware OTA v3</h2>
-
-  <form id="upload_form" method="post">
-    <input type="file" name="file1" id="firmware_file"><br>
-    <progress id="firmware_progressBar" value="0" max="100" style="width:300px;"></progress>
-    <h3 id="firmware_status"></h3>
-    <h3 id="firmware_answer"></h3>
-    <p id="firmware_loaded_n_total"></p>
-  </form>
-
   <div id="timeview">
   </div>
 
   <div id="network_view">
   </div>
 
+  <div id="tankview"></div>
+  <div id="batteryview"></div>
+
 
   <h2>config</h2>
 
   <div id="configform">
-      <h3>Tank:</h3>
-    <div>
-      <input type="checkbox" id="tank_sensor_enabled">
-      Enable Tank Sensor
-    </div>
-    <div>
-      <input type="checkbox" id="tank_allow_pumping_if_sensor_error">
-      Allow Pumping if Sensor Error
-    </div>
-
-
-    <div>
-      <input type="number" min="2" max="500000" id="tank_useable_ml">
-      Tank Size mL
-    </div>
-    <div>
-      <input type="number" min="1" max="500000" id="tank_warn_percent">
-      Tank Warn Percent (mapped in relation to empty and full)
-    </div>
-    <div>
-      <input type="number" min="0" max="100" id="tank_empty_percent">
-      Tank Empty Percent (% max move)
-    </div>
-    <div>
-      <input type="number" min="0" max="100" id="tank_full_percent">
-      Tank Full Percent (% max move)
-    </div>
+    
 
     <h3>Light:</h3>
     <input type="checkbox" id="night_lamp_enabled" checked="false"> Enable Nightlight
@@ -154,4 +113,12 @@
   <br>
   <textarea id="json" cols=50 rows=10></textarea>
   <script src="bundle.js"></script>
+</div>
+
+<div id="progressPane" class="progressPane">
+  <div class="progressPaneCenter">
+    <div id="progressPaneBar" class="progress" data-label="50% Complete">
+      <span id="progressPaneSpan" class="value" style="width:100%;"></span>
+    </div>
+  </div>
 </div>

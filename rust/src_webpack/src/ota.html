@@ -1,0 +1,22 @@
+<div class="container col-12 col-sm-7 col-md-7" style="border-width: 1px; border-style: solid; padding: 8px; margin: 8px;">
+    <div class="row">
+        <div class="col-12" style="text-align: center; font-weight: bold;">
+            Current Firmware
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-6">
+            <span>Buildtime:</span>
+            <span id="firmware_buildtime" style="text-wrap: nowrap"></span>
+        </div>
+        <div class="col-md-6">
+            <span>Buildhash:</span>
+            <span id="firmware_githash"  style="text-wrap: nowrap"></span>
+        </div>
+    </div>
+    <div class="row">
+        <form class="col-12" id="upload_form" method="post">
+            <input type="file" name="file1" id="firmware_file"><br>
+        </form>
+    </div>
+</div>

@@ -6,6 +6,8 @@ export class OTAView {
     firmware_githash: HTMLDivElement;
 
     constructor(controller: Controller) {
+        (document.getElementById("firmwareview") as HTMLElement).innerHTML = require("./ota.html")
+
         this.firmware_buildtime = document.getElementById("firmware_buildtime") as HTMLDivElement;
         this.firmware_githash = document.getElementById("firmware_githash") as HTMLDivElement;
 

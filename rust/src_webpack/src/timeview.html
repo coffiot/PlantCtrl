@@ -1,7 +1,28 @@
-<h2>Time</h2>
-AutoRefresh:<input id="timeview_auto_refresh" type="checkbox">
-<div id="timeview_esp_time">Esp time</div>
-<div id="timeview_rtc_time">Rtc time</div>
-<div id="timeview_browser_time">Rtc time</div>
-<div></div>
-<button id="timeview_time_upload">Store Browser time into esp and rtc</button>
+<div class="container col-sm-6 col-md-5" style="border-style: solid; border-width: 1px; padding: 8px; margin: 8px;" >
+    <div class="row">
+        <div class="col-4">
+        </div>
+        <div class="col-4" style="text-align: center; font-weight: bold;">
+            Time:
+        </div>
+        <div style="display: block; right: 8px; position: absolute;">
+            <input id="timeview_auto_refresh" type="checkbox">⟳
+        </div>
+        
+    </div>
+
+    <div class="row">
+        <span class="col-2">MCU:</span>
+        <div class="col-9" id="timeview_esp_time"  style="text-wrap: nowrap">Esp time</div>
+    </div>
+    <div class="row">
+        <span class="col-2">RTC:</span>
+        <div class="col-9" id="timeview_rtc_time"  style="text-wrap: nowrap">Rtc time</div>
+    </div>
+    <div class="row">
+        <span class="col-2">Local:</span>
+        <div class="col-9" id="timeview_browser_time"  style="text-wrap: nowrap">Local time</div>
+    </div>
+
+    <button id="timeview_time_upload">Store Browser time into esp and rtc</button>
+</div>
