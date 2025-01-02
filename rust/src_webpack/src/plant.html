@@ -1,31 +1,32 @@
-<div class="container" style="border-style: solid; border-width: 1px; margin: 8px; padding: 8px;">
-<span class="row col-12" style="font-weight: bold; display: block; text-align: center;" id="plant_${plantId}_header">Plant ${plantId}</span>
+<div class="container" style="border-style: solid; border-width: 1px; padding: 8px;">
+    <span class="row col-12" style="font-weight: bold; display: block; text-align: center;"
+        id="plant_${plantId}_header">Plant ${plantId}</span>
 
-<div class="row">
-    <div class="col-1"></div>
-    <button class="col-10" id="plant_${plantId}_test">Test</button>
-    <div class="col-1"></div>
-</div>
-<div class="row">
-    <div class="col-12">Live:</div>
-</div>
-<div class="row">
-    <div class="col-7">Sensor A:</div>
-    <span class="col-4" id="plant_${plantId}_moisture_a">loading</span>
-    <div class="col-7">Sensor B:</div>
-    <span class="col-4" id="plant_${plantId}_moisture_b">loading</span>   
-</div>    
-<div class="row">
-    <div class="col-7">
-        Mode:
+    <div class="row">
+        <div class="col-1"></div>
+        <button class="col-10" id="plant_${plantId}_test">Test</button>
+        <div class="col-1"></div>
     </div>
-    <select class="col-4" id="plant_${plantId}_mode">
-        <option value="OFF">Off</option>
-        <option value="TargetMoisture">Target</option>
-        <option value="TimerOnly">Timer</option>
-    </select>
-    
-</div>
+    <div class="row">
+        <div class="col-12">Live:</div>
+    </div>
+    <div class="row">
+        <div class="col-7">Sensor A:</div>
+        <span class="col-4" id="plant_${plantId}_moisture_a">loading</span>
+        <div class="col-7">Sensor B:</div>
+        <span class="col-4" id="plant_${plantId}_moisture_b">loading</span>
+    </div>
+    <div class="row">
+        <div class="col-7">
+            Mode:
+        </div>
+        <select class="col-4" id="plant_${plantId}_mode">
+            <option value="OFF">Off</option>
+            <option value="TargetMoisture">Target</option>
+            <option value="TimerOnly">Timer</option>
+        </select>
+
+    </div>
     <div class="row">
         <div class="col-7">Target Moisture:</div>
         <input class="col-4" id="plant_${plantId}_target_moisture" type="number" min="0" max="100" placeholder="0">
@@ -34,26 +35,27 @@
         <div class="col-7">Pump Time (s):</div>
         <input class="col-4" id="plant_${plantId}_pump_time_s" type="number" min="0" max="600" placeholder="30">
     </div>
-    
+
     <div class="row">
         <div class="col-7">Pump Cooldown (m):</div>
-     <input class="col-4" id="plant_${plantId}_pump_cooldown_min" type="number" min="0" max="600" placeholder="30">
+        <input class="col-4" id="plant_${plantId}_pump_cooldown_min" type="number" min="0" max="600" placeholder="30">
     </div>
     <div class="row">
         <div class="col-7">"Pump Hour Start":</div>
-    <select class="col-4" id="plant_${plantId}_pump_hour_start">10</select>
-</div>
-<div class="row">
-    <div class="col-7">"Pump Hour End":</div>
-     <select class="col-4" id="plant_${plantId}_pump_hour_end">19</select>
-</div>
-<div class="row">
-    <div class="col-7">Sensor B installed:</div>
-     <input class="col-4" id="plant_${plantId}_sensor_b" type="checkbox">
-</div>
-<div class="row">
-    <div class="col-7">Max Consecutive Pump Count:</div>
-     <input class="col-4" id="plant_${plantId}_max_consecutive_pump_count" type="number" min="1", max="50", placeholder="10">
-</div>
-    
+        <select class="col-4" id="plant_${plantId}_pump_hour_start">10</select>
+    </div>
+    <div class="row">
+        <div class="col-7">"Pump Hour End":</div>
+        <select class="col-4" id="plant_${plantId}_pump_hour_end">19</select>
+    </div>
+    <div class="row">
+        <div class="col-7">Sensor B installed:</div>
+        <input class="col-4" id="plant_${plantId}_sensor_b" type="checkbox">
+    </div>
+    <div class="row">
+        <div class="col-7">Max Consecutive Pump Count:</div>
+        <input class="col-4" id="plant_${plantId}_max_consecutive_pump_count" type="number" min="1" , max="50" ,
+            placeholder="10">
+    </div>
+
 </div>

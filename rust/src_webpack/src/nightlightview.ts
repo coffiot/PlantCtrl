@@ -5,6 +5,9 @@ export class NightLampView {
     private readonly night_lamp_time_start: HTMLSelectElement;
     private readonly night_lamp_time_end: HTMLSelectElement;
     constructor(controller:Controller){
+      (document.getElementById("lightview") as HTMLElement).innerHTML = require('./nightlightview.html') as string;
+
+
       this.night_lamp_only_when_dark = document.getElementById("night_lamp_only_when_dark") as HTMLInputElement;
       this.night_lamp_only_when_dark.onchange = controller.configChanged
       this.night_lamp_time_start = document.getElementById("night_lamp_time_start") as HTMLSelectElement;

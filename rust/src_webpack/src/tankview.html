@@ -1,27 +1,29 @@
-<h3>Tank:</h3>
-<div>
-  <input type="checkbox" id="tank_sensor_enabled">
-  Enable Tank Sensor
+<div class="row">
+  <div class="col-12" style="font-weight: bold; text-align: center;">Tank:</div>
 </div>
-<div>
-  <input type="checkbox" id="tank_allow_pumping_if_sensor_error">
-  Allow Pumping if Sensor Error
+<div class="row">
+  <input class="col-4" type="checkbox" id="tank_sensor_enabled">
+  <div class="col-7">Enable Tank Sensor</div>
+</div>
+<div class="row">
+  <input class="col-4" type="checkbox" id="tank_allow_pumping_if_sensor_error">
+  <div class="col-7">Ignore Sensor Error</div>
 </div>
 
 
-<div>
-  <input type="number" min="2" max="500000" id="tank_useable_ml">
-  Tank Size mL
+<div class="row">
+  <input class="col-4" type="number" min="2" max="500000" id="tank_useable_ml">
+  <div class="col-7">Tank Size mL</div>
 </div>
-<div>
-  <input type="number" min="1" max="500000" id="tank_warn_percent">
-  Tank Warn Percent (mapped in relation to empty and full)
+<div class="row">
+  <input class="col-4" type="number" min="1" max="500000" id="tank_warn_percent">
+  <div class="col-7">Tank Warn Percent (mapped in relation to empty and full)</div>
 </div>
-<div>
-  <input type="number" min="0" max="100" id="tank_empty_percent">
-  Tank Empty Percent (% max move)
+<div class="row">
+  <input class="col-4" type="number" min="0" max="100" id="tank_empty_percent">
+  <div class="col-7">Tank Empty Percent (% max move)</div>
 </div>
-<div>
-  <input type="number" min="0" max="100" id="tank_full_percent">
-  Tank Full Percent (% max move)
+<div class="row">
+  <input class="col-4" type="number" min="0" max="100" id="tank_full_percent">
+  <div class="col-7">Tank Full Percent (% max move)</div>
 </div>

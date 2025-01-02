@@ -66,7 +66,10 @@ export class PlantView {
       const template = require('./plant.html') as string;
       const plantRaw = template.replaceAll("${plantId}", String(plantId));
       this.plantDiv.innerHTML = plantRaw
-      this.plantDiv.classList.add("col-auto" )
+      
+      this.plantDiv.classList.add("col-12" )
+      this.plantDiv.classList.add("col-sm-6" )
+      this.plantDiv.classList.add("col-md-auto" )
       parent.appendChild(this.plantDiv)
   
       this.header = document.getElementById("plant_"+plantId+"_header")!
