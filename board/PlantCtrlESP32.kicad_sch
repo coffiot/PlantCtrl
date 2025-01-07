@@ -8499,6 +8499,12 @@
 		(uuid "136b5f16-d5fe-4c8a-8508-0e9ad86f8f43")
 	)
 	(junction
+		(at 396.24 537.21)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "14871bbb-dfd8-4195-8c14-9ec80a720539")
+	)
+	(junction
 		(at 447.04 294.64)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8857,6 +8863,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5aef8b40-8452-4805-a5e4-da8d93469853")
+	)
+	(junction
+		(at 461.01 532.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5daa4784-f5ea-45b1-b6e6-5ed7605a4fd9")
 	)
 	(junction
 		(at 604.52 85.09)
@@ -9285,12 +9297,6 @@
 		(uuid "a7ead05e-fd26-4f6a-98b1-c130e29a0605")
 	)
 	(junction
-		(at 468.63 535.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a8c1d291-f95c-499f-a8f0-8d347b07d19e")
-	)
-	(junction
 		(at 408.94 487.68)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9445,12 +9451,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cac620f5-0af6-41f8-9844-d9f07ee0c129")
-	)
-	(junction
-		(at 396.24 537.21)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "caf08951-498e-42d7-836c-4ada133aecad")
 	)
 	(junction
 		(at 279.4 373.38)
@@ -9797,6 +9797,14 @@
 	(no_connect
 		(at 38.1 364.49)
 		(uuid "133b7027-41a1-4e09-a1e6-24d8bb033b2a")
+	)
+	(no_connect
+		(at 396.24 523.24)
+		(uuid "16bd24e1-85b5-4789-83d0-c7b0f2148660")
+	)
+	(no_connect
+		(at 468.63 535.94)
+		(uuid "4e457355-1d35-45ea-8f21-39e64314e210")
 	)
 	(no_connect
 		(at 184.15 67.31)
@@ -11742,16 +11750,6 @@
 	)
 	(wire
 		(pts
-			(xy 396.24 523.24) (xy 396.24 537.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "41fdd31f-6d33-496e-aca2-8ea12af4a5e5")
-	)
-	(wire
-		(pts
 			(xy 537.21 86.36) (xy 537.21 88.9)
 		)
 		(stroke
@@ -12179,6 +12177,16 @@
 			(type default)
 		)
 		(uuid "50f6b5b1-5983-4df6-ba22-5686c3cfdbfe")
+	)
+	(wire
+		(pts
+			(xy 461.01 532.13) (xy 464.82 532.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51a32a10-8287-45f0-bd16-12558c588428")
 	)
 	(wire
 		(pts
@@ -12722,6 +12730,26 @@
 	)
 	(wire
 		(pts
+			(xy 400.05 527.05) (xy 396.24 527.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d716335-4a7d-41d3-9dc9-0ba195c48d5f")
+	)
+	(wire
+		(pts
+			(xy 396.24 527.05) (xy 396.24 537.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d76ff3e-5cf8-43c9-abe4-9c585ba56935")
+	)
+	(wire
+		(pts
 			(xy 311.15 403.86) (xy 311.15 405.13)
 		)
 		(stroke
@@ -13189,6 +13217,16 @@
 			(type default)
 		)
 		(uuid "7beda2a7-4c2c-46ec-a0a1-896ed8430c47")
+	)
+	(wire
+		(pts
+			(xy 468.63 537.21) (xy 461.01 537.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bf3158f-d306-405a-a8c8-9bdf3fc3acf3")
 	)
 	(wire
 		(pts
@@ -13902,16 +13940,6 @@
 	)
 	(wire
 		(pts
-			(xy 461.01 535.94) (xy 468.63 535.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9990b822-7205-4efa-9f4d-9fe74a085b6e")
-	)
-	(wire
-		(pts
 			(xy 604.52 85.09) (xy 604.52 88.9)
 		)
 		(stroke
@@ -14022,7 +14050,7 @@
 	)
 	(wire
 		(pts
-			(xy 461.01 532.13) (xy 461.01 535.94)
+			(xy 461.01 532.13) (xy 461.01 537.21)
 		)
 		(stroke
 			(width 0)
@@ -14809,16 +14837,6 @@
 			(type default)
 		)
 		(uuid "b934306f-22a7-43ef-b4f8-953e0f703194")
-	)
-	(wire
-		(pts
-			(xy 468.63 535.94) (xy 468.63 537.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b9869be8-da6e-4abd-9061-453cb262dc7b")
 	)
 	(wire
 		(pts
@@ -16242,6 +16260,16 @@
 	)
 	(wire
 		(pts
+			(xy 400.05 519.43) (xy 400.05 527.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4ba49cb-64ac-4d0d-8f8a-e57afcab26ce")
+	)
+	(wire
+		(pts
 			(xy 396.24 537.21) (xy 396.24 541.02)
 		)
 		(stroke
@@ -16965,6 +16993,16 @@
 		)
 		(uuid "bce2e59b-26e4-4e64-b782-6f3590928e5c")
 	)
+	(text "1V-25V"
+		(exclude_from_sim no)
+		(at 384.048 519.684 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "d1a16809-9d37-4b74-bc5b-bccc3a29a28b")
+	)
 	(text "Ideal Protection Diode"
 		(exclude_from_sim no)
 		(at 499.11 477.52 0)
@@ -16986,16 +17024,6 @@
 			(justify left bottom)
 		)
 		(uuid "d73aa2a0-6c8a-46d5-b3c9-98204c36143c")
-	)
-	(text "Check polarity, combine with ms4?\n"
-		(exclude_from_sim no)
-		(at 307.34 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "dc811744-0c73-43e0-9d1f-cef99de4fba9")
 	)
 	(label "3_3V_cool"
 		(at 158.75 198.12 0)
@@ -37733,85 +37761,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 468.63 532.13 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5282b5c9-6a74-4444-a3d4-c8695dda3e06")
-		(property "Reference" "R30"
-			(at 471.17 530.86 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "30k"
-			(at 471.17 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 466.852 532.13 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 468.63 532.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 468.63 532.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C2907149"
-			(at 468.63 532.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8acd2ca7-db3b-4583-8b6f-0949aefe2def")
-		)
-		(pin "2"
-			(uuid "c2af0d04-a68c-466f-8e6e-8429d1a24318")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 499.11 400.05 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -43234,6 +43183,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 396.24 519.43 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "84b2b2be-2dbf-4c20-aa55-1957eb031b82")
+		(property "Reference" "RV2"
+			(at 393.7 518.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "50k"
+			(at 393.7 520.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3299W_Vertical"
+			(at 396.24 519.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 396.24 519.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 396.24 519.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C118911"
+			(at 396.24 519.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "eed82135-b2b2-4e54-bd28-10a7e16d3475")
+		)
+		(pin "2"
+			(uuid "9568b812-3f8b-4083-8f2d-597e20f6d7ca")
+		)
+		(pin "3"
+			(uuid "decf576a-9dba-4f35-b79f-af87ec95b2d1")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "RV2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 455.93 168.91 90)
 		(unit 1)
@@ -45692,7 +45722,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "5k"
 			(at 293.878 74.93 90)
 			(effects
 				(font
@@ -48190,6 +48220,88 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "D78")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 468.63 532.13 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b332c31b-5371-4806-9189-268fb6732856")
+		(property "Reference" "RV3"
+			(at 471.17 530.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "50k"
+			(at 471.17 533.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3299W_Vertical"
+			(at 468.63 532.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 468.63 532.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 468.63 532.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C118911"
+			(at 468.63 532.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7d4215e3-1540-4495-b06d-f0ce9c684265")
+		)
+		(pin "2"
+			(uuid "ad14874f-5a05-4695-b1a8-1273fccc40e1")
+		)
+		(pin "3"
+			(uuid "3d1aa074-5e83-4f3a-a188-1b671f6f6aaf")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "RV3")
 					(unit 1)
 				)
 			)
@@ -51179,84 +51291,6 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "P_FAULT6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 396.24 519.43 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d1525130-47c2-4ff2-aed6-ce8ea1c915a0")
-		(property "Reference" "R31"
-			(at 390.652 518.414 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "34k"
-			(at 390.525 520.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 394.462 519.43 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 396.24 519.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 396.24 519.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C2933202"
-			(at 396.24 519.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b22bc509-5d72-4823-9650-ae3ec9d5f74d")
-		)
-		(pin "2"
-			(uuid "9042682a-77f4-4b63-87e5-4221db8698b2")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R31")
 					(unit 1)
 				)
 			)
