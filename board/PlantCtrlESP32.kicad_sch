@@ -10690,6 +10690,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 78.74) (xy 133.35 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21f60869-92ca-48e7-9c92-e32ba51a2992")
+	)
+	(wire
+		(pts
 			(xy 190.5 198.12) (xy 191.77 198.12)
 		)
 		(stroke
@@ -23528,6 +23538,28 @@
 	)
 	(global_label "GND"
 		(shape input)
+		(at 130.81 76.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "91f8a2e1-852b-4af4-b258-38b3be725a18")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.0115 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
 		(at 420.37 135.89 180)
 		(fields_autoplaced yes)
 		(effects
@@ -25453,6 +25485,28 @@
 		(uuid "c5c8daf0-7bd0-4cbe-bc0b-9253803d845c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 378.46 275.4361 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3_3V"
+		(shape input)
+		(at 133.35 78.74 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c5e7fa55-b1cf-4e6e-9dba-ee260a46763f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 140.1562 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -41513,6 +41567,79 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 125.73 78.74 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "792b4d0b-465d-434c-a564-9dc697fd29e3")
+		(property "Reference" "J6"
+			(at 129.794 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Conn_01x03_Female"
+			(at 137.922 83.058 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 125.73 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 125.73 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 125.73 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "80cd0077-0162-4bc0-af2c-81e5887cb171")
+		)
+		(pin "2"
+			(uuid "bce7e03f-b82f-4d41-b1a6-04be8cf3d36e")
+		)
+		(pin "3"
+			(uuid "a9cf13c4-e4a9-4ff4-aa9b-5df34c48ae2d")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "J6")
 					(unit 1)
 				)
 			)

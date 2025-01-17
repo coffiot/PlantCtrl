@@ -1355,12 +1355,6 @@ impl PlantHal {
             },
         )?;
 
-        println!("Setup filter");
-
-        //TODO validate filter value! currently max allowed value
-        counter_unit1.set_filter_value(1023)?;
-        counter_unit1.filter_enable()?;
-
         println!("Wifi start");
 
         let sys_loop = EspSystemEventLoop::take()?;

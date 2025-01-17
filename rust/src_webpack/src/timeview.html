@@ -1,24 +1,21 @@
-    <div class="row">
-        <div class="col-12" style="text-align: center; font-weight: bold;">
+    <div style="display:flex">
+        <span style="flex-grow: 1; text-align: center; font-weight: bold;">
             Time:
-        </div>
-        <div style="display: block; right: 8px; position: absolute;">
-            <input id="timeview_auto_refresh" type="checkbox">⟳
-        </div>
-        
+        </span>
+        <input id="timeview_auto_refresh" type="checkbox">⟳       
     </div>
 
-    <div class="row">
-        <span class="col-2">MCU:</span>
-        <div class="col-9" id="timeview_esp_time"  style="text-wrap: nowrap">Esp time</div>
+    <div style="display:flex">
+        <span style="min-width: 50px;">MCU:</span>
+        <div  id="timeview_esp_time"  style="text-wrap: nowrap; flex-grow: 1;">Esp time</div>
     </div>
-    <div class="row">
-        <span class="col-2">RTC:</span>
-        <div class="col-9" id="timeview_rtc_time"  style="text-wrap: nowrap">Rtc time</div>
+    <div style="display:flex">
+        <span style="min-width: 50px;">RTC:</span>
+        <div  id="timeview_rtc_time"  style="text-wrap: nowrap; flex-grow: 1;">Rtc time</div>
     </div>
-    <div class="row">
-        <span class="col-2">Local:</span>
-        <div class="col-9" id="timeview_browser_time"  style="text-wrap: nowrap">Local time</div>
+    <div style="display:flex">
+        <span style="min-width: 50px;">Local:</span>
+        <div  id="timeview_browser_time"  style="text-wrap: nowrap; flex-grow: 1;">Local time</div>
     </div>
 
     <button id="timeview_time_upload">Store Browser time into esp and rtc</button>

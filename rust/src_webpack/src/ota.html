@@ -1,25 +1,21 @@
-<div class="row">
-    <div class="col-12" style="text-align: center; font-weight: bold;">
+<div class="flexcontainer">
+    <div class="subtitle">
         Current Firmware
     </div>
 </div>
-<div class="row">
-    <div class="col-6">
-        <span>Buildtime:</span>
-        <span id="firmware_buildtime" style="text-wrap: nowrap"></span>
-    </div>
+<div class="flexcontainer">
+    <span class="otakey">Buildtime:</span>
+    <span class="otavalue" id="firmware_buildtime"></span>
 </div>
-<div class="row">
-    <div class="col-md-6">
-        <span>Buildhash:</span>
-        <span id="firmware_githash" style="text-wrap: nowrap"></span>
-    </div>
+<div class="flexcontainer">
+    <span class="otakey">Buildhash:</span>
+    <span class="otavalue" id="firmware_githash"></span>
 </div>
-<div class="row">
-    <form class="col-12" id="upload_form" method="post">
-        <input type="file" name="file1" id="firmware_file"><br>
+<div class="flexcontainer">
+    <form class="otaform" id="upload_form" method="post">
+        <input class="otachooser" type="file" name="file1" id="firmware_file"><br>
     </form>
 </div>
-<div class="row">
+<div class="display:flex">
     <input style="margin-left: 16px; margin-top: 8px;" class="col-6" type="button" id="test" value="Self-Test">
 </div>

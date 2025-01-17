@@ -1,32 +1,52 @@
-<h2>Basic network</h2>
-Api Redirection to:
-<span id="remote_ip">remote ip</span>
-<br>
-AccessPoint Mode (or fallback)
-<br>
-<label for="ap_ssid">AP SSID:</label>
-<input type="text" id="ap_ssid" list="ssidlist">
-<br>
-<br>
-Station Mode:
-<br>
-<label for="ssid">SSID:</label>
-<input type="text" id="ssid" list="ssidlist"> <input type="button" id="scan" value="Scan">
-<datalist id="ssidlist">
-    <option value="Not scanned yet">
-</datalist>
-<br>
-<label for="ssid">Password:</label>
-<input type="text" id="password">
-<br>
-<br>
-Mqtt Reporting
-<br>
 <div>
-    MQTT Url
-    <input type="text" id="mqtt_url" placeholder="mqtt://192.168.1.1:1883">
-</div>
-<div>
-    Base Topic
-    <input type="text" id="base_topic" placeholder="plants/one">
+    <div class="flexcontainer">
+        <div class="subcontainer">
+            <div class="subtitle">Basic network</div>
+            <div class="flexcontainer">
+                <span class="basicnetworkkey">Api Redirection to:</span>
+                <span class="basicnetworkvalue" id="remote_ip">remote ip</span>
+            </div>
+            
+            <div class="flexcontainer">
+                <label class="basicnetworkkey" for="ap_ssid">AP SSID:</label>
+                <input class="basicnetworkvalue" type="text" id="ap_ssid" list="ssidlist">
+            </div>
+        
+            <div class="flexcontainer">
+                <label class="basicnetworkkey" for="ssid">Station Mode:</label>
+                <input class="basicnetworkkeyssid1" type="text" id="ssid" list="ssidlist">
+                <datalist id="ssidlist">
+                    <option value="Not scanned yet">
+                </datalist>
+                <input class="basicnetworkkeyssid2" type="button" id="scan" value="Scan">
+            </div>
+        
+            <div class="flexcontainer">
+                <label class="basicnetworkkey" for="ssid">Password:</label>
+                <input class="basicnetworkvalue" type="text" id="password">    
+            </div>
+        </div>
+        <div class="subcontainer">
+            <div class="flexcontainer">
+                <div class="subtitle">
+                    Mqtt Reporting
+                </div>
+            </div>
+            
+            <div class="flexcontainer">
+                <div class="mqttkey">
+                    MQTT Url
+                </div>
+                <input class="mqttvalue" type="text" id="mqtt_url" placeholder="mqtt://192.168.1.1:1883">
+            </div>
+            <div class="flexcontainer">
+                <div class="mqttkey">
+                    Base Topic
+                </div>
+                <input class="mqttvalue" type="text" id="base_topic" placeholder="plants/one">        
+            </div>
+        </div>
+    </div>
+    
+
 </div>

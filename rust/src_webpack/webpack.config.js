@@ -8,7 +8,7 @@ const isDevServer = process.env.WEBPACK_SERVE;
 console.log("Dev server is " + isDevServer);
 var host;
 if (isDevServer){
-  host = 'http://192.168.0.105';
+  host = 'http://10.23.43.24';
 } else {
   host = '';
 }
@@ -29,14 +29,6 @@ module.exports = {
       title: "PlantCtrl",
     }),
     new HtmlWebpackHarddiskPlugin(),
-    new CopyPlugin({
-      patterns: [
-        {
-          from: "public/bootstrap-grid.css",
-          to: "bootstrap-grid.css",
-        }
-      ],
-    }),
   ],
   module: {
     rules: [

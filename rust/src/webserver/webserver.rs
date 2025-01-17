@@ -519,17 +519,6 @@ pub fn httpd(reboot_now: Arc<AtomicBool>) -> Box<EspHttpServer<'static>> {
         })
         .unwrap();
     server
-        .fn_handler("/bootstrap-grid.css", Method::Get, |request| {
-            let headers = [
-                ("Access-Control-Allow-Origin", "*"),
-                ("Access-Control-Allow-Headers", "*"),
-                ("Content-Type", "text/css")
-            ];
-            request.into_response(200, None, &headers)?.write(include_bytes!("bootstrap-grid.css"))?;               
-            anyhow::Ok(())
-        })
-        .unwrap();
-    server
 }
 
 fn cors_response(
