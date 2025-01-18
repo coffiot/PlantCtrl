@@ -4,7 +4,7 @@ version = "0.1.0"
 authors = ["Empire Phoenix"]
 edition = "2021"
 resolver = "2"
-rust-version = "1.71"
+#rust-version = "1.71"
 
 [profile.dev]
 # Explicitly disable LTO which the Xtensa codegen backend has issues
@@ -91,5 +91,6 @@ ds323x = { git = "https://github.com/empirephoenix/ds323x-rs.git" }
 #bq34z100 = { path = "../../bq34z100_rust" }
 
 [build-dependencies]
+cc = "=1.1.30"
 embuild = "0.32.0"
 vergen = { version = "8.2.6", features = ["build", "git", "gitcl"] }

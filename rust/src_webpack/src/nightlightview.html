@@ -1,17 +1,19 @@
 <div class="subtitle">Light:</div>
 <div class="flexcontainer">
-    <input class="lightpre" type="checkbox" id="night_lamp_enabled" checked="false">
-    <div class="lightkeypre">Enable Nightlight</div>
+    <div class="lightkey">Enable Nightlight</div>
+    <input class="lightcheckbox" type="checkbox" id="night_lamp_enabled" checked="false">
 </div>
 <div class="flexcontainer">
-    <div>Start</div>
-    <select type="time" id="night_lamp_time_start">
-    </select>
-    <div>Stop</div>
-    <select type="time" id="night_lamp_time_end">
+    <div class="lightkey">Light only when dark</div>
+    <input class="lightcheckbox" type="checkbox" id="night_lamp_only_when_dark">
+</div>
+<div class="flexcontainer">
+    <div class="lightkey">Start</div>
+    <select class="lightnumberbox" type="time" id="night_lamp_time_start">
     </select>
 </div>
 <div class="flexcontainer">
-    <input class="" type="checkbox" id="night_lamp_only_when_dark">
-    Light only when dark
+    <div class="lightkey">Stop</div>
+    <select class="lightnumberbox" type="time" id="night_lamp_time_end">
+    </select>
 </div>
