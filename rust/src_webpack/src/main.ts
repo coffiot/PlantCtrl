@@ -138,6 +138,17 @@ export class Controller {
         controller.firmWareView.setVersion(versionInfo);
       })
   }
+
+  getBackupConfig() {
+    controller.progressview.addIndeterminate("get_backup_config", "Downloading Backup")
+    fetch(PUBLIC_URL + "/get_backup_config")
+      .then(response => response.json())
+      .then(loaded => {
+        controller.progressview.removeProgress("get_config")
+        alert(loaded)
+      })
+  }
+
   downloadConfig() {
     controller.progressview.addIndeterminate("get_config", "Downloading Config")
     fetch(PUBLIC_URL + "/get_config")
@@ -165,6 +176,16 @@ export class Controller {
     controller.progressview.removeProgress("set_config")
     //load from remote to be clean
     controller.downloadConfig()
+  }
+  backupConfig(json: string, statusCallback: (status: string) => void) {
+    controller.progressview.addIndeterminate("backup_config", "Backingup Config")
+    fetch(PUBLIC_URL + "/backup_config", {
+      method: "POST",
+      body: json,
+    })
+      .then(response => response.text())
+      .then(text => statusCallback(text))
+    controller.progressview.removeProgress("backup_config")
   }
   syncRTCFromBrowser() {
     controller.progressview.addIndeterminate("write_rtc", "Writing RTC")

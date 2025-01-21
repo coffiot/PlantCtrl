@@ -1,8 +1,9 @@
 use bq34z100::{Bq34Z100Error, Bq34z100g1, Bq34z100g1Driver};
 
+use chrono_tz::Tz;
 use ds323x::{DateTimeAccess, Ds323x};
 
-use eeprom24x::{Eeprom24x, SlaveAddr};
+use eeprom24x::{Eeprom24x, Eeprom24xTrait, SlaveAddr};
 use embedded_hal_bus::i2c::MutexDevice;
 use embedded_svc::wifi::{
     AccessPointConfiguration, AccessPointInfo, AuthMethod, ClientConfiguration, Configuration,
@@ -29,7 +30,7 @@ use esp_idf_sys::esp_restart;
 
 use anyhow::{anyhow, Context};
 use anyhow::{bail, Ok, Result};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::ffi::CString;
 use std::fs::{self, File};
 use std::path::Path;
@@ -113,6 +114,8 @@ const SENSOR_B_5: u8 = 12;
 const SENSOR_B_6: u8 = 13;
 const SENSOR_B_7: u8 = 14;
 const SENSOR_B_8: u8 = 15;
+
+const X25: crc::Crc<u16> = crc::Crc::<u16>::new(&crc::CRC_16_IBM_SDLC);
 
 #[link_section = ".rtc.data"]
 static mut LAST_WATERING_TIMESTAMP: [i64; PLANT_COUNT] = [0; PLANT_COUNT];
@@ -201,6 +204,13 @@ pub struct BatteryState {
     temperature: String,
 }
 
+#[derive(Serialize, Deserialize, PartialEq, Debug)]
+pub struct BackupHeader{
+    timestamp: i64,
+    crc16: u16,
+    size: usize
+}
+
 impl PlantCtrlBoard<'_> {
     pub fn deep_sleep(&mut self, duration_in_ms:u64) -> !{
         unsafe { 
@@ -214,8 +224,93 @@ impl PlantCtrlBoard<'_> {
                 esp_sleep_enable_ext1_wakeup(0b10u64, esp_sleep_ext1_wakeup_mode_t_ESP_EXT1_WAKEUP_ANY_LOW);
                 esp_deep_sleep(duration_in_ms); 
             }
-           
         };
+    }
+
+    pub fn get_backup_config(&mut self) -> Result<Vec<u8>> {
+        let dummy = BackupHeader{
+            timestamp: 0,
+            crc16: 0,
+            size: 0,
+        };
+        let store = bincode::serialize(&dummy)?.len();
+        let mut header_page_buffer = vec![0_u8; store];
+
+        match self.eeprom.read_data(0, &mut header_page_buffer) {
+            OkStd(_) => {},
+            Err(err) => bail!("Error reading eeprom header {:?}", err),
+        };
+        println!("Raw header is {:?} with size {}", header_page_buffer , store);
+        let header:BackupHeader = bincode::deserialize(&header_page_buffer)?;
+        println!("Reading eeprom header {header:?}");
+
+        let data_start_address = 1*self.eeprom.page_size() as u32;
+        let mut data_buffer = vec![0_u8; header.size];
+        match self.eeprom.read_data(data_start_address, &mut data_buffer) {
+            OkStd(_) => {},
+            Err(err) => bail!("Error reading eeprom data {:?}", err),
+        };
+
+        let checksum = X25.checksum(&data_buffer);
+        if checksum != header.crc16 {
+            bail!("Invalid checksum, got {} but expected {}", checksum, header.crc16 );
+        }       
+        Ok(data_buffer)
+    }
+
+    pub fn backup_config(&mut self, bytes: &[u8]) -> Result<()>{
+        let delay = Delay::new_default();
+
+        let checksum = X25.checksum(bytes);
+        let page_size = self.eeprom.page_size();
+
+        let time = self.get_rtc_time()?.timestamp_millis();
+
+        let header = BackupHeader{
+            crc16 : checksum,
+            timestamp : time,
+            size: bytes.len(),
+        };
+
+        let encoded = bincode::serialize(&header)?;
+        if encoded.len() > page_size {
+            bail!("Size limit reached header is {}, but firest page is only {}",encoded.len(), page_size)
+        }
+        let as_u8:&[u8] = &encoded;
+        
+        println!("Raw header is {:?} with size {}", as_u8 , as_u8.len());
+        
+        match self.eeprom.write_page(0, as_u8) {
+            OkStd(_) => {},
+            Err(err) => bail!("Error writing eeprom {:?}", err),
+        };
+        delay.delay_ms(5);
+
+        let to_write= bytes.chunks(page_size);
+
+        let mut lastiter = 0;
+        let mut current_page = 1;
+        for chunk in to_write {
+            let address = current_page*page_size as u32;
+            match self.eeprom.write_page(address, chunk) {
+                OkStd(_) => {},
+                Err(err) => bail!("Error writing eeprom {:?}", err),
+            };
+            current_page = current_page+1;
+
+            let iter = ((current_page/1)%8 ) as usize;
+            if iter != lastiter {
+                for i in 0..PLANT_COUNT {
+                    self.fault(i, iter==i);
+                }
+                lastiter = iter;
+            } 
+
+            //update led here?
+            delay.delay_ms(5);
+        }
+        return Ok(())
+        
     }
 
     pub fn get_battery_state(&mut self) -> BatteryState {
