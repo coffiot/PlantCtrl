@@ -1,3 +1,19 @@
+<style>
+  .otakey{
+    min-width: 100px;
+  }
+  .otavalue{
+    flex-grow: 1;
+  }
+  .otaform {
+    min-width: 100px;
+    flex-grow: 1;
+  }
+  .otachooser {
+    min-width: 100px;
+    width: 100%;
+  }
+</style>
 <div class="flexcontainer">
     <div class="subtitle">
         Current Firmware
@@ -10,6 +26,10 @@
 <div class="flexcontainer">
     <span class="otakey">Buildhash:</span>
     <span class="otavalue" id="firmware_githash"></span>
+</div>
+<div class="flexcontainer">
+  <span class="otakey">Partition:</span>
+  <span class="otavalue" id="firmware_partition"></span>
 </div>
 <div class="flexcontainer">
     <form class="otaform" id="upload_form" method="post">

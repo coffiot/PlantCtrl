@@ -956,6 +956,8 @@ fn wait_infinity(wait_type: WaitType, reboot_now: Arc<AtomicBool>) -> ! {
                 }
             }
             if reboot_now.load(std::sync::atomic::Ordering::Relaxed) {
+                //ensure clean http answer
+                Delay::new_default().delay_ms(500);
                 BOARD_ACCESS.lock().unwrap().deep_sleep( 1);
             }
         }
@@ -1067,9 +1069,17 @@ fn get_version() -> VersionInfo {
     let branch = env!("VERGEN_GIT_BRANCH").to_owned();
     let hash = &env!("VERGEN_GIT_SHA")[0..8];
 
+    let running_partition = unsafe { esp_ota_get_running_partition() };
+    let address = unsafe { (*running_partition).address };
+    let partition = if address > 20000 {
+        "ota_1"
+    } else {
+        "ota_0"
+    };
     return VersionInfo {
         git_hash: (branch + "@" + hash),
         build_time: env!("VERGEN_BUILD_TIMESTAMP").to_owned(),
+        partition: partition.to_owned()
     };
 }
 
@@ -1077,4 +1087,5 @@ fn get_version() -> VersionInfo {
 struct VersionInfo {
     git_hash: String,
     build_time: String,
+    partition: String,
 }

@@ -44,14 +44,14 @@ export class ProgressView{
 
   addIndeterminate(id:string, displayText:string){
     this.progresses.set(id, new ProgressInfo(displayText,0,true))
-    this.progressPane.style.display = "block"
+    this.progressPane.style.display = "flex"
     this.updateView();
  
   }
   
   addProgress(id:string, value:number, displayText:string) {
     this.progresses.set(id, new ProgressInfo(displayText,value, false))
-    this.progressPane.style.display = "block"
+    this.progressPane.style.display = "flex"
     this.updateView();
   }
   removeProgress(id:string){

@@ -144,7 +144,6 @@ export class PlantView {
     }
   
     setConfig(plantConfig: PlantConfig) {
-        console.log("apply config to ui plant " + this.plantId + " config: " + JSON.stringify(plantConfig))
         this.mode.value = plantConfig.mode;
         this.targetMoisture.value = plantConfig.target_moisture.toString();
         this.pumpTimeS.value = plantConfig.pump_time_s.toString();

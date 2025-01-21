@@ -1,3 +1,25 @@
+<style>
+  .basicnetworkkey{
+    min-width: 200px;
+  }
+  .basicnetworkvalue{
+    flex-grow: 1;
+  }
+  .basicnetworkkeyssid1{
+    flex-grow: 1;
+  }
+  .basicnetworkkeyssid2{
+    min-width: 50px; 
+    flex-grow: 1;
+  }
+
+  .mqttkey{
+    min-width: 100px;
+  }
+  .mqttvalue{
+    flex-grow: 1;
+  }
+</style>
 <div>
     <div class="flexcontainer">
         <div class="subcontainer">
@@ -14,7 +36,7 @@
         
             <div class="flexcontainer">
                 <label class="basicnetworkkey" for="ssid">Station Mode:</label>
-                <input class="basicnetworkkeyssid1" type="text" id="ssid" list="ssidlist">
+                <input class="basicnetworkkeyssid1" type="search" id="ssid" list="ssidlist">
                 <datalist id="ssidlist">
                     <option value="Not scanned yet">
                 </datalist>
