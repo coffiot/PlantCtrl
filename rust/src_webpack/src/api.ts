@@ -1,3 +1,8 @@
+interface BackupHeader {
+  timestamp: string,
+  size: number
+}
+
 interface NetworkConfig {
   ap_ssid: string,
   ssid: string,

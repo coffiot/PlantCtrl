@@ -51,6 +51,12 @@ pub struct TestPump {
     pump: usize,
 }
 
+#[derive(Serialize, Deserialize, PartialEq, Debug)]
+pub struct WebBackupHeader{
+    timestamp: std::string::String,
+    size: usize
+}
+
 fn write_time(
     request: &mut Request<&mut EspHttpConnection>,
 ) -> Result<Option<std::string::String>, anyhow::Error> {
@@ -155,6 +161,26 @@ fn get_backup_config(
             println!("Error get backup config {:?}", err);
             err.to_string()
         }
+    };
+    anyhow::Ok(Some(json))
+}
+
+
+fn backup_info(
+    _request: &mut Request<&mut EspHttpConnection>,
+) -> Result<Option<std::string::String>, anyhow::Error> {
+    let mut board = BOARD_ACCESS.lock().unwrap();
+    let header = board.get_backup_info();
+    let json = match header {
+        Ok(h) => {
+            let timestamp = DateTime::from_timestamp_millis(h.timestamp).unwrap();
+            let wbh = WebBackupHeader{
+                timestamp: timestamp.to_rfc3339(),
+                size: h.size,
+            };
+            serde_json::to_string(&wbh)?
+        },
+        Err(_) => "{\"error\":\"Header could not be parsed\"".to_owned()
     };
     anyhow::Ok(Some(json))
 }
@@ -390,6 +416,11 @@ pub fn httpd(reboot_now: Arc<AtomicBool>) -> Box<EspHttpServer<'static>> {
     server
     .fn_handler("/backup_config", Method::Post, move |request| {
         handle_error_to500(request, backup_config)
+    })
+    .unwrap();
+    server
+    .fn_handler("/backup_info", Method::Get, move |request| {
+        handle_error_to500(request, backup_info)
     })
     .unwrap();
     server
