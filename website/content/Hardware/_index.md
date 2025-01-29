@@ -24,8 +24,7 @@ tags: ["esp32", "hardware"]
 * Embedded Solar MPPT Charger
 * Can also be used with a power supply
 
-kicad links
-
-link to current stl for case here
-
-image carrousel of diffferent builds here?
+## Made with:
+<a href="https://www.kicad.org/">
+  <img class="lazy" src="kicad_logo_small.png" alt="Image">
+</a>

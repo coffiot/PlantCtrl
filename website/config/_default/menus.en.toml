@@ -2,12 +2,6 @@
 none = "none"
 
 [[main]]
-name = "About"
-pageRef = "About"
-identifier = "u4ojocQKbq"
-weight = 3
-
-[[main]]
 name = "Hardware"
 pageRef = "Hardware"
 identifier = "SW5PLm3qOe"

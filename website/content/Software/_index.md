@@ -2,14 +2,13 @@
 title: "Software"
 date: 2025-01-24
 draft: false
-description: "a description"
-tags: ["example", "tag"]
+description: "Information about the Firmware"
+tags: ["software"]
 ---
- an example to get you started
-# This is a heading
-## This is a subheading
-### This is a subsubheading
-#### This is a subsubsubheading
-This is a paragraph with **bold** and *italic* text.
-Check more at [Blowfish documentation](https://blowfish.page/)
-undefined
+* esp-idf-hal based rust project
+* can be run standalon or with wifi
+* MQTT
+* SNTP to sync the RTC/Clock
+* Abitrary file upload and download into SPIFS volume
+* Flash Battery Controller from file in Flash
+* Flash Firmware via OTA directly from website
