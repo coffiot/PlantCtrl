@@ -17378,6 +17378,16 @@
 		)
 		(uuid "3279e749-d62b-45dc-920c-a4d4fc61f21f")
 	)
+	(text "use around 33k for 17.1v\nbe aware limit is 6v on input pin!"
+		(exclude_from_sim no)
+		(at 387.096 525.526 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "3455ce77-4a9f-487a-85c9-d8775331bede")
+	)
 	(text "WaterTemp"
 		(exclude_from_sim no)
 		(at 74.93 194.31 0)
