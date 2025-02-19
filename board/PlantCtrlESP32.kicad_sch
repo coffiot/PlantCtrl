@@ -9312,12 +9312,6 @@
 		(uuid "5aef8b40-8452-4805-a5e4-da8d93469853")
 	)
 	(junction
-		(at 461.01 532.13)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5daa4784-f5ea-45b1-b6e6-5ed7605a4fd9")
-	)
-	(junction
 		(at 604.52 85.09)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9646,6 +9640,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "95e16490-1476-42b0-b339-2eae951bab1c")
+	)
+	(junction
+		(at 468.63 537.21)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "96c7bb99-d9fa-47f7-b3d9-aa357eb350aa")
 	)
 	(junction
 		(at 151.13 307.34)
@@ -10258,16 +10258,8 @@
 		(uuid "133b7027-41a1-4e09-a1e6-24d8bb033b2a")
 	)
 	(no_connect
-		(at 396.24 523.24)
-		(uuid "16bd24e1-85b5-4789-83d0-c7b0f2148660")
-	)
-	(no_connect
 		(at 128.27 50.8)
 		(uuid "16cd29f7-51e5-42c3-ada2-8a4c178b95ad")
-	)
-	(no_connect
-		(at 468.63 535.94)
-		(uuid "4e457355-1d35-45ea-8f21-39e64314e210")
 	)
 	(no_connect
 		(at 184.15 67.31)
@@ -12689,16 +12681,6 @@
 	)
 	(wire
 		(pts
-			(xy 461.01 532.13) (xy 464.82 532.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "51a32a10-8287-45f0-bd16-12558c588428")
-	)
-	(wire
-		(pts
 			(xy 299.72 281.94) (xy 299.72 284.48)
 		)
 		(stroke
@@ -12946,6 +12928,16 @@
 			(type default)
 		)
 		(uuid "5b5c70bc-6004-4d9b-97c5-d20d6b356f63")
+	)
+	(wire
+		(pts
+			(xy 468.63 535.94) (xy 468.63 537.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b6446c7-78ac-4155-9abd-2e5b3ce82fb9")
 	)
 	(wire
 		(pts
@@ -13259,26 +13251,6 @@
 	)
 	(wire
 		(pts
-			(xy 400.05 527.05) (xy 396.24 527.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d716335-4a7d-41d3-9dc9-0ba195c48d5f")
-	)
-	(wire
-		(pts
-			(xy 396.24 527.05) (xy 396.24 537.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d76ff3e-5cf8-43c9-abe4-9c585ba56935")
-	)
-	(wire
-		(pts
 			(xy 311.15 403.86) (xy 311.15 405.13)
 		)
 		(stroke
@@ -13296,6 +13268,16 @@
 			(type default)
 		)
 		(uuid "6dd8ab4a-b6ee-4931-9278-1bb300c309de")
+	)
+	(wire
+		(pts
+			(xy 396.24 513.08) (xy 396.24 537.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e7e6080-ead4-43ea-9a9a-d463e4617905")
 	)
 	(wire
 		(pts
@@ -14339,7 +14321,7 @@
 	)
 	(wire
 		(pts
-			(xy 396.24 487.68) (xy 396.24 515.62)
+			(xy 396.24 487.68) (xy 396.24 505.46)
 		)
 		(stroke
 			(width 0)
@@ -16809,16 +16791,6 @@
 	)
 	(wire
 		(pts
-			(xy 400.05 519.43) (xy 400.05 527.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4ba49cb-64ac-4d0d-8f8a-e57afcab26ce")
-	)
-	(wire
-		(pts
 			(xy 396.24 537.21) (xy 396.24 541.02)
 		)
 		(stroke
@@ -17377,16 +17349,6 @@
 			(justify left bottom)
 		)
 		(uuid "3279e749-d62b-45dc-920c-a4d4fc61f21f")
-	)
-	(text "use around 33k for 17.1v\nbe aware limit is 6v on input pin!"
-		(exclude_from_sim no)
-		(at 387.096 525.526 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "3455ce77-4a9f-487a-85c9-d8775331bede")
 	)
 	(text "WaterTemp"
 		(exclude_from_sim no)
@@ -44289,87 +44251,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer")
-		(at 396.24 519.43 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "84b2b2be-2dbf-4c20-aa55-1957eb031b82")
-		(property "Reference" "RV2"
-			(at 393.7 518.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "50k"
-			(at 393.7 520.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3299W_Vertical"
-			(at 396.24 519.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 396.24 519.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 396.24 519.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C118911"
-			(at 396.24 519.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "eed82135-b2b2-4e54-bd28-10a7e16d3475")
-		)
-		(pin "2"
-			(uuid "9568b812-3f8b-4083-8f2d-597e20f6d7ca")
-		)
-		(pin "3"
-			(uuid "decf576a-9dba-4f35-b79f-af87ec95b2d1")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "RV2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 455.93 168.91 90)
 		(unit 1)
@@ -49332,88 +49213,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer")
-		(at 468.63 532.13 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b332c31b-5371-4806-9189-268fb6732856")
-		(property "Reference" "RV3"
-			(at 471.17 530.86 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "50k"
-			(at 471.17 533.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3299W_Vertical"
-			(at 468.63 532.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 468.63 532.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 468.63 532.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C118911"
-			(at 468.63 532.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7d4215e3-1540-4495-b06d-f0ce9c684265")
-		)
-		(pin "2"
-			(uuid "ad14874f-5a05-4695-b1a8-1273fccc40e1")
-		)
-		(pin "3"
-			(uuid "3d1aa074-5e83-4f3a-a188-1b671f6f6aaf")
-		)
-		(instances
-			(project "PlantCtrlESP32"
-				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "RV3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 425.45 97.79 180)
 		(unit 1)
@@ -51862,6 +51661,76 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "CTimer2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 468.63 532.13 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cb9bb05b-678c-4bc9-b5e7-565616fe994f")
+		(property "Reference" "R42"
+			(at 471.17 530.8599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "~27K for 14.7v Bat V"
+			(at 471.17 533.3999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+			(at 466.852 532.13 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 468.63 532.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 468.63 532.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "11d19adf-8b79-4b76-8c72-5a0b587fccb9")
+		)
+		(pin "1"
+			(uuid "135bdf41-3993-41ad-aa61-26216fd8a4c7")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "R42")
 					(unit 1)
 				)
 			)
@@ -55147,6 +55016,76 @@
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "R35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 396.24 509.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f2f19577-b00b-42f7-98ed-238cf6ad418d")
+		(property "Reference" "R39"
+			(at 398.78 507.9999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "~33K for 17.1v MPPT"
+			(at 398.78 510.5399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+			(at 394.462 509.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 396.24 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 396.24 509.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8568f007-2f46-4313-b905-dc9d5ce34576")
+		)
+		(pin "1"
+			(uuid "81fdebab-ba58-4c97-8317-1a2dd42e8715")
+		)
+		(instances
+			(project ""
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "R39")
 					(unit 1)
 				)
 			)

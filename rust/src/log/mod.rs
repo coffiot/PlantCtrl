@@ -1,4 +1,5 @@
 use std::{collections::HashMap, sync::Mutex};
+use serde::Serialize;
 use strum_macros::IntoStaticStr; 
 
 use esp_idf_svc::systime::EspSystemTime;
@@ -17,6 +18,7 @@ static mut BUFFER:ConstGenericRingBuffer::<LogEntry, BUFFER_SIZE> = ConstGeneric
 static BUFFER_ACCESS: Lazy<Mutex<&mut ConstGenericRingBuffer::<LogEntry, BUFFER_SIZE>>> = Lazy::new(|| unsafe { Mutex::new(&mut BUFFER) });
 
 
+#[derive(Serialize, Debug, Clone)]
 pub struct LogEntry {
     pub timestamp: u64,
     pub message_id: u32,
@@ -50,6 +52,17 @@ fn limit_length <const LIMIT:usize> (input: &str, target: &mut heapless::String<
             },
         }
     }
+}
+
+pub fn get_log() -> Vec<LogEntry>{
+    let buffer = BUFFER_ACCESS.lock().unwrap();
+    let mut read_copy = Vec::new();
+    for entry in buffer.iter() {
+        let copy = entry.clone();
+        read_copy.push(copy);
+    }
+    drop(buffer);
+    return read_copy;
 }
 
 pub fn log(message_key: LogMessage, number_a: u32, number_b: u32, txt_short:&str, txt_long:&str){
@@ -92,6 +105,8 @@ pub fn log(message_key: LogMessage, number_a: u32, number_b: u32, txt_short:&str
     let mut buffer = BUFFER_ACCESS.lock().unwrap();    
     buffer.push(entry);
 }
+
+
 
 
 #[cfg(test)]
