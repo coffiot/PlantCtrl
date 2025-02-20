@@ -5,7 +5,7 @@ use std::{
     sync::{atomic::AtomicBool, Arc},
 };
 use crate::{
-    espota::OtaUpdate, get_version, map_range_moisture, plant_hal::{FileInfo, PLANT_COUNT}, BOARD_ACCESS,
+    espota::OtaUpdate, get_version, log::LogMessage, map_range_moisture, plant_hal::{FileInfo, PLANT_COUNT}, BOARD_ACCESS
 };
 use anyhow::bail;
 use chrono::DateTime;
@@ -214,6 +214,10 @@ fn get_log(
     anyhow::Ok(Some(serde_json::to_string(&output)?))
 }
 
+fn get_log_localization_config() -> Result<std::string::String, anyhow::Error> {
+    anyhow::Ok(serde_json::to_string(&LogMessage::to_log_localisation_config())?)
+}
+
 fn get_version_web(
     _request: &mut Request<&mut EspHttpConnection>,
 ) -> Result<Option<std::string::String>, anyhow::Error> {
@@ -364,6 +368,11 @@ pub fn httpd(reboot_now: Arc<AtomicBool>) -> Box<EspHttpServer<'static>> {
     server
     .fn_handler("/log", Method::Get, |request| {
         handle_error_to500(request, get_log)
+    })
+    .unwrap();
+    server.fn_handler("/log_localization", Method::Get, |request| {
+        cors_response(request, 200, &get_log_localization_config().unwrap())
+
     })
     .unwrap();
     server
