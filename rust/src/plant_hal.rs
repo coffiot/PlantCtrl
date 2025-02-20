@@ -1477,7 +1477,7 @@ impl PlantHal {
         let adc_config = AdcChannelConfig {
             attenuation: attenuation::DB_11,
             resolution: Resolution::Resolution12Bit,
-            calibration: true,
+            calibration: esp_idf_hal::adc::oneshot::config::Calibration::Curve,
         };
         let tank_driver = AdcDriver::new(peripherals.adc1)?;
         let tank_channel: AdcChannelDriver<Gpio5, AdcDriver<esp_idf_hal::adc::ADC1>> =
