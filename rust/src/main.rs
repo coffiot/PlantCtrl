@@ -22,6 +22,7 @@ use esp_idf_sys::{
     esp_ota_img_states_t_ESP_OTA_IMG_VALID, 
     vTaskDelay
 };
+use log::log;
 use once_cell::sync::Lazy;
 use plant_hal::{PlantCtrlBoard, PlantHal, PLANT_COUNT};
 use serde::{Deserialize, Serialize};
@@ -170,35 +171,33 @@ fn safe_main() -> anyhow::Result<()> {
     let ota_state_string = unsafe {
         esp_ota_get_state_partition(running_partition, &mut ota_state);
         if ota_state == esp_ota_img_states_t_ESP_OTA_IMG_NEW {
-            format!("Partition state is {}", "ESP_OTA_IMG_NEW")
+            "ESP_OTA_IMG_NEW"
         } else if ota_state == esp_ota_img_states_t_ESP_OTA_IMG_PENDING_VERIFY {
-            format!("Partition state is {}", "ESP_OTA_IMG_PENDING_VERIFY")
+            "ESP_OTA_IMG_PENDING_VERIFY"
         } else if ota_state == esp_ota_img_states_t_ESP_OTA_IMG_VALID {
-            format!("Partition state is {}", "ESP_OTA_IMG_VALID")
+            "ESP_OTA_IMG_VALID"
         } else if ota_state == esp_ota_img_states_t_ESP_OTA_IMG_INVALID {
-            format!("Partition state is {}", "ESP_OTA_IMG_INVALID")
+            "ESP_OTA_IMG_INVALID"
         } else if ota_state == esp_ota_img_states_t_ESP_OTA_IMG_ABORTED {
-            format!("Partition state is {}", "ESP_OTA_IMG_ABORTED")
+            "ESP_OTA_IMG_ABORTED"
         } else if ota_state == esp_ota_img_states_t_ESP_OTA_IMG_UNDEFINED {
-            format!("Partition state is {}", "ESP_OTA_IMG_UNDEFINED")
+            "ESP_OTA_IMG_UNDEFINED"
         } else {
-            format!("Partition state is {}", ota_state)
+            &format!("unknown {ota_state}")
         }
     };
-    println!("{}", ota_state_string);
+    log(log::LogMessage::partition_state, 0,0, "", ota_state_string);
 
     
-    println!("Board hal init");
     let mut board: std::sync::MutexGuard<'_, PlantCtrlBoard<'_>> = BOARD_ACCESS.lock().unwrap();
     board.general_fault(false);
 
-    println!("Mounting filesystem");
+    log(log::LogMessage::mounting_filesystem, 0,0,"","");
     board.mount_file_system()?;
     let free_space = board.file_system_size()?;
-    println!(
-        "Mounted, total space {} used {} free {}",
-        free_space.total_size, free_space.used_size, free_space.free_size
-    );
+    log(log::LogMessage::filesystem_mount, free_space.free_size as u32,
+        free_space.total_size as u32, &free_space.used_size.to_string(), "");
+
 
     let mut cur = match board.get_rtc_time() {
         Ok(time) => time,
@@ -219,12 +218,13 @@ fn safe_main() -> anyhow::Result<()> {
     //check if we know the time current > 2020
     if cur.year() < 2020 {
         to_config = true;
+        log(log::LogMessage::year_inplausible_force_config, 0,0,"","");
     }
 
     println!("cur is {}", cur);
 
     if board.get_restart_to_conf() {
-        println!("config mode software override");
+        log(log::LogMessage::config_mode_software_override, 0,0,"","");
         for _i in 0..2 {
             board.general_fault(true);
             Delay::new_default().delay_ms(100);
@@ -236,7 +236,7 @@ fn safe_main() -> anyhow::Result<()> {
         board.set_restart_to_conf(false);
     } else if board.is_mode_override() {
         board.general_fault(true);
-        println!("config mode override is pressed, waiting 5s");
+        log(log::LogMessage::config_mode_button_override, 0,0,"","");
         for _i in 0..5 {
             board.general_fault(true);
             Delay::new_default().delay_ms(100);
@@ -250,10 +250,7 @@ fn safe_main() -> anyhow::Result<()> {
         } else {
             board.general_fault(false);
         }
-    } else {
-        println!("No config override start detected");
-    }
-    
+    } 
 
     let config: PlantControllerConfig;
     match board.get_config() {
@@ -261,7 +258,7 @@ fn safe_main() -> anyhow::Result<()> {
             config = valid;
         }
         Err(err) => {
-            println!("Missing normal config, entering config mode {}", err);
+            log(log::LogMessage::config_mode_missing_config, 0,0,"",&err.to_string());
             //config upload will trigger reboot!
             let _ = board.wifi_ap(Option::None);
             drop(board);
@@ -365,7 +362,7 @@ fn safe_main() -> anyhow::Result<()> {
         publish_battery_state(&mut board, &config);
     }
 
-    println!("startup state wifi {} sntp {} mqtt {}", wifi, sntp, mqtt);
+    log(log::LogMessage::startup_info, wifi as u32, sntp as u32,&mqtt.to_string(),"");
 
     if to_config {
         //check if client or ap mode and init wifi
@@ -375,7 +372,12 @@ fn safe_main() -> anyhow::Result<()> {
         let reboot_now = Arc::new(AtomicBool::new(false));
         let _webserver = httpd(reboot_now.clone());
         wait_infinity(WaitType::ConfigButton, reboot_now.clone());
+    } else {
+        log(log::LogMessage::normal_run, 0,0,"","");
     }
+
+
+    let dry_run = false;
 
     let tank_state = determine_tank_state(&mut board, &config);
     let mut tank_state_mqtt = TankStateMQTT {
@@ -421,6 +423,8 @@ fn safe_main() -> anyhow::Result<()> {
         }
     };
 
+
+
     let mut plantstate: [PlantState; PLANT_COUNT] = core::array::from_fn(|_| PlantState {
         ..Default::default()
     });
@@ -433,44 +437,37 @@ fn safe_main() -> anyhow::Result<()> {
         &mut board,
     );
 
-    let stay_alive_mqtt = STAY_ALIVE.load(std::sync::atomic::Ordering::Relaxed);
 
-    let stay_alive = stay_alive_mqtt;
-    println!("Check stay alive, current state is {}", stay_alive);
-
-    let mut did_pump = false;
-    match plant_to_pump {
-        Some(plant) => {
-            let plant_config = &config.plants[plant];
-
+    let pump_required = plantstate.iter().any(|it| it.do_water) && !water_frozen;
+    if pump_required {
+        log(log::LogMessage::enable_main, dry_run as u32,0,"","");
+        if !dry_run{
+            board.any_pump(true)?;    
+        }       
+        for plant in 0..PLANT_COUNT {
             let state = &mut plantstate[plant];
-            state.consecutive_pump_count = board.consecutive_pump_count(plant) + 1;
-            board.store_consecutive_pump_count(plant, state.consecutive_pump_count);
-            if state.consecutive_pump_count > plant_config.max_consecutive_pump_count.into() {
-                state.not_effective = true;
-                board.fault(plant, true);
-            }
-
-            println!(
-                "Trying to pump for {}s with pump {} now",
-                plant_config.pump_time_s, plant
-            );
-            if !stay_alive && !to_config {
-                did_pump = true;
-                board.any_pump(true)?;
+            if state.do_water {
+                
+                let plant_config = &config.plants[plant];
+                state.consecutive_pump_count = board.consecutive_pump_count(plant) + 1;
+                board.store_consecutive_pump_count(plant, state.consecutive_pump_count);
+                if state.consecutive_pump_count > plant_config.max_consecutive_pump_count as u32 {
+                    log(log::LogMessage::consecutive_pump_count_limit, state.consecutive_pump_count as u32,plant_config.max_consecutive_pump_count as u32,&plant.to_string(),"");
+                    state.not_effective = true;
+                    board.fault(plant, true);
+                }
+                log(log::LogMessage::pump_plant, (plant + 1) as u32,plant_config.pump_time_s as u32,&dry_run.to_string(),"");
                 board.store_last_pump_time(plant, cur);
-                board.pump(plant, true)?;
                 board.last_pump_time(plant);
                 state.active = true;
-                for _ in 0..plant_config.pump_time_s {
-                    Delay::new_default().delay_ms(1000);
+                if !dry_run {
+                    board.pump(plant, true)?;
+                    for _ in 0..plant_config.pump_time_s {
+                        Delay::new_default().delay_ms(1000);
+                    }
+                    board.pump(plant, false)?;
                 }
-
-                board.pump(plant, false)?;
             }
-        }
-        None => {
-            println!("Nothing to do");
         }
     }
     update_plant_state(&mut plantstate, &mut board, &config);
@@ -532,14 +529,8 @@ fn safe_main() -> anyhow::Result<()> {
         let _ = board.mqtt_publish(&config, "/deepsleep", "low Volt 12h".as_bytes());
         12 * 60
     } else if is_day {
-        if did_pump {
-            let _ = board.mqtt_publish(&config, "/deepsleep", "after pump".as_bytes());
-            0
-        } else {
-            let _ = board.mqtt_publish(&config, "/deepsleep", "normal 20m".as_bytes());
-
-            20
-        }
+        let _ = board.mqtt_publish(&config, "/deepsleep", "normal 20m".as_bytes());
+        20
     } else {
         let _ = board.mqtt_publish(&config, "/deepsleep", "night 1h".as_bytes());
         60
@@ -551,6 +542,13 @@ fn safe_main() -> anyhow::Result<()> {
     //is battery low ??
     //is deep sleep
     mark_app_valid();
+
+
+    let stay_alive_mqtt = STAY_ALIVE.load(std::sync::atomic::Ordering::Relaxed);
+
+    let stay_alive = stay_alive_mqtt;
+    println!("Check stay alive, current state is {}", stay_alive);
+
 
     if stay_alive {
         println!("Go to stay alive move");
@@ -821,7 +819,7 @@ fn determine_next_plant(
     water_frozen: bool,
     config: &PlantControllerConfig,
     board: &mut std::sync::MutexGuard<'_, PlantCtrlBoard<'_>>,
-) -> Option<usize> {
+) {
     for plant in 0..PLANT_COUNT {
         let state = &mut plantstate[plant];
         let plant_config = &config.plants[plant];
@@ -851,20 +849,6 @@ fn determine_next_plant(
         }
         println!("Plant {} state is {:?}", plant, state);
     }
-    for plant in 0..PLANT_COUNT {
-        let state = &plantstate[plant];
-        println!(
-            "Checking for water plant {} with state {}",
-            plant, state.do_water
-        );
-        if !water_frozen {
-            if state.do_water {
-                return Some(plant);
-            }
-        }
-    }
-    println!("No plant needs water");
-    return None;
 }
 
 fn update_plant_state(

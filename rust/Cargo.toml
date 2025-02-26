@@ -8,7 +8,7 @@ resolver = "2"
 
 [profile.dev]
 # Explicitly disable LTO which the Xtensa codegen backend has issues
-lto = true
+lto = false
 strip = false
 debug = true 
 overflow-checks = true
