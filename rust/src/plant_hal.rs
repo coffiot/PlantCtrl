@@ -1,8 +1,8 @@
 use bq34z100::{Bq34Z100Error, Bq34z100g1, Bq34z100g1Driver};
 
-use chrono_tz::Tz;
 use ds323x::{DateTimeAccess, Ds323x};
-use crate::log::{init, LogMessage};
+use esp_ota::mark_app_valid;
+use crate::log::LogMessage;
 
 use eeprom24x::{Eeprom24x, Eeprom24xTrait, SlaveAddr};
 use embedded_hal_bus::i2c::MutexDevice;
@@ -23,7 +23,6 @@ use esp_idf_svc::mqtt::client::{EspMqttClient, LwtConfiguration, MqttClientConfi
 use esp_idf_svc::nvs::EspDefaultNvsPartition;
 use esp_idf_svc::wifi::config::{ScanConfig, ScanType};
 use esp_idf_svc::wifi::EspWifi;
-use log::logger;
 use measurements::Temperature;
 use once_cell::sync::Lazy;
 use plant_ctrl2::sipo::ShiftRegister40;
@@ -32,7 +31,6 @@ use esp_idf_sys::esp_restart;
 
 use anyhow::{anyhow, Context};
 use anyhow::{bail, Ok, Result};
-use ringbuffer::{ConstGenericRingBuffer, RingBuffer};
 use serde::{Deserialize, Serialize};
 use std::ffi::CString;
 use std::fs::{self, File};
@@ -60,7 +58,6 @@ use esp_idf_sys::{gpio_hold_dis, gpio_hold_en, vTaskDelay, EspError};
 use one_wire_bus::OneWire;
 
 use crate::config::{self, PlantControllerConfig};
-use crate::espota::mark_app_valid;
 use crate::log::log;
 use crate::{plant_hal, to_string, STAY_ALIVE};
 
@@ -350,7 +347,7 @@ impl PlantCtrlBoard<'_> {
         return bat;
     }
 
-    pub fn list_files(&self, filename: &str) -> FileList {
+    pub fn list_files(&self) -> FileList {
         let storage = CString::new(SPIFFS_PARTITION_NAME).unwrap();
 
         let mut file_system_corrupt = Option::None;
@@ -483,7 +480,7 @@ impl PlantCtrlBoard<'_> {
         let r2 = median * 50.0 / (3.3 - median);
         let mut percent = r2 / 190_f32 * 100_f32;
         percent = percent.clamp(0.0, 100.0);
-        log(LogMessage::sensor_tank_raw, median as u32, percent as u32, "","");
+        log(LogMessage::SensorTankRaw, median as u32, percent as u32, "","");
 
         return Ok(percent as u16);
     }
@@ -656,7 +653,7 @@ impl PlantCtrlBoard<'_> {
             delay.delay_ms(10);
             let unscaled = self.signal_counter.get_counter_value()? as i32;
             let hz = (unscaled as f32 * factor) as u32;
-            log(LogMessage::raw_measure, unscaled as u32, hz as u32, &plant.to_string(), &format!("{sensor:?}"));
+            log(LogMessage::RawMeasure, unscaled as u32, hz as u32, &plant.to_string(), &format!("{sensor:?}"));
             results[repeat] = hz;
         }
         results.sort();
@@ -744,7 +741,7 @@ impl PlantCtrlBoard<'_> {
         }
         //update freertos registers ;)
         let address = self.wifi_driver.sta_netif().get_ip_info()?;
-        log(LogMessage::wifi_info, 0 ,0,"", &format!("{address:?}"));
+        log(LogMessage::WifiInfo, 0 ,0,"", &format!("{address:?}"));
         Ok(address)
     }
 
@@ -890,7 +887,7 @@ impl PlantCtrlBoard<'_> {
                 OkStd(b) => b as u32,
                 Err(_) => u32::MAX
             };
-            log(LogMessage::test_sensor, aa ,bb,&plant.to_string(), "");
+            log(LogMessage::TestSensor, aa ,bb,&plant.to_string(), "");
         }
         Delay::new_default().delay_ms(10);
         Ok(())
@@ -939,7 +936,7 @@ impl PlantCtrlBoard<'_> {
         let round_trip_ok = Arc::new(AtomicBool::new(false));
         let round_trip_topic = format!("{}/internal/roundtrip", base_topic);
         let stay_alive_topic = format!("{}/stay_alive", base_topic);
-        log(LogMessage::stay_alive, 0 ,0,"", &stay_alive_topic);
+        log(LogMessage::StayAlive, 0 ,0,"", &stay_alive_topic);
 
         let mqtt_connected_event_received_copy = mqtt_connected_event_received.clone();
         let mqtt_connected_event_ok_copy = mqtt_connected_event_ok.clone();
@@ -947,7 +944,7 @@ impl PlantCtrlBoard<'_> {
         let round_trip_topic_copy = round_trip_topic.clone();
         let round_trip_ok_copy = round_trip_ok.clone();
         let client_id = mqtt_client_config.client_id.unwrap_or("not set");
-        log(LogMessage::mqtt_info, 0 ,0,client_id, &mqtt_url);
+        log(LogMessage::MqttInfo, 0 ,0,client_id, &mqtt_url);
         let mut client = EspMqttClient::new_cb(&mqtt_url, &mqtt_client_config, move |event| {
             let payload = event.payload();
             match payload {
@@ -965,10 +962,10 @@ impl PlantCtrlBoard<'_> {
                         } else if topic.eq(stay_alive_topic_copy.as_str()) {
                             let value =
                                 data.eq_ignore_ascii_case("true") || data.eq_ignore_ascii_case("1");
-                            log(LogMessage::mqtt_stay_alive_rec, 0 ,0,&data, "");
+                            log(LogMessage::MqttStayAliveRec, 0 ,0,&data, "");
                             STAY_ALIVE.store(value, std::sync::atomic::Ordering::Relaxed);
                         } else {
-                            log(LogMessage::unknown_topic, 0 ,0,"", &topic);
+                            log(LogMessage::UnknownTopic, 0 ,0,"", &topic);
                         }
                     }
                 }
@@ -1417,7 +1414,7 @@ impl PlantHal {
                 init_rtc_store = true
             },
         };
-        log(LogMessage::reset_reason, init_rtc_store as u32, to_config_mode as u32, "",&format!("{reasons:?}"));
+        log(LogMessage::ResetReason, init_rtc_store as u32, to_config_mode as u32, "",&format!("{reasons:?}"));
         if init_rtc_store {
             unsafe {
                 LAST_WATERING_TIMESTAMP = [0; PLANT_COUNT];
@@ -1431,8 +1428,8 @@ impl PlantHal {
                 if to_config_mode{
                     RESTART_TO_CONF = true; 
                 }
-                log(LogMessage::restart_to_config, RESTART_TO_CONF as u32, 0, "","");
-                log(LogMessage::low_voltage, LOW_VOLTAGE_DETECTED as u32, 0, "","");
+                log(LogMessage::RestartToConfig, RESTART_TO_CONF as u32, 0, "","");
+                log(LogMessage::LowVoltage, LOW_VOLTAGE_DETECTED as u32, 0, "","");
                 for i in 0..PLANT_COUNT {
                     println!(
                         "LAST_WATERING_TIMESTAMP[{}] = UTC {}",
@@ -1510,7 +1507,7 @@ impl PlantHal {
             
             },
             Err(err) => {
-                log(LogMessage::battery_communication_error, 0 as u32, 0, "",&format!("{err:?})"));
+                log(LogMessage::BatteryCommunicationError, 0 as u32, 0, "",&format!("{err:?})"));
             },
         }
         let shift_register_enable_invert = PinDriver::output(peripherals.pins.gpio21.downgrade())?;
