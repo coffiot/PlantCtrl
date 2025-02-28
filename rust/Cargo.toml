@@ -87,6 +87,7 @@ ringbuffer = "0.15.0"
 text-template = "0.1.0"
 strum_macros = "0.27.0"
 esp-ota = { version = "0.2.2", features = ["log"] }
+unit-enum = "1.4.1"
 
 
 [patch.crates-io]
