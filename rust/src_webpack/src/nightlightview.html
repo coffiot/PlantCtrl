@@ -16,9 +16,13 @@
 </style>
 
 <div class="subtitle">Light:</div>
+<div class="flexcontainer"> 
+  <div class="lightkey">Test Nightlight</div>
+  <input class="lightcheckbox" type="checkbox" id="night_lamp_test">
+</div>
 <div class="flexcontainer" style="text-decoration-line: line-through;">
     <div class="lightkey">Enable Nightlight</div>
-    <input class="lightcheckbox" type="checkbox" id="night_lamp_enabled" checked="false">
+    <input class="lightcheckbox" type="checkbox" id="night_lamp_enabled">
 </div>
 <div class="flexcontainer">
     <div class="lightkey">Light only when dark</div>
@@ -33,4 +37,12 @@
     <div class="lightkey">Stop</div>
     <select class="lightnumberbox" type="time" id="night_lamp_time_end">
     </select>
+</div>
+<div class="flexcontainer">
+  <div class="lightkey">Disable if Battery below %</div>
+  <input class="lightcheckbox" type="number" id="night_lamp_soc_low" min="0" max="100">
+</div>
+<div class="flexcontainer">
+  <div class="lightkey">Reenable if Battery higher %</div>
+  <input class="lightcheckbox" type="number" id="night_lamp_soc_restore" min="0" max="100">
 </div>

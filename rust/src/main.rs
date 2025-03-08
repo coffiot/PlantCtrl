@@ -39,8 +39,8 @@ pub mod plant_hal;
 
 const TIME_ZONE: Tz = Berlin;
 
-const MOIST_SENSOR_MAX_FREQUENCY: u32 = 250000; // 60kHz (500Hz margin)
-const MOIST_SENSOR_MIN_FREQUENCY: u32 = 300; // this is really really dry, think like cactus levels
+const MOIST_SENSOR_MAX_FREQUENCY: u32 = 5000; // 60kHz (500Hz margin)
+const MOIST_SENSOR_MIN_FREQUENCY: u32 = 150; // this is really really dry, think like cactus levels
 
 const FROM: (f32, f32) = (
     MOIST_SENSOR_MIN_FREQUENCY as f32,
@@ -76,6 +76,8 @@ impl WaitType {
 #[derive(Serialize, Deserialize, Debug, PartialEq, Default)]
 /// Light State tracking data for mqtt
 struct LightState {
+    /// is enabled in config
+    enabled: bool,
     /// led is on
     active: bool,
     /// led should not be on at this time of day
@@ -510,28 +512,39 @@ fn safe_main() -> anyhow::Result<()> {
     }
     update_plant_state(&mut plantstate, &mut board, &config);
 
+    let is_day = board.is_day();
+    let state_of_charge = board.state_charge_percent().unwrap_or(0);
+
     let mut light_state = LightState {
+        enabled: config.night_lamp.enabled,
         ..Default::default()
     };
-    let is_day = board.is_day();
-    light_state.is_day = is_day;
-    light_state.out_of_work_hour = !in_time_range(
-        &timezone_time,
-        config.night_lamp.night_lamp_hour_start,
-        config.night_lamp.night_lamp_hour_end,
-    );
-
-    let state_of_charge = board.state_charge_percent().unwrap_or(0);
-    if state_of_charge < 30 {
-        board.set_low_voltage_in_cycle();
-    } else if state_of_charge > 50 {
-        board.clear_low_voltage_in_cycle();
-    }
-    light_state.battery_low = board.low_voltage_in_cycle();
-
-    if !light_state.out_of_work_hour {
-        if config.night_lamp.night_lamp_only_when_dark {
-            if !light_state.is_day {
+    if light_state.enabled {   
+        light_state.is_day = is_day;
+        light_state.out_of_work_hour = !in_time_range(
+            &timezone_time,
+            config.night_lamp.night_lamp_hour_start,
+            config.night_lamp.night_lamp_hour_end,
+        );
+    
+        if state_of_charge < config.night_lamp.low_soc_cutoff {
+            board.set_low_voltage_in_cycle();
+        } else if state_of_charge > config.night_lamp.low_soc_restore {
+            board.clear_low_voltage_in_cycle();
+        }
+        light_state.battery_low = board.low_voltage_in_cycle();
+    
+        if !light_state.out_of_work_hour {
+            if config.night_lamp.night_lamp_only_when_dark {
+                if !light_state.is_day {
+                    if light_state.battery_low {
+                        board.light(false).unwrap();
+                    } else {
+                        light_state.active = true;
+                        board.light(true).unwrap();
+                    }
+                }
+            } else {
                 if light_state.battery_low {
                     board.light(false).unwrap();
                 } else {
@@ -540,19 +553,12 @@ fn safe_main() -> anyhow::Result<()> {
                 }
             }
         } else {
-            if light_state.battery_low {
-                board.light(false).unwrap();
-            } else {
-                light_state.active = true;
-                board.light(true).unwrap();
-            }
+            light_state.active = false;
+            board.light(false).unwrap();
         }
-    } else {
-        light_state.active = false;
-        board.light(false).unwrap();
+    
+        println!("Lightstate is {:?}", light_state);
     }
-
-    println!("Lightstate is {:?}", light_state);
 
     match serde_json::to_string(&light_state) {
         Ok(state) => {
