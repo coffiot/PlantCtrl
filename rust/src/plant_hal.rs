@@ -471,44 +471,23 @@ impl PlantCtrlBoard<'_> {
         Ok(sensor_data.temperature / 10_f32)
     }
 
-    pub fn tank_sensor_percent(&mut self) -> Result<u16> {
+    /// return median tank sensor value in milli volt
+    pub fn tank_sensor_voltage(&mut self) -> Result<u16> {
         let delay = Delay::new_default();
         self.tank_power.set_high()?;
         //let stabilize
         delay.delay_ms(100);
-        unsafe {
-            vTaskDelay(100);
-        }
 
         let mut store = [0_u16; TANK_MULTI_SAMPLE];
         for multisample in 0..TANK_MULTI_SAMPLE {
             let value = self.tank_channel.read()?;
             store[multisample] = value;
         }
+        self.tank_power.set_low()?;
+
         store.sort();
-        let median = store[6] as f32 / 1000_f32;
-        let config_open_voltage_mv = 3.0;
-        if config_open_voltage_mv < median {
-            self.tank_power.set_low()?;
-            bail!(
-                "Tank sensor missing, open loop voltage {} on tank sensor input {}",
-                config_open_voltage_mv,
-                median
-            );
-        }
-
-        let r2 = median * 50.0 / (3.3 - median);
-        let mut percent = r2 / 190_f32 * 100_f32;
-        percent = percent.clamp(0.0, 100.0);
-        log(
-            LogMessage::SensorTankRaw,
-            median as u32,
-            percent as u32,
-            "",
-            "",
-        );
-
-        return Ok(percent as u16);
+        let median_mv = store[6] as f32 / 1000_f32;
+        Ok(median_mv)
     }
 
     pub fn set_low_voltage_in_cycle(&mut self) {
