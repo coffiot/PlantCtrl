@@ -472,7 +472,7 @@ impl PlantCtrlBoard<'_> {
     }
 
     /// return median tank sensor value in milli volt
-    pub fn tank_sensor_voltage(&mut self) -> Result<u16> {
+    pub fn tank_sensor_voltage(&mut self) -> Result<f32> {
         let delay = Delay::new_default();
         self.tank_power.set_high()?;
         //let stabilize
