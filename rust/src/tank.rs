@@ -27,14 +27,6 @@ fn raw_volatge_to_divider_percent(raw_value_mv: f32) -> Result<f32, TankError> {
     let r2 = raw_value_mv * 50.0 / (3.3 - raw_value_mv);
     let mut percent = r2 / 190_f32 * 100_f32;
     percent = percent.clamp(0.0, 100.0);
-    // TODO(judge) move this to a sensible place
-    //log(
-    //LogMessage::SensorTankRaw,
-    //raw_value_mv as u32,
-    //percent as u32,
-    //"",
-    //"",
-    //);
     Ok(percent)
 }
 
@@ -62,11 +54,6 @@ impl TankState {
             TankState::TankSensorError(err) => Err(err.clone()),
             TankState::TankSensorPresent(raw_value_mv) => {
                 let tank_fill_percent = raw_voltage_to_tank_fill_percent(*raw_value_mv, config)?;
-                //TODO(judge) move logging to more sensible place
-                //println!(
-                    //"Tank sensor returned mv {} as {}% leaving {} ml useable",
-                    //rv.raw, percent as u8, rv.left_ml
-                //);
                 Ok(config.tank_useable_ml as f32 * tank_fill_percent / 100.)
             }
         }
@@ -78,11 +65,6 @@ impl TankState {
             TankState::TankSensorPresent(raw_value_mv) => {
                 let tank_fill_percent = raw_voltage_to_tank_fill_percent(*raw_value_mv, config)?;
                 if tank_fill_percent > config.tank_empty_percent.into() {
-                    //TODO(judge) move logging to more sensible place
-                    //println!(
-                        //"Enough water, current percent is {}, minimum empty level is {}",
-                        //percent as u8, config.tank.tank_empty_percent
-                    //);
                     Ok(true)
                 } else {
                     Ok(false)
@@ -98,13 +80,6 @@ impl TankState {
             TankState::TankSensorPresent(raw_value_mv) => {
                 let tank_fill_percent = raw_voltage_to_tank_fill_percent(*raw_value_mv, config)?;
                 if tank_fill_percent < config.tank_warn_percent.into() {
-                    //TODO(judge) move logging to more sensible place
-                    //println!(
-                        //"Low water, current percent is {}, minimum warn level is {}",
-                        //percent as u8, config.tank.tank_warn_percent
-                    //);
-                    // TODO(judge) move board fault setting
-                    // board.general_fault(true);
                     Ok(true)
                 } else {
                     Ok(false)
