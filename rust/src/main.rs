@@ -17,7 +17,7 @@ use esp_idf_sys::{
     esp_ota_img_states_t_ESP_OTA_IMG_VALID, vTaskDelay,
 };
 use esp_ota::{mark_app_valid, rollback_and_reboot};
-use log::log;
+use log::{log, LogMessage};
 use once_cell::sync::Lazy;
 use plant_hal::{PlantCtrlBoard, PlantHal, PLANT_COUNT};
 use serde::{Deserialize, Serialize};
@@ -26,6 +26,9 @@ use crate::{config::PlantControllerConfig, webserver::webserver::httpd};
 mod config;
 mod log;
 pub mod plant_hal;
+mod tank;
+
+use tank::*;
 
 const TIME_ZONE: Tz = Berlin;
 
@@ -123,34 +126,6 @@ enum SensorError {
     Unknown,
     ShortCircuit { hz: f32, max: f32 },
     OpenCircuit { hz: f32, min: f32 },
-}
-
-#[derive(Debug, PartialEq, Default)]
-/// State data for water tank
-///
-/// TODO unify with TankStateMQTT
-struct TankState {
-    /// is there enough water in the tank
-    enough_water: bool,
-    /// warning that water needs to be refilled soon
-    warn_level: bool,
-    /// estimation how many ml are still in tank
-    left_ml: u32,
-    /// if there is was an issue with the water level sensor
-    /// TODO merge with left_ml as Result<u32, error_type>
-    sensor_error: bool,
-    /// raw water sensor value
-    raw: u16,
-}
-
-#[derive(Serialize)]
-struct TankStateMQTT {
-    enough_water: bool,
-    warn_level: bool,
-    left_ml: u32,
-    sensor_error: bool,
-    raw: u16,
-    water_frozen: String,
 }
 
 #[derive(Serialize)]
@@ -426,41 +401,67 @@ fn safe_main() -> anyhow::Result<()> {
     let dry_run = false;
 
     let tank_state = determine_tank_state(&mut board, &config);
-    let mut tank_state_mqtt = TankStateMQTT {
-        enough_water: tank_state.enough_water,
-        left_ml: tank_state.left_ml,
-        warn_level: tank_state.warn_level,
-        sensor_error: tank_state.sensor_error,
-        raw: tank_state.raw,
-        water_frozen: "".to_owned(),
-    };
+
+    if tank_state.is_enabled() {
+        if let Some(err) = tank_state.got_error(&config.tank) {
+            match err {
+                TankError::SensorDisabled => { /* unreachable */ }
+                TankError::SensorMissing(raw_value_mv) => log(
+                    LogMessage::TankSensorMissing,
+                    raw_value_mv as u32,
+                    0,
+                    "",
+                    "",
+                ),
+                TankError::SensorValueError { value, min, max } => log(
+                    LogMessage::TankSensorValueRangeError,
+                    min as u32,
+                    max as u32,
+                    &format!("{}", value),
+                    "",
+                ),
+                TankError::BoardError(err) => log(
+                    LogMessage::TankSensorBoardError,
+                    0,
+                    0,
+                    "",
+                    &format!("{}", &err.to_string()),
+                ),
+            }
+            // disabled can not trigger this because of wrapping if is_enabled
+            board.general_fault(true);
+        } else if tank_state.warn_level(&config.tank).is_ok_and(|warn| warn) {
+            log(LogMessage::TankWaterLevelLow, 0, 0, "", "");
+            board.general_fault(true);
+        }
+    }
+
     let mut water_frozen = false;
 
-    let mut temp: Option<f32> = None;
-    for _attempt in 0..5 {
-        let water_temperature = board.water_temperature_c();
-        match water_temperature {
+    let mut attempt = 1;
+    let water_temp: Result<f32, anyhow::Error> = loop {
+        let temp = board.water_temperature_c();
+        match &temp {
             Ok(res) => {
-                temp = Some(res);
-                break;
+                println!("Water temp is {}", res);
+                break temp;
             }
             Err(err) => {
-                println!("Could not get water temp {} attempt {}", err, _attempt)
+                println!("Could not get water temp {} attempt {}", err, attempt)
             }
         }
-    }
-    match temp {
-        Some(res) => {
-            println!("Water temp is {}", res);
-            if res < 4_f32 {
-                water_frozen = true;
-            }
-            tank_state_mqtt.water_frozen = water_frozen.to_string();
+        if attempt == 5 {
+            break temp;
         }
-        None => tank_state_mqtt.water_frozen = "tank sensor error".to_owned(),
+        attempt += 1;
+    };
+    if let Ok(res) = water_temp {
+        if res < WATER_FROZEN_THRESH {
+            water_frozen = true;
+        }
     }
 
-    match serde_json::to_string(&tank_state_mqtt) {
+    match serde_json::to_string(&tank_state.as_mqtt_info(&config.tank, water_temp)) {
         Ok(state) => {
             let _ = board.mqtt_publish(&config, "/water", state.as_bytes());
         }
@@ -631,68 +632,6 @@ fn publish_battery_state(
     };
 }
 
-fn determine_tank_state(
-    board: &mut std::sync::MutexGuard<'_, PlantCtrlBoard<'_>>,
-    config: &PlantControllerConfig,
-) -> TankState {
-    if config.tank.tank_sensor_enabled {
-        let mut rv: TankState = TankState {
-            ..Default::default()
-        };
-        let success = board
-            .tank_sensor_percent()
-            .and_then(|raw| {
-                rv.raw = raw;
-                return map_range(
-                    (
-                        config.tank.tank_empty_percent as f32,
-                        config.tank.tank_full_percent as f32,
-                    ),
-                    raw as f32,
-                );
-            })
-            .and_then(|percent| {
-                rv.left_ml = ((percent * config.tank.tank_useable_ml as f32) / 100_f32) as u32;
-                println!(
-                    "Tank sensor returned mv {} as {}% leaving {} ml useable",
-                    rv.raw, percent as u8, rv.left_ml
-                );
-                if config.tank.tank_warn_percent > percent as u8 {
-                    board.general_fault(true);
-                    println!(
-                        "Low water, current percent is {}, minimum warn level is {}",
-                        percent as u8, config.tank.tank_warn_percent
-                    );
-                    rv.warn_level = true;
-                }
-                if config.tank.tank_empty_percent < percent as u8 {
-                    println!(
-                        "Enough water, current percent is {}, minimum empty level is {}",
-                        percent as u8, config.tank.tank_empty_percent
-                    );
-                    rv.enough_water = true;
-                }
-                return Ok(());
-            });
-        match success {
-            Err(err) => {
-                println!("Could not determine tank value due to {}", err);
-                board.general_fault(true);
-                rv.sensor_error = true;
-            }
-            Ok(_) => {}
-        }
-        return rv;
-    }
-    return TankState {
-        warn_level: false,
-        enough_water: true,
-        left_ml: 1337,
-        sensor_error: false,
-        raw: 0,
-    };
-}
-
 fn determine_state_target_moisture_for_plant(
     board: &mut std::sync::MutexGuard<'_, PlantCtrlBoard<'_>>,
     plant: usize,
@@ -744,10 +683,15 @@ fn determine_state_target_moisture_for_plant(
 
     if a_low || b_low {
         state.dry = true;
-        if tank_state.sensor_error && !config.tank.tank_allow_pumping_if_sensor_error {
-            //ignore is ok
-        } else if !tank_state.enough_water {
-            state.no_water = true;
+        match tank_state.enough_water(&config.tank) {
+            Err(_tank_err) => {
+                if !config.tank.tank_allow_pumping_if_sensor_error {
+                    state.no_water = true;
+                }
+            }
+            // when no tank error, if plant should be watered depends on if enough water is in tank
+            // no_water behaves inversly to enough_water
+            Ok(enough_water) => state.no_water = !enough_water,
         }
     }
     let duration = TimeDelta::try_minutes(plant_config.pump_cooldown_min as i64).unwrap();
@@ -803,10 +747,15 @@ fn determine_state_timer_only_for_plant(
                 state.next_pump = Some(europe_time);
                 state.cooldown = true;
             } else {
-                if tank_state.sensor_error && !config.tank.tank_allow_pumping_if_sensor_error {
-                    state.do_water = true;
-                } else if !tank_state.enough_water {
-                    state.no_water = true;
+                match tank_state.enough_water(&config.tank) {
+                    Err(_tank_err) => {
+                        if !config.tank.tank_allow_pumping_if_sensor_error {
+                            state.do_water = true;
+                        }
+                    }
+                    Ok(enough_water) => {
+                        state.no_water = !enough_water;
+                    }
                 }
             }
         }
@@ -849,10 +798,15 @@ fn determine_state_timer_and_deadzone_for_plant(
                 state.out_of_work_hour = true;
             }
             if !state.cooldown && !state.out_of_work_hour {
-                if tank_state.sensor_error && !config.tank.tank_allow_pumping_if_sensor_error {
-                    state.do_water = true;
-                } else if !tank_state.enough_water {
-                    state.no_water = true;
+                match tank_state.enough_water(&config.tank) {
+                    Err(_tank_err) => {
+                        if !config.tank.tank_allow_pumping_if_sensor_error {
+                            state.do_water = true;
+                        }
+                    }
+                    Ok(enough_water) => {
+                        state.no_water = !enough_water;
+                    }
                 }
             }
         }
@@ -1049,24 +1003,6 @@ fn to_string<T: Display>(value: Result<T>) -> String {
             format!("{:?}", err)
         }
     };
-}
-
-fn map_range(from_range: (f32, f32), s: f32) -> anyhow::Result<f32> {
-    if s < from_range.0 {
-        anyhow::bail!(
-            "Value out of range, min {} but current is {}",
-            from_range.0,
-            s
-        );
-    }
-    if s > from_range.1 {
-        anyhow::bail!(
-            "Value out of range, max {} but current is {}",
-            from_range.1,
-            s
-        );
-    }
-    return Ok(TO.0 + (s - from_range.0) * (TO.1 - TO.0) / (from_range.1 - from_range.0));
 }
 
 fn map_range_moisture(s: f32) -> Result<u8, SensorError> {
