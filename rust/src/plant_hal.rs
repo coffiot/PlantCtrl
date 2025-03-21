@@ -441,6 +441,7 @@ impl PlantCtrlBoard<'_> {
         self.solar_is_day.get_level().into()
     }
 
+    //should be multsampled
     pub fn water_temperature_c(&mut self) -> Result<f32> {
         let mut delay = Delay::new_default();
 
