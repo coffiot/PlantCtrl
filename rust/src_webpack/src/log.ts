@@ -10,8 +10,6 @@ export class LogView {
     this.logpanel = document.getElementById("logpanel") as HTMLElement
     this.loadLog = document.getElementById("loadLog") as HTMLButtonElement
 
-    controller.loadLogLocaleConfig();
-
     this.loadLog.onclick = () => {
       controller.loadLog();
     }

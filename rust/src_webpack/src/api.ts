@@ -121,3 +121,23 @@ interface BatteryState {
   state_of_charge: string,
   state_of_health: string
 }
+
+interface TankInfo {
+  /// is there enough water in the tank
+  enough_water: boolean,
+  /// warning that water needs to be refilled soon
+  warn_level: boolean,
+  /// estimation how many ml are still in tank
+  left_ml: number | null,
+  /// if there is was an issue with the water level sensor
+  sensor_error: string | null,
+  /// raw water sensor value
+  raw: number | null,
+  /// percent value
+  percent: number | null,
+  /// water in tank might be frozen
+  water_frozen: boolean,
+  /// water temperature
+  water_temp: number | null,
+  temp_sensor_error: string | null
+}
