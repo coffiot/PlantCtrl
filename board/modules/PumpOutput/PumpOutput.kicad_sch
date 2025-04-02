@@ -340,6 +340,15 @@
 					(hide yes)
 				)
 			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
 			(property "ki_keywords" "LED diode"
 				(at 0 0 0)
 				(effects
@@ -1755,7 +1764,7 @@
 				(pin bidirectional line
 					(at -15.24 1.27 0)
 					(length 2.54)
-					(name "SDA"
+					(name "SCL"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1773,7 +1782,7 @@
 				(pin bidirectional line
 					(at -15.24 -1.27 0)
 					(length 2.54)
-					(name "SCL"
+					(name "SDA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1816,7 +1825,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1843,24 +1852,6 @@
 					)
 				)
 				(pin power_in line
-					(at 1.27 15.24 270)
-					(length 2.54)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
 					(at 1.27 -17.78 90)
 					(length 2.54)
 					(name "GND"
@@ -1871,6 +1862,42 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 3.81 -17.78 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 6.35 -17.78 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1954,22 +1981,10 @@
 		(uuid "3c69e9df-35ab-46a1-9feb-6dbdbe6665cd")
 	)
 	(junction
-		(at 265.43 205.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "40e10655-f870-4b47-b3a5-b839e7823040")
-	)
-	(junction
 		(at 152.4 200.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "41447209-f42a-4847-a6db-2ce9bb81fba2")
-	)
-	(junction
-		(at 140.97 205.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "431deaa8-6153-4ecd-8d1d-6e784165b585")
 	)
 	(junction
 		(at 246.38 200.66)
@@ -2020,12 +2035,6 @@
 		(uuid "5fafe273-49c3-4367-b520-519add95ad71")
 	)
 	(junction
-		(at 107.95 205.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6cce38df-e00c-4b09-a69a-8860ef4832a6")
-	)
-	(junction
 		(at 161.29 106.68)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2044,12 +2053,6 @@
 		(uuid "823fdd11-e531-446d-a7bc-19d8efd6ff54")
 	)
 	(junction
-		(at 326.39 205.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8c1928ce-bff3-466d-b21f-c8216182764b")
-	)
-	(junction
 		(at 274.32 200.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2060,12 +2063,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9e56ee8d-4900-4a95-b727-865eb5ce936c")
-	)
-	(junction
-		(at 295.91 205.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a161b9d2-cb1b-41d1-bc91-dd4963236cbb")
 	)
 	(junction
 		(at 116.84 200.66)
@@ -2092,12 +2089,6 @@
 		(uuid "c12b7e64-2251-4ce2-b463-e515a4ca749e")
 	)
 	(junction
-		(at 204.47 205.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c1717d81-29fe-4332-8ef3-62aefa8685a0")
-	)
-	(junction
 		(at 119.38 200.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2110,12 +2101,6 @@
 		(uuid "cc8267f3-ead0-4e42-b7cf-b7cd11645f2a")
 	)
 	(junction
-		(at 172.72 205.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cceecf7f-34ee-4c7e-b2ef-b87df2c7c9b1")
-	)
-	(junction
 		(at 148.59 106.68)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2126,12 +2111,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e2b186e8-c2ea-4315-bea8-eb5c1d522d22")
-	)
-	(junction
-		(at 234.95 205.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e424742f-de87-44df-af72-9e07dd8beb9e")
 	)
 	(junction
 		(at 335.28 200.66)
@@ -3367,7 +3346,7 @@
 	)
 	(global_label "SCL"
 		(shape input)
-		(at 99.06 82.55 180)
+		(at 99.06 80.01 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3377,7 +3356,7 @@
 		)
 		(uuid "25b6515c-3758-42bb-bd42-1b661c889fce")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 92.5672 82.55 0)
+			(at 92.5672 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3515,28 +3494,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "VBAT"
-		(shape input)
-		(at 115.57 66.04 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3f78c828-3d33-4b54-a259-6c1e1ed814f2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 115.57 58.64 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -4245,6 +4202,28 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape input)
+		(at 118.11 99.06 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a202aa23-3c90-408c-b808-60a7b536484d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 118.11 105.9157 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "VBAT"
 		(shape input)
 		(at 345.44 208.28 270)
@@ -4313,7 +4292,7 @@
 	)
 	(global_label "SDA"
 		(shape input)
-		(at 99.06 80.01 180)
+		(at 99.06 82.55 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4323,7 +4302,7 @@
 		)
 		(uuid "b2d3affe-7171-4fd5-a31d-1be236fbafb0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 92.5067 80.01 0)
+			(at 92.5067 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4439,6 +4418,28 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 120.65 99.06 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c260d35e-b421-4cdc-ac78-2219a0fdf7f6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 105.9157 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -4907,7 +4908,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 246.38 196.85 0)
 			(effects
 				(font
@@ -4917,6 +4918,15 @@
 			)
 		)
 		(property "LCSC_PART_NUMBER" "C205441"
+			(at 246.38 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
 			(at 246.38 196.85 0)
 			(effects
 				(font
@@ -4950,7 +4960,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "070cc44e-f75e-48ec-8da8-fab710c1c13d")
-		(property "Reference" "D33"
+		(property "Reference" "D8"
 			(at 347.98 200.025 90)
 			(effects
 				(font
@@ -4978,7 +4988,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.vishay.com/docs/85701/bas40v.pdf"
 			(at 345.44 197.612 0)
 			(effects
 				(font
@@ -4987,7 +4997,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "40V 0.2A Dual Small Signal Schottky Diodes"
 			(at 342.9 200.66 0)
 			(effects
 				(font
@@ -5017,7 +5027,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "D33")
+					(reference "D8")
 					(unit 1)
 				)
 			)
@@ -5033,7 +5043,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0b09c19d-9bd8-4355-b135-2c956d429695")
-		(property "Reference" "Q5"
+		(property "Reference" "Q1"
 			(at 119.38 205.105 0)
 			(effects
 				(font
@@ -5099,7 +5109,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "Q5")
+					(reference "Q1")
 					(unit 1)
 				)
 			)
@@ -5115,7 +5125,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0e330331-3ae3-46b9-af7c-7299b8f1d41d")
-		(property "Reference" "R108"
+		(property "Reference" "R18"
 			(at 328.93 208.915 0)
 			(effects
 				(font
@@ -5151,7 +5161,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 326.39 209.55 0)
 			(effects
 				(font
@@ -5178,7 +5188,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R108")
+					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -5194,7 +5204,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0f2c48ac-6ba0-4223-a2f6-50cd230bb50b")
-		(property "Reference" "C26"
+		(property "Reference" "C7"
 			(at 311.785 176.53 0)
 			(effects
 				(font
@@ -5231,7 +5241,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 311.15 172.72 0)
 			(effects
 				(font
@@ -5258,7 +5268,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "C26")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -5310,7 +5320,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 152.4 196.85 0)
 			(effects
 				(font
@@ -5320,6 +5330,15 @@
 			)
 		)
 		(property "LCSC_PART_NUMBER" "C205441"
+			(at 152.4 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
 			(at 152.4 196.85 0)
 			(effects
 				(font
@@ -5352,7 +5371,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "171bfd17-0a4e-4052-90c3-c25ba836589f")
-		(property "Reference" "P_FAULT1"
+		(property "Reference" "P_FAULT8"
 			(at 167.64 103.8225 90)
 			(effects
 				(font
@@ -5388,7 +5407,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 163.83 102.87 0)
 			(effects
 				(font
@@ -5406,6 +5425,15 @@
 				(hide yes)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 163.83 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a6da0e6c-e0a9-4720-9ad4-f603de1136ca")
 		)
@@ -5415,7 +5443,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "P_FAULT1")
+					(reference "P_FAULT8")
 					(unit 1)
 				)
 			)
@@ -5431,7 +5459,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "191eb3ee-26ac-453c-92f0-2091ebba8d71")
-		(property "Reference" "D25"
+		(property "Reference" "D1"
 			(at 129.54 200.025 90)
 			(effects
 				(font
@@ -5459,7 +5487,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.vishay.com/docs/85701/bas40v.pdf"
 			(at 127 197.612 0)
 			(effects
 				(font
@@ -5468,7 +5496,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "40V 0.2A Dual Small Signal Schottky Diodes"
 			(at 124.46 200.66 0)
 			(effects
 				(font
@@ -5498,7 +5526,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "D25")
+					(reference "D1")
 					(unit 1)
 				)
 			)
@@ -5514,7 +5542,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1a639df3-63f5-40a1-a5d4-223d30c52e55")
-		(property "Reference" "C22"
+		(property "Reference" "C3"
 			(at 188.595 175.26 0)
 			(effects
 				(font
@@ -5550,7 +5578,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 187.96 171.45 0)
 			(effects
 				(font
@@ -5577,7 +5605,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "C22")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -5629,7 +5657,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 274.32 163.83 0)
 			(effects
 				(font
@@ -5699,7 +5727,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 243.84 163.83 0)
 			(effects
 				(font
@@ -5732,7 +5760,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "431add7c-2a24-4eae-ae69-26f50675a95a")
-		(property "Reference" "P_FAULT8"
+		(property "Reference" "P_FAULT1"
 			(at 149.86 103.8225 90)
 			(effects
 				(font
@@ -5768,7 +5796,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 146.05 102.87 0)
 			(effects
 				(font
@@ -5786,6 +5814,15 @@
 				(hide yes)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 146.05 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ea804436-4661-423a-bc1e-a59514ea64dc")
 		)
@@ -5795,7 +5832,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "P_FAULT8")
+					(reference "P_FAULT1")
 					(unit 1)
 				)
 			)
@@ -5811,7 +5848,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "457b0829-546d-48a9-b013-13ba77b769e3")
-		(property "Reference" "Q8"
+		(property "Reference" "Q4"
 			(at 215.9 205.105 0)
 			(effects
 				(font
@@ -5877,7 +5914,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "Q8")
+					(reference "Q4")
 					(unit 1)
 				)
 			)
@@ -5893,7 +5930,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4883975c-f41e-473f-90fd-eb891d17a7cf")
-		(property "Reference" "D5"
+		(property "Reference" "D2"
 			(at 162.56 200.025 90)
 			(effects
 				(font
@@ -5921,7 +5958,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.vishay.com/docs/85701/bas40v.pdf"
 			(at 160.02 197.612 0)
 			(effects
 				(font
@@ -5930,7 +5967,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "40V 0.2A Dual Small Signal Schottky Diodes"
 			(at 157.48 200.66 0)
 			(effects
 				(font
@@ -5960,7 +5997,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "D5")
+					(reference "D2")
 					(unit 1)
 				)
 			)
@@ -5976,7 +6013,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "49a9713d-2ba2-484f-bee2-5e0eb6e9a491")
-		(property "Reference" "D9"
+		(property "Reference" "D4"
 			(at 226.06 200.025 90)
 			(effects
 				(font
@@ -6004,7 +6041,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.vishay.com/docs/85701/bas40v.pdf"
 			(at 223.52 197.612 0)
 			(effects
 				(font
@@ -6013,7 +6050,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "40V 0.2A Dual Small Signal Schottky Diodes"
 			(at 220.98 200.66 0)
 			(effects
 				(font
@@ -6043,7 +6080,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "D9")
+					(reference "D4")
 					(unit 1)
 				)
 			)
@@ -6095,7 +6132,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 337.82 196.85 0)
 			(effects
 				(font
@@ -6105,6 +6142,15 @@
 			)
 		)
 		(property "LCSC_PART_NUMBER" "C205441"
+			(at 337.82 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
 			(at 337.82 196.85 0)
 			(effects
 				(font
@@ -6138,7 +6184,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "54920ee6-369c-4dc6-9276-5a49ab7dcc79")
-		(property "Reference" "R67"
+		(property "Reference" "R15"
 			(at 298.45 200.025 0)
 			(effects
 				(font
@@ -6174,7 +6220,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 295.91 200.66 0)
 			(effects
 				(font
@@ -6201,7 +6247,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R67")
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -6253,7 +6299,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 307.34 196.85 0)
 			(effects
 				(font
@@ -6263,6 +6309,15 @@
 			)
 		)
 		(property "LCSC_PART_NUMBER" "C205441"
+			(at 307.34 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
 			(at 307.34 196.85 0)
 			(effects
 				(font
@@ -6332,7 +6387,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 184.15 196.85 0)
 			(effects
 				(font
@@ -6342,6 +6397,15 @@
 			)
 		)
 		(property "LCSC_PART_NUMBER" "C205441"
+			(at 184.15 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
 			(at 184.15 196.85 0)
 			(effects
 				(font
@@ -6375,7 +6439,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "64416f39-3a0d-41a2-b664-ece991735256")
-		(property "Reference" "C23"
+		(property "Reference" "C4"
 			(at 220.345 175.26 0)
 			(effects
 				(font
@@ -6411,7 +6475,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 219.71 171.45 0)
 			(effects
 				(font
@@ -6438,7 +6502,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "C23")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -6454,7 +6518,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "679ab029-f528-4f12-b4c5-14f3ba0ed4fd")
-		(property "Reference" "R59"
+		(property "Reference" "R10"
 			(at 207.01 208.915 0)
 			(effects
 				(font
@@ -6490,7 +6554,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 204.47 209.55 0)
 			(effects
 				(font
@@ -6517,7 +6581,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R59")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -6533,7 +6597,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6949866f-89b9-49d0-ad16-c0d91fe94d0b")
-		(property "Reference" "R110"
+		(property "Reference" "R4"
 			(at 143.51 200.025 0)
 			(effects
 				(font
@@ -6569,7 +6633,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 140.97 200.66 0)
 			(effects
 				(font
@@ -6596,7 +6660,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R110")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -6612,7 +6676,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6b5442f4-6c6d-4889-acc2-0bc7d257c60a")
-		(property "Reference" "C7"
+		(property "Reference" "C8"
 			(at 342.265 176.53 0)
 			(effects
 				(font
@@ -6648,7 +6712,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 341.63 172.72 0)
 			(effects
 				(font
@@ -6675,7 +6739,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "C7")
+					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -6691,7 +6755,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "73d32997-5244-47d0-a5b1-2d39c8b36741")
-		(property "Reference" "D30"
+		(property "Reference" "D6"
 			(at 287.02 200.025 90)
 			(effects
 				(font
@@ -6719,7 +6783,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.vishay.com/docs/85701/bas40v.pdf"
 			(at 284.48 197.612 0)
 			(effects
 				(font
@@ -6728,7 +6792,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "40V 0.2A Dual Small Signal Schottky Diodes"
 			(at 281.94 200.66 0)
 			(effects
 				(font
@@ -6758,7 +6822,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "D30")
+					(reference "D6")
 					(unit 1)
 				)
 			)
@@ -6810,7 +6874,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 276.86 196.85 0)
 			(effects
 				(font
@@ -6820,6 +6884,15 @@
 			)
 		)
 		(property "LCSC_PART_NUMBER" "C205441"
+			(at 276.86 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
 			(at 276.86 196.85 0)
 			(effects
 				(font
@@ -6853,7 +6926,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7f27a1fb-f6a8-4fa1-b2a0-12b502504941")
-		(property "Reference" "R58"
+		(property "Reference" "R9"
 			(at 207.01 200.025 0)
 			(effects
 				(font
@@ -6889,7 +6962,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 204.47 200.66 0)
 			(effects
 				(font
@@ -6916,7 +6989,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R58")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -6932,7 +7005,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "82a31770-41f2-4e84-949c-43ba211bd32d")
-		(property "Reference" "R61"
+		(property "Reference" "R11"
 			(at 237.49 200.025 0)
 			(effects
 				(font
@@ -6968,7 +7041,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 234.95 200.66 0)
 			(effects
 				(font
@@ -6995,7 +7068,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R61")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -7011,7 +7084,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8d26fd2a-453f-46d9-877d-dab6b00d4ffb")
-		(property "Reference" "R111"
+		(property "Reference" "R5"
 			(at 143.51 208.915 0)
 			(effects
 				(font
@@ -7047,7 +7120,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 140.97 209.55 0)
 			(effects
 				(font
@@ -7074,7 +7147,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R111")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -7090,7 +7163,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "90931950-fb70-4c3e-b7ce-f1bf5be59a09")
-		(property "Reference" "C25"
+		(property "Reference" "C6"
 			(at 281.305 176.53 0)
 			(effects
 				(font
@@ -7127,7 +7200,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 280.67 172.72 0)
 			(effects
 				(font
@@ -7154,7 +7227,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "C25")
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -7170,7 +7243,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9a5b0a74-c597-43d9-94b3-433d753dc5c8")
-		(property "Reference" "C8"
+		(property "Reference" "C2"
 			(at 156.845 175.26 0)
 			(effects
 				(font
@@ -7206,7 +7279,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 156.21 171.45 0)
 			(effects
 				(font
@@ -7233,7 +7306,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "C8")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -7248,7 +7321,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "9a9e143b-5050-4e66-b9ad-35cb2089e66c")
-		(property "Reference" "P_FAULT2"
+		(property "Reference" "P_FAULT7"
 			(at 163.83 102.362 90)
 			(effects
 				(font
@@ -7284,7 +7357,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 161.29 102.87 0)
 			(effects
 				(font
@@ -7302,6 +7375,15 @@
 				(hide yes)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 161.29 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9880bc0c-c800-437c-b96e-c5d60d038067")
 		)
@@ -7311,7 +7393,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "P_FAULT2")
+					(reference "P_FAULT7")
 					(unit 1)
 				)
 			)
@@ -7363,7 +7445,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 335.28 163.83 0)
 			(effects
 				(font
@@ -7397,7 +7479,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9c62f3ce-d6cd-492f-a7d6-d03f69719a80")
-		(property "Reference" "U1"
+		(property "Reference" "U2"
 			(at 194.31 83.4233 0)
 			(effects
 				(font
@@ -7517,7 +7599,7 @@
 		(instances
 			(project ""
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "U1")
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -7569,7 +7651,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 149.86 163.83 0)
 			(effects
 				(font
@@ -7603,7 +7685,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a10364da-995e-45a1-af67-35ceff32b73a")
-		(property "Reference" "D32"
+		(property "Reference" "D7"
 			(at 317.5 200.025 90)
 			(effects
 				(font
@@ -7631,7 +7713,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.vishay.com/docs/85701/bas40v.pdf"
 			(at 314.96 197.612 0)
 			(effects
 				(font
@@ -7640,7 +7722,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "40V 0.2A Dual Small Signal Schottky Diodes"
 			(at 312.42 200.66 0)
 			(effects
 				(font
@@ -7670,7 +7752,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "D32")
+					(reference "D7")
 					(unit 1)
 				)
 			)
@@ -7686,7 +7768,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a2d663b8-ed1e-432a-8cde-28f1394a98a8")
-		(property "Reference" "R50"
+		(property "Reference" "R2"
 			(at 110.49 208.915 0)
 			(effects
 				(font
@@ -7722,7 +7804,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 107.95 209.55 0)
 			(effects
 				(font
@@ -7749,7 +7831,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R50")
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -7765,7 +7847,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a2e26ccc-75ed-4384-a6b8-a163bbe54041")
-		(property "Reference" "R49"
+		(property "Reference" "R1"
 			(at 110.49 200.025 0)
 			(effects
 				(font
@@ -7801,7 +7883,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 107.95 200.66 0)
 			(effects
 				(font
@@ -7828,7 +7910,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R49")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -7844,7 +7926,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a58f6e2a-cd2e-4672-a215-7b6e0e310fe9")
-		(property "Reference" "Q10"
+		(property "Reference" "Q6"
 			(at 276.86 205.105 0)
 			(effects
 				(font
@@ -7910,7 +7992,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "Q10")
+					(reference "Q6")
 					(unit 1)
 				)
 			)
@@ -7926,7 +8008,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a6b05213-a65e-4e29-a720-c2a2da26698a")
-		(property "Reference" "C24"
+		(property "Reference" "C5"
 			(at 250.825 176.53 0)
 			(effects
 				(font
@@ -7962,7 +8044,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 250.19 172.72 0)
 			(effects
 				(font
@@ -7989,7 +8071,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "C24")
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -8005,7 +8087,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a7782d0e-50cb-46b2-b1fd-223186ce8ff6")
-		(property "Reference" "R65"
+		(property "Reference" "R14"
 			(at 267.97 208.915 0)
 			(effects
 				(font
@@ -8041,7 +8123,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 265.43 209.55 0)
 			(effects
 				(font
@@ -8068,7 +8150,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R65")
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -8084,7 +8166,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a78d91c6-a574-4a2f-b0cc-bde434406917")
-		(property "Reference" "Q7"
+		(property "Reference" "Q3"
 			(at 184.15 205.105 0)
 			(effects
 				(font
@@ -8150,7 +8232,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "Q7")
+					(reference "Q3")
 					(unit 1)
 				)
 			)
@@ -8165,7 +8247,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "a9103520-32cb-46b0-aca5-fcb38da6f871")
-		(property "Reference" "P_FAULT5"
+		(property "Reference" "P_FAULT4"
 			(at 157.48 103.8225 90)
 			(effects
 				(font
@@ -8201,7 +8283,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 153.67 102.87 0)
 			(effects
 				(font
@@ -8219,6 +8301,15 @@
 				(hide yes)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 153.67 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "6cb0f114-e38a-4d16-80c7-4a686b7a9f68")
 		)
@@ -8228,7 +8319,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "P_FAULT5")
+					(reference "P_FAULT4")
 					(unit 1)
 				)
 			)
@@ -8244,7 +8335,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ac7c4c11-9c09-4c1b-9abf-ed961ccd2a02")
-		(property "Reference" "R109"
+		(property "Reference" "R3"
 			(at 109.855 156.21 0)
 			(effects
 				(font
@@ -8280,7 +8371,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 110.49 158.75 0)
 			(effects
 				(font
@@ -8307,7 +8398,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R109")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -8323,7 +8414,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "af178e6f-15f2-4cc0-b4b3-7ea7b744ed64")
-		(property "Reference" "R98"
+		(property "Reference" "R6"
 			(at 166.37 111.125 0)
 			(effects
 				(font
@@ -8359,7 +8450,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 163.83 111.76 0)
 			(effects
 				(font
@@ -8386,7 +8477,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R98")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -8402,7 +8493,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "af3437da-0e42-4175-9a90-aaf2ceb0ecae")
-		(property "Reference" "Q11"
+		(property "Reference" "Q7"
 			(at 307.34 205.105 0)
 			(effects
 				(font
@@ -8468,7 +8559,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "Q11")
+					(reference "Q7")
 					(unit 1)
 				)
 			)
@@ -8520,7 +8611,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 304.8 163.83 0)
 			(effects
 				(font
@@ -8554,7 +8645,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bade6a14-413b-473d-bed4-118016bff8cb")
-		(property "Reference" "Q9"
+		(property "Reference" "Q5"
 			(at 246.38 205.105 0)
 			(effects
 				(font
@@ -8620,7 +8711,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "Q9")
+					(reference "Q5")
 					(unit 1)
 				)
 			)
@@ -8672,7 +8763,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 119.38 196.85 0)
 			(effects
 				(font
@@ -8682,6 +8773,15 @@
 			)
 		)
 		(property "LCSC_PART_NUMBER" "C205441"
+			(at 119.38 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
 			(at 119.38 196.85 0)
 			(effects
 				(font
@@ -8715,7 +8815,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bc4af990-e84d-4946-b35f-9e2861278466")
-		(property "Reference" "R107"
+		(property "Reference" "R17"
 			(at 328.93 200.025 0)
 			(effects
 				(font
@@ -8751,7 +8851,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 326.39 200.66 0)
 			(effects
 				(font
@@ -8778,7 +8878,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R107")
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -8793,7 +8893,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "c31e6d3d-d30d-4cf7-afc4-a8e44f0212b7")
-		(property "Reference" "P_FAULT3"
+		(property "Reference" "P_FAULT6"
 			(at 162.56 103.8225 90)
 			(effects
 				(font
@@ -8829,7 +8929,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 158.75 102.87 0)
 			(effects
 				(font
@@ -8847,6 +8947,15 @@
 				(hide yes)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 158.75 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e64380ff-a545-4fb9-96b5-3b0fb3a1c4c7")
 		)
@@ -8856,7 +8965,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "P_FAULT3")
+					(reference "P_FAULT6")
 					(unit 1)
 				)
 			)
@@ -8872,7 +8981,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cab82027-5be6-4e59-95dd-b304417a917c")
-		(property "Reference" "R56"
+		(property "Reference" "R8"
 			(at 175.26 208.915 0)
 			(effects
 				(font
@@ -8908,7 +9017,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 172.72 209.55 0)
 			(effects
 				(font
@@ -8935,7 +9044,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R56")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -8951,7 +9060,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cce9e28a-5234-4d63-8ae9-67c82f1f2c45")
-		(property "Reference" "Q14"
+		(property "Reference" "Q2"
 			(at 152.4 205.105 0)
 			(effects
 				(font
@@ -9017,7 +9126,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "Q14")
+					(reference "Q2")
 					(unit 1)
 				)
 			)
@@ -9032,7 +9141,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "ced1297a-035e-477a-9c49-f48779e7e47e")
-		(property "Reference" "P_FAULT7"
+		(property "Reference" "P_FAULT2"
 			(at 152.4 103.8225 90)
 			(effects
 				(font
@@ -9068,7 +9177,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 148.59 102.87 0)
 			(effects
 				(font
@@ -9086,6 +9195,15 @@
 				(hide yes)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 148.59 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ccdac30b-2be7-4026-ab8f-7df334e7ac30")
 		)
@@ -9095,7 +9213,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "P_FAULT7")
+					(reference "P_FAULT2")
 					(unit 1)
 				)
 			)
@@ -9111,7 +9229,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cf2d2c4a-9ff6-4039-b910-4eddfbda78ab")
-		(property "Reference" "R55"
+		(property "Reference" "R7"
 			(at 175.26 200.025 0)
 			(effects
 				(font
@@ -9147,7 +9265,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 172.72 200.66 0)
 			(effects
 				(font
@@ -9174,7 +9292,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R55")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -9190,7 +9308,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cffc6607-d029-4001-9664-291b4e1f349b")
-		(property "Reference" "D7"
+		(property "Reference" "D3"
 			(at 194.31 200.025 90)
 			(effects
 				(font
@@ -9218,7 +9336,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.vishay.com/docs/85701/bas40v.pdf"
 			(at 191.77 197.612 0)
 			(effects
 				(font
@@ -9227,7 +9345,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "40V 0.2A Dual Small Signal Schottky Diodes"
 			(at 189.23 200.66 0)
 			(effects
 				(font
@@ -9257,7 +9375,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "D7")
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -9272,7 +9390,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "d0cff7c2-81e0-49bd-b373-895b8249039f")
-		(property "Reference" "P_FAULT6"
+		(property "Reference" "P_FAULT3"
 			(at 154.94 103.8225 90)
 			(effects
 				(font
@@ -9308,7 +9426,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 151.13 102.87 0)
 			(effects
 				(font
@@ -9326,6 +9444,15 @@
 				(hide yes)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 151.13 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "85316358-2397-4987-8cd4-d8b27ae93b3d")
 		)
@@ -9335,7 +9462,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "P_FAULT6")
+					(reference "P_FAULT3")
 					(unit 1)
 				)
 			)
@@ -9387,7 +9514,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 213.36 163.83 0)
 			(effects
 				(font
@@ -9457,7 +9584,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 215.9 196.85 0)
 			(effects
 				(font
@@ -9467,6 +9594,15 @@
 			)
 		)
 		(property "LCSC_PART_NUMBER" "C205441"
+			(at 215.9 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
 			(at 215.9 196.85 0)
 			(effects
 				(font
@@ -9500,7 +9636,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "dee98b5d-816b-451f-bcf4-98f9c0779be7")
-		(property "Reference" "C21"
+		(property "Reference" "C1"
 			(at 123.825 175.26 0)
 			(effects
 				(font
@@ -9536,7 +9672,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 123.19 171.45 0)
 			(effects
 				(font
@@ -9563,7 +9699,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "C21")
+					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -9579,7 +9715,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "df52e7aa-e956-40f7-88ae-040d5433fa7d")
-		(property "Reference" "U2"
+		(property "Reference" "U1"
 			(at 125.73 81.9149 0)
 			(effects
 				(font
@@ -9597,7 +9733,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Modules:PumpModule"
 			(at 114.3 81.28 0)
 			(effects
 				(font
@@ -9645,10 +9781,13 @@
 		(pin "6"
 			(uuid "41346572-4aca-4e3b-aa0d-5c9899218a63")
 		)
+		(pin "8"
+			(uuid "e4ea27f9-c0eb-4f42-a53b-0c7fd9aa9f2d")
+		)
 		(instances
 			(project ""
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "U2")
+					(reference "U1")
 					(unit 1)
 				)
 			)
@@ -9700,7 +9839,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 116.84 163.83 0)
 			(effects
 				(font
@@ -9734,7 +9873,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e009b5bf-dd7c-45dc-a976-215fc26aa4a3")
-		(property "Reference" "R62"
+		(property "Reference" "R12"
 			(at 237.49 208.915 0)
 			(effects
 				(font
@@ -9770,7 +9909,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 234.95 209.55 0)
 			(effects
 				(font
@@ -9797,7 +9936,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R62")
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -9813,7 +9952,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e4918092-fa70-48f0-854f-43009e55e634")
-		(property "Reference" "D28"
+		(property "Reference" "D5"
 			(at 256.54 200.025 90)
 			(effects
 				(font
@@ -9841,7 +9980,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.vishay.com/docs/85701/bas40v.pdf"
 			(at 254 197.612 0)
 			(effects
 				(font
@@ -9850,7 +9989,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "40V 0.2A Dual Small Signal Schottky Diodes"
 			(at 251.46 200.66 0)
 			(effects
 				(font
@@ -9880,7 +10019,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "D28")
+					(reference "D5")
 					(unit 1)
 				)
 			)
@@ -9896,7 +10035,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e6a7ffaf-49dc-4ff7-9632-3683933862ae")
-		(property "Reference" "R64"
+		(property "Reference" "R13"
 			(at 267.97 200.025 0)
 			(effects
 				(font
@@ -9932,7 +10071,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 265.43 200.66 0)
 			(effects
 				(font
@@ -9959,7 +10098,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R64")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -10011,7 +10150,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 181.61 163.83 0)
 			(effects
 				(font
@@ -10045,7 +10184,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f630606a-539e-4a0c-9343-e762802ce79a")
-		(property "Reference" "R68"
+		(property "Reference" "R16"
 			(at 298.45 208.915 0)
 			(effects
 				(font
@@ -10081,7 +10220,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 295.91 209.55 0)
 			(effects
 				(font
@@ -10108,7 +10247,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R68")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -10123,7 +10262,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "fa24fedd-7ba1-4838-8629-0f537f89bbee")
-		(property "Reference" "P_FAULT4"
+		(property "Reference" "P_FAULT5"
 			(at 160.02 103.8225 90)
 			(effects
 				(font
@@ -10159,7 +10298,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 156.21 102.87 0)
 			(effects
 				(font
@@ -10177,6 +10316,15 @@
 				(hide yes)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 156.21 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "73c06796-943a-46af-8234-f194fe47fd23")
 		)
@@ -10186,7 +10334,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "P_FAULT4")
+					(reference "P_FAULT5")
 					(unit 1)
 				)
 			)
@@ -10202,7 +10350,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fe5a5b07-3d14-43e3-8a7c-5b82d8633e53")
-		(property "Reference" "Q13"
+		(property "Reference" "Q8"
 			(at 337.82 205.105 0)
 			(effects
 				(font
@@ -10268,7 +10416,7 @@
 		(instances
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "Q13")
+					(reference "Q8")
 					(unit 1)
 				)
 			)
