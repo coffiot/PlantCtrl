@@ -3388,6 +3388,28 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape input)
+		(at 209.55 71.12 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "34b71612-c28a-44be-b5c0-ebf2a33e20fb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.55 64.2643 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "PUMP5"
 		(shape input)
 		(at 234.95 196.85 90)
@@ -4066,6 +4088,28 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3_3V"
+		(shape input)
+		(at 209.55 78.74 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8f3c272d-4861-43a0-b3ac-e6bed3df5ea6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.55 86.2004 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -5606,6 +5650,84 @@
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
 					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 209.55 74.93 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2d0b3f63-5d08-467e-8184-40debe04512f")
+		(property "Reference" "C73"
+			(at 200.025 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nf"
+			(at 200.025 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "PCM_Capacitor_SMD_Handsoldering_AKL:C_0603_1608Metric_Pad1.08x0.95mm"
+			(at 210.5152 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 209.55 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 209.55 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C49678"
+			(at 209.55 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3af1f968-8d09-4a17-af5b-59c00202cfa0")
+		)
+		(pin "2"
+			(uuid "9420e08e-7564-44ea-8d8a-de7ae653c1ec")
+		)
+		(instances
+			(project "PumpOutput"
+				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
+					(reference "C73")
 					(unit 1)
 				)
 			)
