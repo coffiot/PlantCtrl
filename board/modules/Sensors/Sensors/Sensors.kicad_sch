@@ -629,7 +629,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic_MountingPin:Conn_01x02_MountingPin"
+		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -645,13 +645,12 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x02_MountingPin"
-				(at 1.27 -5.08 0)
+			(property "Value" "Conn_01x02"
+				(at 0 -5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Footprint" ""
@@ -672,7 +671,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connectable mounting pin connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -690,7 +689,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -699,7 +698,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_01x02_MountingPin_1_1"
+			(symbol "Conn_01x02_1_1"
 				(rectangle
 					(start -1.27 1.27)
 					(end 1.27 -3.81)
@@ -733,26 +732,6 @@
 						(type none)
 					)
 				)
-				(polyline
-					(pts
-						(xy -1.016 -4.572) (xy 1.016 -4.572)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(text "Mounting"
-					(at 0 -4.191 0)
-					(effects
-						(font
-							(size 0.381 0.381)
-						)
-					)
-				)
 				(pin passive line
 					(at -5.08 0 0)
 					(length 3.81)
@@ -782,24 +761,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -7.62 90)
-					(length 3.048)
-					(name "MountPin"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "MP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -12017,7 +11978,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 318.77 151.13 0)
 		(mirror x)
 		(unit 1)
@@ -12063,7 +12024,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 318.77 151.13 0)
 			(effects
 				(font
@@ -12077,9 +12038,6 @@
 		)
 		(pin "2"
 			(uuid "def49c9b-75d6-4046-91da-d7027f4fcbb5")
-		)
-		(pin "MP"
-			(uuid "400c1565-493b-43ac-b6a4-92c58235b039")
 		)
 		(instances
 			(project "Sensors"
@@ -12918,7 +12876,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 487.68 151.13 0)
 		(mirror x)
 		(unit 1)
@@ -12964,7 +12922,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 487.68 151.13 0)
 			(effects
 				(font
@@ -12978,9 +12936,6 @@
 		)
 		(pin "2"
 			(uuid "7a491074-e89a-4460-81ee-cfdbc6342ac3")
-		)
-		(pin "MP"
-			(uuid "0a5d6894-3b06-4bc8-a02f-15b7acea9877")
 		)
 		(instances
 			(project "Sensors"
@@ -13463,7 +13418,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 248.92 149.86 0)
 		(mirror x)
 		(unit 1)
@@ -13491,7 +13446,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 248.92 149.86 0)
 			(effects
 				(font
@@ -13509,7 +13464,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 248.92 149.86 0)
 			(effects
 				(font
@@ -13523,9 +13478,6 @@
 		)
 		(pin "2"
 			(uuid "932f7c0c-7b87-469f-bd43-69dde0ef9a17")
-		)
-		(pin "MP"
-			(uuid "d87d3574-e3f5-4941-926d-49c31276ca92")
 		)
 		(instances
 			(project "Sensors"
@@ -14870,7 +14822,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 284.48 151.13 0)
 		(mirror x)
 		(unit 1)
@@ -14916,7 +14868,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 284.48 151.13 0)
 			(effects
 				(font
@@ -14930,9 +14882,6 @@
 		)
 		(pin "2"
 			(uuid "2cb77e83-85e8-4742-89ae-6123250d87d2")
-		)
-		(pin "MP"
-			(uuid "7c268185-44ac-4d7f-b82d-e58677660f35")
 		)
 		(instances
 			(project "Sensors"
@@ -15099,7 +15048,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 453.39 226.06 0)
 		(mirror x)
 		(unit 1)
@@ -15145,7 +15094,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 453.39 226.06 0)
 			(effects
 				(font
@@ -15159,9 +15108,6 @@
 		)
 		(pin "2"
 			(uuid "c8f33be1-3287-4afa-ac7f-8ec258788b94")
-		)
-		(pin "MP"
-			(uuid "5a313918-16da-4541-a707-47921a18a7db")
 		)
 		(instances
 			(project "Sensors"
@@ -15846,7 +15792,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 420.37 151.13 0)
 		(mirror x)
 		(unit 1)
@@ -15892,7 +15838,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 420.37 151.13 0)
 			(effects
 				(font
@@ -15907,9 +15853,6 @@
 		(pin "2"
 			(uuid "c80653a6-df70-4946-87bf-7bceb0711b5d")
 		)
-		(pin "MP"
-			(uuid "227b7f9b-0e81-4611-9b0e-051ed82bd626")
-		)
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
@@ -15920,7 +15863,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 353.06 226.06 0)
 		(mirror x)
 		(unit 1)
@@ -15966,7 +15909,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 353.06 226.06 0)
 			(effects
 				(font
@@ -15980,9 +15923,6 @@
 		)
 		(pin "2"
 			(uuid "73d00702-fa6b-4773-9691-093caf24a381")
-		)
-		(pin "MP"
-			(uuid "fdbc7982-a32d-4b32-9f1e-717262d336da")
 		)
 		(instances
 			(project "Sensors"
@@ -16862,7 +16802,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 248.92 224.79 0)
 		(mirror x)
 		(unit 1)
@@ -16890,7 +16830,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 248.92 224.79 0)
 			(effects
 				(font
@@ -16908,7 +16848,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 248.92 224.79 0)
 			(effects
 				(font
@@ -16922,9 +16862,6 @@
 		)
 		(pin "2"
 			(uuid "ff3af0b2-7e17-4165-bbcc-59f281bec5c7")
-		)
-		(pin "MP"
-			(uuid "f3122338-7ba4-4034-9395-32389ed28c5a")
 		)
 		(instances
 			(project "Sensors"
@@ -17793,7 +17730,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 387.35 151.13 0)
 		(mirror x)
 		(unit 1)
@@ -17839,7 +17776,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 387.35 151.13 0)
 			(effects
 				(font
@@ -17854,9 +17791,6 @@
 		(pin "2"
 			(uuid "071d1041-ca25-4868-83c2-c0a0a7f8fa16")
 		)
-		(pin "MP"
-			(uuid "08cf3f58-33e6-4da8-818e-3b9463f391e2")
-		)
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
@@ -17867,7 +17801,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 353.06 151.13 0)
 		(mirror x)
 		(unit 1)
@@ -17913,7 +17847,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 353.06 151.13 0)
 			(effects
 				(font
@@ -17927,9 +17861,6 @@
 		)
 		(pin "2"
 			(uuid "518aab61-0e9a-40b1-8347-0597f3c867ef")
-		)
-		(pin "MP"
-			(uuid "7d8576d7-3a29-459e-bca6-60db81295ac5")
 		)
 		(instances
 			(project "Sensors"
@@ -18020,7 +17951,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 318.77 226.06 0)
 		(mirror x)
 		(unit 1)
@@ -18066,7 +17997,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 318.77 226.06 0)
 			(effects
 				(font
@@ -18080,9 +18011,6 @@
 		)
 		(pin "2"
 			(uuid "bf3228f2-8618-4466-8f9e-bf9ffe730975")
-		)
-		(pin "MP"
-			(uuid "9842093c-6247-4bea-95de-02d6ff4068d1")
 		)
 		(instances
 			(project "Sensors"
@@ -19284,7 +19212,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 387.35 226.06 0)
 		(mirror x)
 		(unit 1)
@@ -19330,7 +19258,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 387.35 226.06 0)
 			(effects
 				(font
@@ -19344,9 +19272,6 @@
 		)
 		(pin "2"
 			(uuid "fc8acc00-bfcf-41ed-979b-54674407e215")
-		)
-		(pin "MP"
-			(uuid "c4587494-aef3-4a0e-b27d-9ff5f2347ee8")
 		)
 		(instances
 			(project "Sensors"
@@ -20888,7 +20813,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 420.37 226.06 0)
 		(mirror x)
 		(unit 1)
@@ -20934,7 +20859,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 420.37 226.06 0)
 			(effects
 				(font
@@ -20948,9 +20873,6 @@
 		)
 		(pin "2"
 			(uuid "deed35b6-f7cb-43a0-bd1f-151806d7472d")
-		)
-		(pin "MP"
-			(uuid "143f1c65-4211-499c-a605-e1b51479853b")
 		)
 		(instances
 			(project "Sensors"
@@ -21821,7 +21743,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 453.39 151.13 0)
 		(mirror x)
 		(unit 1)
@@ -21867,7 +21789,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 453.39 151.13 0)
 			(effects
 				(font
@@ -21881,9 +21803,6 @@
 		)
 		(pin "2"
 			(uuid "66409d9e-e9ca-4424-a293-5086ae32fcb3")
-		)
-		(pin "MP"
-			(uuid "9ef55359-8f12-482b-b6cb-65cc18df2192")
 		)
 		(instances
 			(project "Sensors"
@@ -22218,7 +22137,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 284.48 226.06 0)
 		(mirror x)
 		(unit 1)
@@ -22264,7 +22183,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 284.48 226.06 0)
 			(effects
 				(font
@@ -22278,9 +22197,6 @@
 		)
 		(pin "2"
 			(uuid "b4950a8e-333d-4109-9a27-eee2dc7552eb")
-		)
-		(pin "MP"
-			(uuid "9188c56e-8b85-426a-8a5b-d4521e7a4c8b")
 		)
 		(instances
 			(project "Sensors"
@@ -23035,7 +22951,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x02_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x02")
 		(at 487.68 226.06 0)
 		(mirror x)
 		(unit 1)
@@ -23081,7 +22997,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 487.68 226.06 0)
 			(effects
 				(font
@@ -23095,9 +23011,6 @@
 		)
 		(pin "2"
 			(uuid "296123d1-f2e0-4677-a6e7-cb5d065394c2")
-		)
-		(pin "MP"
-			(uuid "ffb83fda-e81e-4065-b15c-8f9c26db926a")
 		)
 		(instances
 			(project "Sensors"
