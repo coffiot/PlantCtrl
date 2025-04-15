@@ -6259,28 +6259,6 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 387.35 218.44 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "02202ea1-7552-4370-a57b-384e246ef5a3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 387.35 212.2385 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
 		(at 287.02 184.15 270)
 		(fields_autoplaced yes)
 		(effects
@@ -6543,28 +6521,6 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape input)
-		(at 420.37 218.44 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0aeb3a38-a364-4401-b6f2-d6f4a50550c5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 420.37 212.2385 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "3_3V"
 		(shape input)
 		(at 201.93 144.78 0)
@@ -6675,28 +6631,6 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape input)
-		(at 453.39 218.44 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "12bd6101-b768-4675-93bd-812d8bf9a0be")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 453.39 212.2385 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "S1"
 		(shape input)
 		(at 172.72 207.01 270)
@@ -6803,28 +6737,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 487.68 143.51 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "194b5877-ffea-461e-a952-04e05aea9fef")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 487.68 137.3085 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -8171,28 +8083,6 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape input)
-		(at 284.48 143.51 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "513b03c3-ccb2-4781-8ded-86c21401f0da")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 137.3085 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "S8"
 		(shape input)
 		(at 190.5 207.01 270)
@@ -8299,28 +8189,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 353.06 143.51 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "58fb587d-e09f-40fd-af92-4bd1a56fd920")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 353.06 137.3085 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -8673,28 +8541,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 248.92 217.17 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "66d66907-f950-4ccb-a122-4af627344804")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 248.92 210.9685 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -9185,28 +9031,6 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 248.92 142.24 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7aee5f83-7f8e-4569-8186-f868c2e92a36")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 248.92 136.0385 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
 		(at 455.93 259.08 270)
 		(fields_autoplaced yes)
 		(effects
@@ -9245,28 +9069,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 318.77 143.51 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7cbd17d3-379c-4ddb-950d-0e7f66aa2215")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 318.77 137.3085 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -10063,28 +9865,6 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape input)
-		(at 420.37 143.51 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a78c1b79-905c-4553-87ce-efb9a510be15")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 420.37 137.3085 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "3_3V"
 		(shape input)
 		(at 373.38 220.98 180)
@@ -10263,28 +10043,6 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 318.77 218.44 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b058a01f-0756-4de6-85ce-06367af55921")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 318.77 212.2385 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
 		(at 473.71 161.29 180)
 		(fields_autoplaced yes)
 		(effects
@@ -10301,28 +10059,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 487.68 218.44 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b0fd8786-fc85-41d2-910e-34459ef677c8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 487.68 212.2385 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -10657,28 +10393,6 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape input)
-		(at 353.06 218.44 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c1880c51-e1a0-4bfa-9e13-ef2bd7cb3b54")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 353.06 212.2385 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "CD14"
 		(shape input)
 		(at 415.29 207.01 90)
@@ -10736,28 +10450,6 @@
 		(uuid "c2672a82-6fe4-4336-bfe3-af9ce002eeac")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 175.26 125.8786 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 284.48 218.44 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c3a1f7d4-5680-4089-8779-63e5c3fe1059")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 212.2385 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11297,28 +10989,6 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 387.35 143.51 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ddcbd57c-9c52-4b7e-b29c-5ff66119b5fe")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 387.35 137.3085 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
 		(at 443.23 217.17 180)
 		(fields_autoplaced yes)
 		(effects
@@ -11423,28 +11093,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 453.39 143.51 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e5c2f00e-f2b3-4db1-b1cd-d415d9e5bcbb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 453.39 137.3085 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -12006,7 +11654,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 318.77 151.13 0)
 			(effects
 				(font
@@ -12904,7 +12552,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 487.68 151.13 0)
 			(effects
 				(font
@@ -14850,7 +14498,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 284.48 151.13 0)
 			(effects
 				(font
@@ -15076,7 +14724,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 453.39 226.06 0)
 			(effects
 				(font
@@ -15820,7 +15468,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 420.37 151.13 0)
 			(effects
 				(font
@@ -15891,7 +15539,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 353.06 226.06 0)
 			(effects
 				(font
@@ -17758,7 +17406,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 387.35 151.13 0)
 			(effects
 				(font
@@ -17829,7 +17477,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 353.06 151.13 0)
 			(effects
 				(font
@@ -17979,7 +17627,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 318.77 226.06 0)
 			(effects
 				(font
@@ -19240,7 +18888,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 387.35 226.06 0)
 			(effects
 				(font
@@ -20841,7 +20489,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 420.37 226.06 0)
 			(effects
 				(font
@@ -21771,7 +21419,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 453.39 151.13 0)
 			(effects
 				(font
@@ -22165,7 +21813,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 284.48 226.06 0)
 			(effects
 				(font
@@ -22979,7 +22627,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 487.68 226.06 0)
 			(effects
 				(font
