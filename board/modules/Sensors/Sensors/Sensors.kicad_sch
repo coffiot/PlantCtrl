@@ -5,7 +5,7 @@
 	(uuid "46346c04-8bed-48b4-837b-9342dd403232")
 	(paper "A2")
 	(lib_symbols
-		(symbol "74xx:CD74HC4067M"
+		(symbol "74xx:CD74HC4067SM"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -18,7 +18,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "CD74HC4067M"
+			(property "Value" "CD74HC4067SM"
 				(at 1.27 22.86 0)
 				(effects
 					(font
@@ -27,8 +27,8 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
-				(at 22.86 -25.4 0)
+			(property "Footprint" "Package_SO:SSOP-24_5.3x8.2mm_P0.65mm"
+				(at 26.67 -25.4 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -46,7 +46,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24"
+			(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SSOP-24"
 				(at 0 0 0)
 				(effects
 					(font
@@ -64,7 +64,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOIC*W*7.5x15.4mm*P1.27mm*"
+			(property "ki_fp_filters" "SSOP*5.3x8.2mm*P0.65mm*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -73,7 +73,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "CD74HC4067M_0_1"
+			(symbol "CD74HC4067SM_0_1"
 				(rectangle
 					(start -8.89 21.59)
 					(end 8.89 -24.13)
@@ -86,7 +86,7 @@
 					)
 				)
 			)
-			(symbol "CD74HC4067M_1_1"
+			(symbol "CD74HC4067SM_1_1"
 				(pin passive line
 					(at -12.7 12.7 0)
 					(length 3.81)
@@ -6391,7 +6391,7 @@
 	)
 	(global_label "S12"
 		(shape input)
-		(at 162.56 207.01 270)
+		(at 160.02 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6401,7 +6401,7 @@
 		)
 		(uuid "0518c15b-2e89-4732-936f-742f96eb5f25")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 212.9695 90)
+			(at 160.02 212.9695 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6479,7 +6479,7 @@
 	)
 	(global_label "CD16"
 		(shape input)
-		(at 152.4 157.48 270)
+		(at 170.18 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6489,7 +6489,7 @@
 		)
 		(uuid "08cc412d-3007-4586-97b8-55a32391de97")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 152.4 164.77 90)
+			(at 170.18 164.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6589,7 +6589,7 @@
 	)
 	(global_label "S11"
 		(shape input)
-		(at 165.1 207.01 270)
+		(at 157.48 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6599,7 +6599,7 @@
 		)
 		(uuid "106734ab-214f-40b0-90ed-6222c7c3074a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 165.1 212.9695 90)
+			(at 157.48 212.9695 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6633,7 +6633,7 @@
 	)
 	(global_label "S1"
 		(shape input)
-		(at 172.72 207.01 270)
+		(at 190.5 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6643,7 +6643,7 @@
 		)
 		(uuid "14896c65-768f-4e81-886e-da6f3ad6d35c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 172.72 211.76 90)
+			(at 190.5 211.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6721,7 +6721,7 @@
 	)
 	(global_label "G1"
 		(shape input)
-		(at 172.72 250.19 270)
+		(at 190.5 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6731,7 +6731,7 @@
 		)
 		(uuid "1922d147-ef73-40be-a525-777fbde9cb68")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 172.72 255.0005 90)
+			(at 190.5 255.0005 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6809,7 +6809,7 @@
 	)
 	(global_label "CD1"
 		(shape input)
-		(at 172.72 157.48 270)
+		(at 190.5 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6819,7 +6819,7 @@
 		)
 		(uuid "1b9fe75e-78c1-4ff8-b3e6-f6da106604ef")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 172.72 163.5605 90)
+			(at 190.5 163.5605 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6831,7 +6831,7 @@
 	)
 	(global_label "G13"
 		(shape input)
-		(at 160.02 250.19 270)
+		(at 162.56 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6841,7 +6841,7 @@
 		)
 		(uuid "1bc73494-0dc7-4125-a152-40a88cc91c72")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.02 256.21 90)
+			(at 162.56 256.21 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6941,7 +6941,7 @@
 	)
 	(global_label "S5"
 		(shape input)
-		(at 182.88 207.01 270)
+		(at 180.34 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6951,7 +6951,7 @@
 		)
 		(uuid "1d9ba6f0-e072-4d2f-a465-2b2bf3b001b5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.88 211.76 90)
+			(at 180.34 211.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6963,7 +6963,7 @@
 	)
 	(global_label "S13"
 		(shape input)
-		(at 160.02 207.01 270)
+		(at 162.56 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6973,7 +6973,7 @@
 		)
 		(uuid "1e2a91c5-6be4-464c-a48f-68530c76015e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.02 212.9695 90)
+			(at 162.56 212.9695 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7029,7 +7029,7 @@
 	)
 	(global_label "CD8"
 		(shape input)
-		(at 190.5 157.48 270)
+		(at 172.72 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7039,7 +7039,7 @@
 		)
 		(uuid "20ed4f08-4e92-4594-b0c9-b3ae197b9a97")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.5 163.5605 90)
+			(at 172.72 163.5605 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7073,7 +7073,7 @@
 	)
 	(global_label "G14"
 		(shape input)
-		(at 157.48 250.19 270)
+		(at 165.1 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7083,7 +7083,7 @@
 		)
 		(uuid "233234ac-0f36-49ed-ba79-00caf82092e8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 157.48 256.21 90)
+			(at 165.1 256.21 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7293,7 +7293,7 @@
 	)
 	(global_label "CD13"
 		(shape input)
-		(at 160.02 157.48 270)
+		(at 162.56 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7303,7 +7303,7 @@
 		)
 		(uuid "2e3a2ef8-3faf-429c-99b4-5060b51dade0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.02 164.77 90)
+			(at 162.56 164.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7513,7 +7513,7 @@
 	)
 	(global_label "CD6"
 		(shape input)
-		(at 185.42 157.48 270)
+		(at 177.8 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7523,7 +7523,7 @@
 		)
 		(uuid "35ca417a-e2f2-49bb-a8bf-8b7a24b5f4dc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 185.42 163.5605 90)
+			(at 177.8 163.5605 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7623,7 +7623,7 @@
 	)
 	(global_label "S16"
 		(shape input)
-		(at 152.4 207.01 270)
+		(at 170.18 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7633,7 +7633,7 @@
 		)
 		(uuid "3e9c1ecf-21f0-4c07-abce-13e7845fbc64")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 152.4 212.9695 90)
+			(at 170.18 212.9695 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7755,7 +7755,7 @@
 	)
 	(global_label "CD14"
 		(shape input)
-		(at 157.48 157.48 270)
+		(at 165.1 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7765,7 +7765,7 @@
 		)
 		(uuid "46217ed7-8346-4130-8b83-30b00a532dae")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 157.48 164.77 90)
+			(at 165.1 164.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7843,7 +7843,7 @@
 	)
 	(global_label "CD3"
 		(shape input)
-		(at 177.8 157.48 270)
+		(at 185.42 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7853,7 +7853,7 @@
 		)
 		(uuid "494e8252-3005-4a8c-a9c0-b97a9c73a189")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 177.8 163.5605 90)
+			(at 185.42 163.5605 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7931,7 +7931,7 @@
 	)
 	(global_label "G8"
 		(shape input)
-		(at 190.5 250.19 270)
+		(at 172.72 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7941,7 +7941,7 @@
 		)
 		(uuid "4db9bf6f-cc36-43d4-9201-76bdc5d3568c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.5 255.0005 90)
+			(at 172.72 255.0005 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8085,7 +8085,7 @@
 	)
 	(global_label "S8"
 		(shape input)
-		(at 190.5 207.01 270)
+		(at 172.72 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8095,7 +8095,7 @@
 		)
 		(uuid "51d8fc59-53b3-4347-957d-df9fbaffd491")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.5 211.76 90)
+			(at 172.72 211.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8129,7 +8129,7 @@
 	)
 	(global_label "S9"
 		(shape input)
-		(at 170.18 207.01 270)
+		(at 152.4 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8139,7 +8139,7 @@
 		)
 		(uuid "53b45ac4-c5e4-440a-85c9-f503e932c74d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 211.76 90)
+			(at 152.4 211.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8217,7 +8217,7 @@
 	)
 	(global_label "CD10"
 		(shape input)
-		(at 167.64 157.48 270)
+		(at 154.94 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8227,7 +8227,7 @@
 		)
 		(uuid "5cae92f3-80bd-483b-b3b8-f453d60d60bc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 167.64 164.77 90)
+			(at 154.94 164.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8305,7 +8305,7 @@
 	)
 	(global_label "CD5"
 		(shape input)
-		(at 182.88 157.48 270)
+		(at 180.34 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8315,7 +8315,7 @@
 		)
 		(uuid "5e88ce74-d84b-439a-9905-b3cda85f9faa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.88 163.5605 90)
+			(at 180.34 163.5605 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8327,7 +8327,7 @@
 	)
 	(global_label "G7"
 		(shape input)
-		(at 187.96 250.19 270)
+		(at 175.26 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8337,7 +8337,7 @@
 		)
 		(uuid "5f2c3476-689d-4bf7-a3ac-9b42c76cfdd4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 255.0005 90)
+			(at 175.26 255.0005 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8349,7 +8349,7 @@
 	)
 	(global_label "CD9"
 		(shape input)
-		(at 170.18 157.48 270)
+		(at 152.4 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8359,7 +8359,7 @@
 		)
 		(uuid "5f8282ac-0426-42cd-af4b-fbc62b422360")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 163.5605 90)
+			(at 152.4 163.5605 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8459,7 +8459,7 @@
 	)
 	(global_label "CD15"
 		(shape input)
-		(at 154.94 157.48 270)
+		(at 167.64 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8469,7 +8469,7 @@
 		)
 		(uuid "661f6183-7647-4cd9-aa68-c01fedf069d4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 154.94 164.77 90)
+			(at 167.64 164.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8701,7 +8701,7 @@
 	)
 	(global_label "CD12"
 		(shape input)
-		(at 162.56 157.48 270)
+		(at 160.02 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8711,7 +8711,7 @@
 		)
 		(uuid "6ecb98a2-fa27-4edd-b0ed-5ee0994424ba")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 164.77 90)
+			(at 160.02 164.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8943,7 +8943,7 @@
 	)
 	(global_label "G4"
 		(shape input)
-		(at 180.34 250.19 270)
+		(at 182.88 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8953,7 +8953,7 @@
 		)
 		(uuid "76a547a1-3a26-4acd-b149-2e460b65aa98")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.34 255.0005 90)
+			(at 182.88 255.0005 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9141,7 +9141,7 @@
 	)
 	(global_label "S4"
 		(shape input)
-		(at 180.34 207.01 270)
+		(at 182.88 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9151,7 +9151,7 @@
 		)
 		(uuid "82d6827b-d1c3-44c3-b1a1-9911e4c15669")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.34 211.76 90)
+			(at 182.88 211.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9207,7 +9207,7 @@
 	)
 	(global_label "G12"
 		(shape input)
-		(at 162.56 250.19 270)
+		(at 160.02 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9217,7 +9217,7 @@
 		)
 		(uuid "83bef7ab-ff66-496f-8b9b-15e1c4b17666")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 256.21 90)
+			(at 160.02 256.21 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9317,7 +9317,7 @@
 	)
 	(global_label "CD11"
 		(shape input)
-		(at 165.1 157.48 270)
+		(at 157.48 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9327,7 +9327,7 @@
 		)
 		(uuid "925a4cb3-363e-4c66-9a27-94ebaac2a587")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 165.1 164.77 90)
+			(at 157.48 164.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9361,7 +9361,7 @@
 	)
 	(global_label "G15"
 		(shape input)
-		(at 154.94 250.19 270)
+		(at 167.64 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9371,7 +9371,7 @@
 		)
 		(uuid "9366671c-8a77-4267-8f3b-1ec3e2ab8460")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 154.94 256.21 90)
+			(at 167.64 256.21 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9427,7 +9427,7 @@
 	)
 	(global_label "S15"
 		(shape input)
-		(at 154.94 207.01 270)
+		(at 167.64 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9437,7 +9437,7 @@
 		)
 		(uuid "9431fd96-8421-46b3-a963-7b43d8147f67")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 154.94 212.9695 90)
+			(at 167.64 212.9695 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9449,7 +9449,7 @@
 	)
 	(global_label "G2"
 		(shape input)
-		(at 175.26 250.19 270)
+		(at 187.96 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9459,7 +9459,7 @@
 		)
 		(uuid "94d8347a-475e-492a-be81-0c2e921f8da8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 175.26 255.0005 90)
+			(at 187.96 255.0005 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9713,7 +9713,7 @@
 	)
 	(global_label "G6"
 		(shape input)
-		(at 185.42 250.19 270)
+		(at 177.8 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9723,7 +9723,7 @@
 		)
 		(uuid "a277e120-19a2-4c3b-a51b-6807788426e6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 185.42 255.0005 90)
+			(at 177.8 255.0005 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9735,7 +9735,7 @@
 	)
 	(global_label "G3"
 		(shape input)
-		(at 177.8 250.19 270)
+		(at 185.42 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9745,7 +9745,7 @@
 		)
 		(uuid "a2b229d8-c6ad-47d5-92f1-8e654b8c76ca")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 177.8 255.0005 90)
+			(at 185.42 255.0005 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10175,7 +10175,7 @@
 	)
 	(global_label "S3"
 		(shape input)
-		(at 177.8 207.01 270)
+		(at 185.42 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10185,7 +10185,7 @@
 		)
 		(uuid "b4c8f594-0965-4b95-a581-dadef697bf11")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 177.8 211.76 90)
+			(at 185.42 211.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10197,7 +10197,7 @@
 	)
 	(global_label "S7"
 		(shape input)
-		(at 187.96 207.01 270)
+		(at 175.26 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10207,7 +10207,7 @@
 		)
 		(uuid "b8825d99-b6b5-4aa8-bc64-1daadcbefdd0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 211.76 90)
+			(at 175.26 211.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10263,7 +10263,7 @@
 	)
 	(global_label "S2"
 		(shape input)
-		(at 175.26 207.01 270)
+		(at 187.96 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10273,7 +10273,7 @@
 		)
 		(uuid "bd47af63-9c88-4fd3-ac85-25f791c17fd2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 175.26 211.76 90)
+			(at 187.96 211.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10285,7 +10285,7 @@
 	)
 	(global_label "CD2"
 		(shape input)
-		(at 175.26 157.48 270)
+		(at 187.96 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10295,7 +10295,7 @@
 		)
 		(uuid "be20370e-5b48-46d9-90cf-cf8d6b0e853d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 175.26 163.5605 90)
+			(at 187.96 163.5605 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10483,7 +10483,7 @@
 	)
 	(global_label "CD7"
 		(shape input)
-		(at 187.96 157.48 270)
+		(at 175.26 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10493,7 +10493,7 @@
 		)
 		(uuid "c4346dc2-a130-497f-b4b4-b930316f032b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 163.5605 90)
+			(at 175.26 163.5605 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10527,7 +10527,7 @@
 	)
 	(global_label "G9"
 		(shape input)
-		(at 170.18 250.19 270)
+		(at 152.4 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10537,7 +10537,7 @@
 		)
 		(uuid "cbbaaae5-ef51-4c1f-8f64-7e9ca5b8fe6c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 255.0005 90)
+			(at 152.4 255.0005 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10549,7 +10549,7 @@
 	)
 	(global_label "S6"
 		(shape input)
-		(at 185.42 207.01 270)
+		(at 177.8 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10559,7 +10559,7 @@
 		)
 		(uuid "ce5e02bd-ada1-4f23-8be3-ab27a93a4e73")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 185.42 211.76 90)
+			(at 177.8 211.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10681,7 +10681,7 @@
 	)
 	(global_label "S14"
 		(shape input)
-		(at 157.48 207.01 270)
+		(at 165.1 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10691,7 +10691,7 @@
 		)
 		(uuid "d4d25fe4-58e5-48e7-b24e-2e54d5100934")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 157.48 212.9695 90)
+			(at 165.1 212.9695 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10857,7 +10857,7 @@
 	)
 	(global_label "CD4"
 		(shape input)
-		(at 180.34 157.48 270)
+		(at 182.88 157.48 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10867,7 +10867,7 @@
 		)
 		(uuid "d911a2fc-5c09-43e6-a4fd-031c50f5e6ba")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.34 163.5605 90)
+			(at 182.88 163.5605 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10923,7 +10923,7 @@
 	)
 	(global_label "G10"
 		(shape input)
-		(at 167.64 250.19 270)
+		(at 154.94 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10933,7 +10933,7 @@
 		)
 		(uuid "dbc7df24-2460-457d-bdec-f5d36bd06f0b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 167.64 256.21 90)
+			(at 154.94 256.21 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10967,7 +10967,7 @@
 	)
 	(global_label "G11"
 		(shape input)
-		(at 165.1 250.19 270)
+		(at 157.48 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10977,7 +10977,7 @@
 		)
 		(uuid "ddb974cf-6c2b-43f6-afb4-397c0d0ab5a8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 165.1 256.21 90)
+			(at 157.48 256.21 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11077,7 +11077,7 @@
 	)
 	(global_label "G16"
 		(shape input)
-		(at 152.4 250.19 270)
+		(at 170.18 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11087,7 +11087,7 @@
 		)
 		(uuid "e3993c50-08bb-431e-983b-65b61baae1a7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 152.4 256.21 90)
+			(at 170.18 256.21 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11099,7 +11099,7 @@
 	)
 	(global_label "S10"
 		(shape input)
-		(at 167.64 207.01 270)
+		(at 154.94 207.01 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11109,7 +11109,7 @@
 		)
 		(uuid "e68959ab-3faa-4837-83b7-8c6c939fcd18")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 167.64 212.9695 90)
+			(at 154.94 212.9695 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11209,7 +11209,7 @@
 	)
 	(global_label "G5"
 		(shape input)
-		(at 182.88 250.19 270)
+		(at 180.34 250.19 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11219,7 +11219,7 @@
 		)
 		(uuid "ebab1064-49f5-4f33-8c56-6a33a1fe88c2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.88 255.0005 90)
+			(at 180.34 255.0005 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13214,152 +13214,6 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:CD74HC4067M")
-		(at 172.72 144.78 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1702b029-dbc7-4481-9558-7f4591ec6165")
-		(property "Reference" "U10"
-			(at 199.39 146.9741 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CD74HC4067M"
-			(at 196.85 146.9741 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
-			(at 147.32 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd74hc4067.pdf"
-			(at 194.31 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24"
-			(at 172.72 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C496123"
-			(at 172.72 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "18"
-			(uuid "686c43b5-c7c3-4796-a1e0-e2c6405dc88e")
-		)
-		(pin "23"
-			(uuid "533de634-7fe8-492a-9fa3-f4fdcc121491")
-		)
-		(pin "2"
-			(uuid "8177f536-a494-451a-a211-068e445f7aae")
-		)
-		(pin "19"
-			(uuid "b2fccbb9-c10a-4abb-aea6-f811d7a618f8")
-		)
-		(pin "21"
-			(uuid "ddfe9c09-85d3-4a15-b908-79a75c452094")
-		)
-		(pin "20"
-			(uuid "89598db7-8b0a-4384-9262-ecbbe28a8a78")
-		)
-		(pin "16"
-			(uuid "e2f1b2b1-23d3-4e25-a8ad-460dad413ea5")
-		)
-		(pin "17"
-			(uuid "b73ba990-731d-444e-a9a8-261aa2679fac")
-		)
-		(pin "8"
-			(uuid "771815bd-ed1f-4985-a891-f4fddaa3fe19")
-		)
-		(pin "1"
-			(uuid "f8807fb9-e4d1-423c-a58c-6dd8182de5cd")
-		)
-		(pin "7"
-			(uuid "4a65e9a7-99b8-4b51-b5b0-33d03974f015")
-		)
-		(pin "6"
-			(uuid "cf52fcdb-a31a-4281-add0-755c57f9e190")
-		)
-		(pin "15"
-			(uuid "d372700f-4664-4111-8224-32f410dbed2c")
-		)
-		(pin "14"
-			(uuid "b97a24ad-2dd7-44c7-801d-ddde5ebc6c14")
-		)
-		(pin "13"
-			(uuid "076be38b-0d4d-4697-b661-e1397067cf31")
-		)
-		(pin "24"
-			(uuid "dc8f1f90-6ac3-4df1-a995-afcd1fcd5791")
-		)
-		(pin "4"
-			(uuid "643c2581-13a0-4615-9ab6-148741254d25")
-		)
-		(pin "5"
-			(uuid "a3dc26d4-2105-42d3-9a5e-198e858fe46b")
-		)
-		(pin "10"
-			(uuid "d51b7ec2-112a-46ed-82ea-544bfe2c3f8a")
-		)
-		(pin "9"
-			(uuid "ea78a18d-77e0-4038-971d-44488ababacb")
-		)
-		(pin "12"
-			(uuid "29b7e95a-16c6-4fe3-bd49-5363b65cbb98")
-		)
-		(pin "11"
-			(uuid "e27a38ab-bb44-4c5c-8f6e-aa70e3f39ddf")
-		)
-		(pin "3"
-			(uuid "adf84608-5eee-49ea-a190-1a0b4e054c1e")
-		)
-		(pin "22"
-			(uuid "32c3e820-a846-4d2c-9748-635b136145fb")
-		)
-		(instances
-			(project "Sensors"
-				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "U10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 415.29 179.07 180)
 		(unit 1)
@@ -13588,6 +13442,141 @@
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
 					(reference "R47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "74xx:CD74HC4067SM")
+		(at 172.72 144.78 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1f463a5b-219a-4318-9299-0f5bc29e04be")
+		(property "Reference" "U3"
+			(at 203.2 138.3598 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CD74HC4067SM"
+			(at 203.2 140.8998 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SSOP-24_5.3x8.2mm_P0.65mm"
+			(at 147.32 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd74hc4067.pdf"
+			(at 194.31 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SSOP-24"
+			(at 172.72 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "22"
+			(uuid "864bbdb1-e426-4326-b505-dfc143cb88a2")
+		)
+		(pin "7"
+			(uuid "4ba96b15-a7f0-490c-9b2d-3284f80c7247")
+		)
+		(pin "15"
+			(uuid "75afee5b-bc6d-4a6a-be2a-392a49834fb8")
+		)
+		(pin "19"
+			(uuid "8f750710-2f11-4df2-859e-46cbc97286b0")
+		)
+		(pin "13"
+			(uuid "6ce93b33-081a-4468-9f04-545ce5537317")
+		)
+		(pin "21"
+			(uuid "e5eb2f9c-ee4e-45f3-8aaa-13f6b009f93a")
+		)
+		(pin "18"
+			(uuid "d009b522-2954-4c12-9615-2537a1fea05f")
+		)
+		(pin "20"
+			(uuid "57efe24a-d5db-4ee3-8be9-4d05e0ef6eb6")
+		)
+		(pin "8"
+			(uuid "41236162-d907-460d-9fd9-a05c8ea71c3c")
+		)
+		(pin "14"
+			(uuid "6e910902-d936-49da-a603-d0b053c0dc77")
+		)
+		(pin "24"
+			(uuid "10ae2710-cbb4-482b-9db0-8a1abf7be37d")
+		)
+		(pin "2"
+			(uuid "a2d7b510-96d9-4ec4-b9d3-3b32ccab7350")
+		)
+		(pin "3"
+			(uuid "4cc12092-9161-4238-b2a9-f2161fba1d57")
+		)
+		(pin "11"
+			(uuid "341721b0-7792-4868-a378-ee26e2b6feb2")
+		)
+		(pin "10"
+			(uuid "a6e25e53-79ff-4f10-8e89-71b924184df3")
+		)
+		(pin "1"
+			(uuid "e0758045-45a1-4173-91e2-d086328305a8")
+		)
+		(pin "16"
+			(uuid "2f46f496-3459-45f4-ab59-dbf2b01dcc11")
+		)
+		(pin "6"
+			(uuid "f09d5ce5-0a9a-4b55-a7dd-a1ae75b3d879")
+		)
+		(pin "17"
+			(uuid "297f4f9b-f9af-4e13-9b4e-aab828d31564")
+		)
+		(pin "12"
+			(uuid "c181daf8-de28-4821-8a5c-df87ab5a3879")
+		)
+		(pin "23"
+			(uuid "8dd8312b-a752-40df-aed2-f175403a3628")
+		)
+		(pin "5"
+			(uuid "b4be3ef3-03eb-4685-9474-d1a69c87955d")
+		)
+		(pin "9"
+			(uuid "c0897f9a-fc55-4c54-9876-41255d181bab")
+		)
+		(pin "4"
+			(uuid "c1ec0b93-cb12-4325-86c4-8341da60e4ee")
+		)
+		(instances
+			(project ""
+				(path "/46346c04-8bed-48b4-837b-9342dd403232"
+					(reference "U3")
 					(unit 1)
 				)
 			)
@@ -14246,35 +14235,33 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:CD74HC4067M")
-		(at 172.72 237.49 270)
+		(lib_id "74xx:CD74HC4067SM")
+		(at 172.72 194.31 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "30754d0c-00b7-4a4f-916c-e5a5c1d8e1d3")
-		(property "Reference" "U14"
-			(at 199.39 239.6841 0)
+		(uuid "2f9c2ea7-682b-4be1-bd9b-58ef4d320d93")
+		(property "Reference" "U4"
+			(at 203.2 187.8898 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "CD74HC4067M"
-			(at 196.85 239.6841 0)
+		(property "Value" "CD74HC4067SM"
+			(at 203.2 190.4298 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
-			(at 147.32 260.35 0)
+		(property "Footprint" "Package_SO:SSOP-24_5.3x8.2mm_P0.65mm"
+			(at 147.32 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14284,7 +14271,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd74hc4067.pdf"
-			(at 194.31 228.6 0)
+			(at 194.31 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14292,100 +14279,91 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24"
-			(at 172.72 237.49 0)
+		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SSOP-24"
+			(at 172.72 194.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(property "LCSC_PART_NUMBER" "C496123"
-			(at 172.72 237.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "18"
-			(uuid "9581001d-8663-402c-8f60-e9e3a91ee5c9")
-		)
-		(pin "23"
-			(uuid "77dc5505-8058-4db0-9743-e1978cdfe5cd")
-		)
-		(pin "2"
-			(uuid "c67bb9fa-d20f-4590-b76e-eb70a02a24a0")
-		)
-		(pin "19"
-			(uuid "289615bc-865f-4b76-a769-9b41578510dd")
-		)
-		(pin "21"
-			(uuid "ed8e07c1-a5d2-4eeb-b85b-5a09c876a107")
-		)
-		(pin "20"
-			(uuid "08b2a8ca-adfe-46c1-8cee-f76de5da120f")
-		)
-		(pin "16"
-			(uuid "1d860aa1-4b41-418f-869c-0387eca49118")
-		)
-		(pin "17"
-			(uuid "0d746f3c-7b02-41cd-afd9-20325c9ff334")
-		)
-		(pin "8"
-			(uuid "76c09520-ea07-4d08-a8c8-a35e0ed71375")
-		)
-		(pin "1"
-			(uuid "12cc7fdf-2034-4977-8544-14748890a929")
-		)
-		(pin "7"
-			(uuid "5c8c7389-526c-42dd-8387-1d21624e958e")
-		)
-		(pin "6"
-			(uuid "6219d2e4-8239-4478-a8af-cbd7adcfd4d3")
-		)
-		(pin "15"
-			(uuid "5ee3048c-2d9e-46af-8b1c-80756eb8fd5d")
-		)
-		(pin "14"
-			(uuid "bb70cf7d-7a96-4074-b012-0e4a0c924ce8")
-		)
-		(pin "13"
-			(uuid "8d6a2be8-b036-4758-939e-904463f3b91d")
-		)
-		(pin "24"
-			(uuid "866fd287-382a-41cc-9fa4-b3505d9722cb")
-		)
-		(pin "4"
-			(uuid "49d772d5-da2e-4259-98cf-6c79b5cba9bf")
-		)
-		(pin "5"
-			(uuid "1ec2d6f3-4ede-4874-be86-dbc7b89f697c")
-		)
-		(pin "10"
-			(uuid "9f05573b-eab2-4003-b449-c8d15b7f6f7f")
-		)
-		(pin "9"
-			(uuid "11779389-8551-4e1e-81c6-0cdf8613659b")
-		)
-		(pin "12"
-			(uuid "379ae745-aba8-4b02-a766-1982c64c5437")
-		)
-		(pin "11"
-			(uuid "959f0947-2820-4b1b-8d26-85ae80097855")
-		)
-		(pin "3"
-			(uuid "624e1753-1436-4864-bd90-715758ddb5a9")
 		)
 		(pin "22"
-			(uuid "62597f2a-823c-4eec-af90-22eb10e4c15a")
+			(uuid "ce53f802-c9c0-448a-83d1-2dfa4d4fccba")
+		)
+		(pin "7"
+			(uuid "e1aadc2d-26a4-4a2c-bb75-2a593378a917")
+		)
+		(pin "15"
+			(uuid "27a437a6-4066-4c31-8f73-1026ddf07a2d")
+		)
+		(pin "19"
+			(uuid "bc3203c2-7b4f-4d82-af04-b8643749edf3")
+		)
+		(pin "13"
+			(uuid "04c154c6-38ae-47d1-8a7b-6ff2347abc71")
+		)
+		(pin "21"
+			(uuid "dc16cf26-6d4f-4e99-9629-8cb1d64a6534")
+		)
+		(pin "18"
+			(uuid "8fa830df-d916-4322-a726-420204841a15")
+		)
+		(pin "20"
+			(uuid "fddd0901-14f0-43c9-bcbc-de2edb321585")
+		)
+		(pin "8"
+			(uuid "f9db49c3-0b77-4865-8e25-36df33acc357")
+		)
+		(pin "14"
+			(uuid "c371ffe3-9bdb-46f5-a5ff-38e1521f4bdf")
+		)
+		(pin "24"
+			(uuid "bc557691-3b25-41b1-a5c2-3f9a84fd1be0")
+		)
+		(pin "2"
+			(uuid "5dc62369-489b-42c5-9b11-f77756fb0a7f")
+		)
+		(pin "3"
+			(uuid "0b5b2527-8e6d-4c34-97c0-8acdca036293")
+		)
+		(pin "11"
+			(uuid "305ba55e-490a-4578-a561-5ed9c751a888")
+		)
+		(pin "10"
+			(uuid "9b7a4a1a-c6f6-49f0-a6e0-c7c3e5dff826")
+		)
+		(pin "1"
+			(uuid "5c301513-4427-4ba5-abcc-3760d9e0f480")
+		)
+		(pin "16"
+			(uuid "12730cc4-918d-4a61-adaa-a11045a33ac4")
+		)
+		(pin "6"
+			(uuid "2b6d317c-a6a6-460e-aae7-20d7a3ee84d2")
+		)
+		(pin "17"
+			(uuid "d7169fd2-b7e8-4180-8be3-a75797897c6c")
+		)
+		(pin "12"
+			(uuid "eb92b14a-7358-4dad-8ccd-7362a24fcca9")
+		)
+		(pin "23"
+			(uuid "ffe53f53-eb2d-4f8e-bb09-4434bf8eacf6")
+		)
+		(pin "5"
+			(uuid "4a344d98-cfde-48ab-9f0b-b54d58e2893e")
+		)
+		(pin "9"
+			(uuid "c743a069-45a9-4488-97d0-6b793ae813a9")
+		)
+		(pin "4"
+			(uuid "9d4befc7-6304-4d14-a565-f27a308f27c7")
 		)
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "U14")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -20844,152 +20822,6 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:CD74HC4067M")
-		(at 172.72 194.31 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b44d7e1b-ed5a-4872-944e-8b07087d0063")
-		(property "Reference" "U13"
-			(at 199.39 196.5041 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CD74HC4067M"
-			(at 196.85 196.5041 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
-			(at 147.32 217.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd74hc4067.pdf"
-			(at 194.31 185.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24"
-			(at 172.72 194.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C496123"
-			(at 172.72 194.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "18"
-			(uuid "b36a0d55-2345-45e8-86a4-41b4ed0cd191")
-		)
-		(pin "23"
-			(uuid "d3625a09-1648-49de-a7b2-76b45a03bdc1")
-		)
-		(pin "2"
-			(uuid "c19d5bc6-bbf0-4c0c-a723-3a53879b4e81")
-		)
-		(pin "19"
-			(uuid "c7ee686e-7293-49db-8772-425c4702c4bf")
-		)
-		(pin "21"
-			(uuid "d588e672-9a93-4d75-a3e5-5286a83f656d")
-		)
-		(pin "20"
-			(uuid "cb940978-54e8-4d93-a3c3-b188a571c4f8")
-		)
-		(pin "16"
-			(uuid "3b658dd2-bbbd-4ccd-9043-601302fd3f55")
-		)
-		(pin "17"
-			(uuid "b59e67e5-ebcf-4b63-b3f6-2836785b81a2")
-		)
-		(pin "8"
-			(uuid "a0f1dfe7-2497-4592-a013-5a0e8e908d35")
-		)
-		(pin "1"
-			(uuid "2d06748a-a9f9-46f8-9835-fcdb5e8c568b")
-		)
-		(pin "7"
-			(uuid "c9a7d815-5624-4346-bae5-46d4304c8b81")
-		)
-		(pin "6"
-			(uuid "2a9029eb-e832-45a5-bc8d-8d2b33082d18")
-		)
-		(pin "15"
-			(uuid "f9ee56ec-3d0f-43f7-89c1-e8819a6ccb7c")
-		)
-		(pin "14"
-			(uuid "e2f74887-1915-4384-957a-fee1f963316f")
-		)
-		(pin "13"
-			(uuid "10145c31-429b-481b-bc0c-702c3b6ba62a")
-		)
-		(pin "24"
-			(uuid "7ae303c3-1be5-4933-8867-91811e190547")
-		)
-		(pin "4"
-			(uuid "a8573d0f-d924-412c-8ebd-174a0c1c4dc1")
-		)
-		(pin "5"
-			(uuid "9a385a47-93b7-4eaa-884b-fee14c072a2d")
-		)
-		(pin "10"
-			(uuid "59ee3901-ed0f-4d7a-a619-719c99922826")
-		)
-		(pin "9"
-			(uuid "60c325ea-3ce1-4d60-9eb8-743e549a29fe")
-		)
-		(pin "12"
-			(uuid "66365ddf-0c7e-4ecc-9c3c-5adfcd62eac7")
-		)
-		(pin "11"
-			(uuid "f2ad6b70-dbf5-43f6-aeb9-888984b223d6")
-		)
-		(pin "3"
-			(uuid "311cf138-bb07-415b-a968-5ba158173087")
-		)
-		(pin "22"
-			(uuid "3b32bcb4-7559-4cb2-bd15-4c8dc62a6134")
-		)
-		(instances
-			(project "Sensors"
-				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "U13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Diode:BAS40-04")
 		(at 237.49 152.4 90)
 		(unit 1)
@@ -22593,6 +22425,141 @@
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
 					(reference "D15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "74xx:CD74HC4067SM")
+		(at 172.72 237.49 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e98b4be4-5d61-42e8-afdc-064674201d24")
+		(property "Reference" "U5"
+			(at 203.2 231.0698 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CD74HC4067SM"
+			(at 203.2 233.6098 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SSOP-24_5.3x8.2mm_P0.65mm"
+			(at 147.32 264.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd74hc4067.pdf"
+			(at 194.31 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SSOP-24"
+			(at 172.72 237.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "22"
+			(uuid "4c5c05c8-a9c4-4df0-9ef2-40a3c0200c70")
+		)
+		(pin "7"
+			(uuid "01637707-b714-4efc-a78f-293949e7cb45")
+		)
+		(pin "15"
+			(uuid "b69d7c85-430b-4bbc-9506-8ef1f6499944")
+		)
+		(pin "19"
+			(uuid "5b388dbb-6645-4993-9add-fca7e3ed802c")
+		)
+		(pin "13"
+			(uuid "747f62d4-d9a2-48fb-8087-1a137f4d82fa")
+		)
+		(pin "21"
+			(uuid "bb0cf1d6-9fbe-4e47-848f-cae43acaba54")
+		)
+		(pin "18"
+			(uuid "8a81c8ba-98ef-447a-a3fc-14046fe98d1f")
+		)
+		(pin "20"
+			(uuid "7f2a7cc1-925e-41d8-a12a-d85e15db6a61")
+		)
+		(pin "8"
+			(uuid "bbc15ded-4af9-4f54-89fd-b7abd71b676e")
+		)
+		(pin "14"
+			(uuid "18688fb6-e939-45a8-a12a-d6ef9bf9805f")
+		)
+		(pin "24"
+			(uuid "93b85fc2-cd0d-449e-a352-15eaa4c611ab")
+		)
+		(pin "2"
+			(uuid "093446f3-5826-4916-9ef6-9373370484c2")
+		)
+		(pin "3"
+			(uuid "677032b2-281f-4409-b931-967ed141a307")
+		)
+		(pin "11"
+			(uuid "5e82bf24-0d99-4a85-bcff-f34e8a88b183")
+		)
+		(pin "10"
+			(uuid "028f48f1-cebb-4b3c-89b8-2767237bf16f")
+		)
+		(pin "1"
+			(uuid "69db58d7-3a6f-467a-9fe4-39742038cce2")
+		)
+		(pin "16"
+			(uuid "b51f03e1-7fa4-467a-8312-45df3002e494")
+		)
+		(pin "6"
+			(uuid "2ff85e44-a19e-408b-9439-591ea01f0e3b")
+		)
+		(pin "17"
+			(uuid "cec6c215-ff72-442d-9c53-aca264b16a19")
+		)
+		(pin "12"
+			(uuid "3d469615-6a21-4447-8102-d21c86be76a4")
+		)
+		(pin "23"
+			(uuid "61827fc8-dd1f-42fd-9310-67cb6e163574")
+		)
+		(pin "5"
+			(uuid "36ebc5b6-3315-4f67-b239-958afd4b6d62")
+		)
+		(pin "9"
+			(uuid "5e68affa-d24c-46ed-a247-7a9db9c04506")
+		)
+		(pin "4"
+			(uuid "b2a16eb4-d7e2-4669-b185-46bfcfc95620")
+		)
+		(instances
+			(project "Sensors"
+				(path "/46346c04-8bed-48b4-837b-9342dd403232"
+					(reference "U5")
 					(unit 1)
 				)
 			)
