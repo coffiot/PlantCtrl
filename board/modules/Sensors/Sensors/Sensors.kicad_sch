@@ -9975,28 +9975,6 @@
 			)
 		)
 	)
-	(global_label "Signal"
-		(shape input)
-		(at 162.56 48.26 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8cbd0f83-bc5d-4ff8-a591-b9437f064adb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 171.4717 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "GND"
 		(shape input)
 		(at 339.09 236.22 180)
@@ -10807,6 +10785,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "SIGNAL"
+		(shape input)
+		(at 162.56 48.26 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b1532f0a-c506-4cac-8157-b05788d32621")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 172.0767 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -12449,7 +12449,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "003cf768-429d-45c1-9f47-9536588dda8d")
-		(property "Reference" "S_P_3"
+		(property "Reference" "S_P_2"
 			(at 321.31 146.558 90)
 			(effects
 				(font
@@ -12504,7 +12504,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "S_P_3")
+					(reference "S_P_2")
 					(unit 1)
 				)
 			)
@@ -12520,7 +12520,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "01acd456-e8b6-4e93-a03a-b6b3c15e8b99")
-		(property "Reference" "R119"
+		(property "Reference" "R36"
 			(at 485.14 252.7299 0)
 			(effects
 				(font
@@ -12583,7 +12583,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R119")
+					(reference "R36")
 					(unit 1)
 				)
 			)
@@ -12599,7 +12599,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "040b08db-6d2f-4981-b075-ad629402bd76")
-		(property "Reference" "D29"
+		(property "Reference" "D19"
 			(at 232.41 227.965 90)
 			(effects
 				(font
@@ -12666,7 +12666,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D29")
+					(reference "D19")
 					(unit 1)
 				)
 			)
@@ -12682,7 +12682,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "042f553e-2a77-4a91-a0c4-2db1c75c7969")
-		(property "Reference" "R113"
+		(property "Reference" "R33"
 			(at 384.81 252.7299 0)
 			(effects
 				(font
@@ -12745,7 +12745,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R113")
+					(reference "R33")
 					(unit 1)
 				)
 			)
@@ -12916,7 +12916,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "07dde859-cb8d-416e-9f06-398f64e59427")
-		(property "Reference" "R52"
+		(property "Reference" "R37"
 			(at 107.442 183.134 0)
 			(effects
 				(font
@@ -12979,7 +12979,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R52")
+					(reference "R37")
 					(unit 1)
 				)
 			)
@@ -12995,7 +12995,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0894f961-5199-417f-8e8b-e14532e16791")
-		(property "Reference" "D1"
+		(property "Reference" "D3"
 			(at 267.97 154.305 90)
 			(effects
 				(font
@@ -13062,7 +13062,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D1")
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -13078,7 +13078,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0b5f1d56-e13c-4dcb-89db-27829df74308")
-		(property "Reference" "R102"
+		(property "Reference" "R21"
 			(at 308.61 242.57 90)
 			(effects
 				(font
@@ -13139,7 +13139,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R102")
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -13155,7 +13155,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0d6448f8-81b5-43e3-b7eb-e0be82363e60")
-		(property "Reference" "Q17"
+		(property "Reference" "Q4"
 			(at 323.85 173.9899 0)
 			(effects
 				(font
@@ -13248,7 +13248,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q17")
+					(reference "Q4")
 					(unit 1)
 				)
 			)
@@ -13264,7 +13264,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0ddcacfc-a2b3-404c-ba8b-8a2545a4427a")
-		(property "Reference" "D14"
+		(property "Reference" "D8"
 			(at 302.26 154.305 90)
 			(effects
 				(font
@@ -13331,7 +13331,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D14")
+					(reference "D8")
 					(unit 1)
 				)
 			)
@@ -13495,7 +13495,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0ee7730f-9643-4fb8-9a59-612a77bd80b6")
-		(property "Reference" "R6"
+		(property "Reference" "R3"
 			(at 238.76 166.37 90)
 			(effects
 				(font
@@ -13556,7 +13556,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R6")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -13649,7 +13649,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "1360ea8e-5ecb-4c6d-b98b-c4259157527d")
-		(property "Reference" "C18"
+		(property "Reference" "C1"
 			(at 103.251 227.4316 0)
 			(effects
 				(font
@@ -13712,7 +13712,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "C18")
+					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -13727,7 +13727,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "14d54f3d-3e1b-4125-a095-382be7548cce")
-		(property "Reference" "CTimer11"
+		(property "Reference" "CTimer12"
 			(at 318.262 232.918 0)
 			(effects
 				(font
@@ -13790,7 +13790,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "CTimer11")
+					(reference "CTimer12")
 					(unit 1)
 				)
 			)
@@ -13806,7 +13806,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1598efd3-ac94-4b04-9657-3b75b5714057")
-		(property "Reference" "D16"
+		(property "Reference" "D5"
 			(at 336.55 154.305 90)
 			(effects
 				(font
@@ -13873,7 +13873,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D16")
+					(reference "D5")
 					(unit 1)
 				)
 			)
@@ -13960,7 +13960,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1689f54b-67ee-4d2e-9b7c-9bb13744be91")
-		(property "Reference" "R116"
+		(property "Reference" "R34"
 			(at 443.23 242.57 90)
 			(effects
 				(font
@@ -14021,7 +14021,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R116")
+					(reference "R34")
 					(unit 1)
 				)
 			)
@@ -14037,7 +14037,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1a2b74fd-0ee1-43d2-8c33-91ea69d2e2d2")
-		(property "Reference" "R92"
+		(property "Reference" "R10"
 			(at 417.83 177.7999 0)
 			(effects
 				(font
@@ -14100,7 +14100,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R92")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -14116,7 +14116,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1ada19e2-8d91-43db-972d-17f3fe7098a3")
-		(property "Reference" "R112"
+		(property "Reference" "R28"
 			(at 377.19 242.57 90)
 			(effects
 				(font
@@ -14177,7 +14177,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R112")
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -14192,7 +14192,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "1c506815-a563-4659-bd2b-25ac231c463f")
-		(property "Reference" "R47"
+		(property "Reference" "R31"
 			(at 104.902 183.134 0)
 			(effects
 				(font
@@ -14255,7 +14255,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R47")
+					(reference "R31")
 					(unit 1)
 				)
 			)
@@ -14271,7 +14271,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1f463a5b-219a-4318-9299-0f5bc29e04be")
-		(property "Reference" "U3"
+		(property "Reference" "U2"
 			(at 203.2 138.3598 90)
 			(effects
 				(font
@@ -14390,7 +14390,7 @@
 		(instances
 			(project ""
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "U3")
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -14483,7 +14483,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "20c1d2b7-075b-4b58-b860-5840237dd31c")
-		(property "Reference" "CTimer1"
+		(property "Reference" "CTimer2"
 			(at 248.412 156.718 0)
 			(effects
 				(font
@@ -14546,7 +14546,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "CTimer1")
+					(reference "CTimer2")
 					(unit 1)
 				)
 			)
@@ -14561,7 +14561,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "25688073-9651-41ad-a2f5-06a3c6c42a22")
-		(property "Reference" "CTimer7"
+		(property "Reference" "CTimer6"
 			(at 452.882 157.988 0)
 			(effects
 				(font
@@ -14624,7 +14624,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "CTimer7")
+					(reference "CTimer6")
 					(unit 1)
 				)
 			)
@@ -14639,7 +14639,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "259a9ea1-51b5-4996-afc6-3a5d2a7eae89")
-		(property "Reference" "SD5"
+		(property "Reference" "SD7"
 			(at 380.238 167.894 0)
 			(effects
 				(font
@@ -14700,7 +14700,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "SD5")
+					(reference "SD7")
 					(unit 1)
 				)
 			)
@@ -14716,7 +14716,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "28ae76f7-c540-4b92-ae9f-9b14cf91e1d6")
-		(property "Reference" "R85"
+		(property "Reference" "R5"
 			(at 308.61 168.91 90)
 			(effects
 				(font
@@ -14777,7 +14777,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R85")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -14793,7 +14793,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2941edaa-24de-44b5-8356-f58203a0ff21")
-		(property "Reference" "R101"
+		(property "Reference" "R23"
 			(at 281.94 252.7299 0)
 			(effects
 				(font
@@ -14856,7 +14856,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R101")
+					(reference "R23")
 					(unit 1)
 				)
 			)
@@ -14872,7 +14872,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "29ad6b46-4295-4b2f-a0f5-2db485ebaa8d")
-		(property "Reference" "R114"
+		(property "Reference" "R32"
 			(at 410.21 242.57 90)
 			(effects
 				(font
@@ -14933,7 +14933,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R114")
+					(reference "R32")
 					(unit 1)
 				)
 			)
@@ -14949,7 +14949,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2a862408-2b2e-497f-94c9-0b9ed5a370f5")
-		(property "Reference" "Q25"
+		(property "Reference" "Q11"
 			(at 323.85 247.6499 0)
 			(effects
 				(font
@@ -15042,7 +15042,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q25")
+					(reference "Q11")
 					(unit 1)
 				)
 			)
@@ -15057,7 +15057,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2d0b3f63-5d08-467e-8184-40debe04512f")
-		(property "Reference" "C1"
+		(property "Reference" "C5"
 			(at 107.315 41.91 0)
 			(effects
 				(font
@@ -15120,7 +15120,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "C1")
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -15136,7 +15136,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2f9c2ea7-682b-4be1-bd9b-58ef4d320d93")
-		(property "Reference" "U4"
+		(property "Reference" "U3"
 			(at 203.2 187.8898 90)
 			(effects
 				(font
@@ -15255,7 +15255,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "U4")
+					(reference "U3")
 					(unit 1)
 				)
 			)
@@ -15270,7 +15270,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "33cb28c7-38ad-4dd6-8f86-0d176a33db10")
-		(property "Reference" "CTimer10"
+		(property "Reference" "CTimer9"
 			(at 283.972 232.918 0)
 			(effects
 				(font
@@ -15333,7 +15333,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "CTimer10")
+					(reference "CTimer9")
 					(unit 1)
 				)
 			)
@@ -15349,7 +15349,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "379cdf12-9f9d-4247-8d67-dbaa7b1edf82")
-		(property "Reference" "S_P_2"
+		(property "Reference" "S_P_3"
 			(at 287.02 146.812 90)
 			(effects
 				(font
@@ -15404,7 +15404,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "S_P_2")
+					(reference "S_P_3")
 					(unit 1)
 				)
 			)
@@ -15420,7 +15420,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "37f6f60a-961b-407d-93bc-294065458b34")
-		(property "Reference" "R84"
+		(property "Reference" "R6"
 			(at 281.94 177.7999 0)
 			(effects
 				(font
@@ -15483,7 +15483,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R84")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -15498,7 +15498,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "38ddd4b3-ab82-4cf2-9ba9-1bbde465d66e")
-		(property "Reference" "SD1"
+		(property "Reference" "SD2"
 			(at 241.808 166.624 0)
 			(effects
 				(font
@@ -15559,7 +15559,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "SD1")
+					(reference "SD2")
 					(unit 1)
 				)
 			)
@@ -15645,7 +15645,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3ce1211d-1172-4096-b24a-4f2acca83b86")
-		(property "Reference" "CTimer6"
+		(property "Reference" "CTimer7"
 			(at 419.862 157.988 0)
 			(effects
 				(font
@@ -15708,7 +15708,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "CTimer6")
+					(reference "CTimer7")
 					(unit 1)
 				)
 			)
@@ -15724,7 +15724,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3de5bc34-66e7-4d32-9580-841270633dcf")
-		(property "Reference" "Q26"
+		(property "Reference" "Q12"
 			(at 358.14 247.6499 0)
 			(effects
 				(font
@@ -15817,7 +15817,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q26")
+					(reference "Q12")
 					(unit 1)
 				)
 			)
@@ -15833,7 +15833,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4409a619-a6ca-4a57-b6e6-49f24c52eb05")
-		(property "Reference" "R93"
+		(property "Reference" "R17"
 			(at 443.23 167.64 90)
 			(effects
 				(font
@@ -15894,7 +15894,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R93")
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -15986,7 +15986,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4861e8b9-9891-4182-94c2-c1cefc0127e5")
-		(property "Reference" "D42"
+		(property "Reference" "D24"
 			(at 336.55 229.235 90)
 			(effects
 				(font
@@ -16053,7 +16053,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D42")
+					(reference "D24")
 					(unit 1)
 				)
 			)
@@ -16069,7 +16069,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4a59d2a5-14bc-4fe8-8e79-0e6816946a71")
-		(property "Reference" "R104"
+		(property "Reference" "R24"
 			(at 342.9 242.57 90)
 			(effects
 				(font
@@ -16130,7 +16130,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R104")
+					(reference "R24")
 					(unit 1)
 				)
 			)
@@ -16224,7 +16224,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4e62b8ef-33f8-4e29-9bbd-2d163b375eb4")
-		(property "Reference" "U2"
+		(property "Reference" "U1"
 			(at 124.46 222.8597 90)
 			(effects
 				(font
@@ -16303,7 +16303,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "U2")
+					(reference "U1")
 					(unit 1)
 				)
 			)
@@ -16319,7 +16319,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "4e8494c4-b893-44d6-b2e2-cd2bc9dfe367")
-		(property "Reference" "S_P_6"
+		(property "Reference" "S_P_7"
 			(at 422.91 146.812 90)
 			(effects
 				(font
@@ -16374,7 +16374,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "S_P_6")
+					(reference "S_P_7")
 					(unit 1)
 				)
 			)
@@ -16461,7 +16461,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4faca6b6-4645-41a9-b4d5-ed458bd6cea8")
-		(property "Reference" "D20"
+		(property "Reference" "D11"
 			(at 403.86 154.305 90)
 			(effects
 				(font
@@ -16528,7 +16528,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D20")
+					(reference "D11")
 					(unit 1)
 				)
 			)
@@ -16544,7 +16544,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "52407d24-6424-481f-a1b7-0ba6b2d95735")
-		(property "Reference" "D22"
+		(property "Reference" "D9"
 			(at 436.88 154.305 90)
 			(effects
 				(font
@@ -16611,7 +16611,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D22")
+					(reference "D9")
 					(unit 1)
 				)
 			)
@@ -16626,7 +16626,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "559263d0-487d-489c-9d5e-c1ccbadeede2")
-		(property "Reference" "SD7"
+		(property "Reference" "SD5"
 			(at 446.278 167.894 0)
 			(effects
 				(font
@@ -16687,7 +16687,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "SD7")
+					(reference "SD5")
 					(unit 1)
 				)
 			)
@@ -16703,7 +16703,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5860a4b7-cfb2-4e4d-98da-5c804a3443db")
-		(property "Reference" "D41"
+		(property "Reference" "D22"
 			(at 306.07 210.185 90)
 			(effects
 				(font
@@ -16770,7 +16770,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D41")
+					(reference "D22")
 					(unit 1)
 				)
 			)
@@ -16859,7 +16859,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "59b2e192-627c-4be8-a36c-44fefcf138c8")
-		(property "Reference" "R99"
+		(property "Reference" "R20"
 			(at 246.38 251.4599 0)
 			(effects
 				(font
@@ -16922,7 +16922,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R99")
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -17015,7 +17015,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5baa3e83-3b94-4889-a667-f1ab8444a1d7")
-		(property "Reference" "R97"
+		(property "Reference" "R18"
 			(at 238.76 241.3 90)
 			(effects
 				(font
@@ -17076,7 +17076,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R97")
+					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -17091,7 +17091,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5c0afa1a-24ad-4ac4-9829-44aa9a317fee")
-		(property "Reference" "R37"
+		(property "Reference" "R35"
 			(at 97.282 183.134 0)
 			(effects
 				(font
@@ -17154,7 +17154,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R37")
+					(reference "R35")
 					(unit 1)
 				)
 			)
@@ -17170,7 +17170,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5cf5c702-380b-4c1e-aa27-34dfb1a5c2ea")
-		(property "Reference" "D19"
+		(property "Reference" "D10"
 			(at 374.65 135.255 90)
 			(effects
 				(font
@@ -17237,7 +17237,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D19")
+					(reference "D10")
 					(unit 1)
 				)
 			)
@@ -17252,7 +17252,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "5f9b896c-7554-4260-a44c-1ec6e751f7df")
-		(property "Reference" "SD13"
+		(property "Reference" "SD14"
 			(at 380.238 242.824 0)
 			(effects
 				(font
@@ -17313,7 +17313,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "SD13")
+					(reference "SD14")
 					(unit 1)
 				)
 			)
@@ -17476,7 +17476,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "684908c8-22a8-4afb-939e-5af0c8ca83b8")
-		(property "Reference" "R88"
+		(property "Reference" "R4"
 			(at 350.52 177.7999 0)
 			(effects
 				(font
@@ -17539,7 +17539,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R88")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -17555,7 +17555,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6a40c1d9-0fbc-411a-98e8-9ee39748cfd3")
-		(property "Reference" "D26"
+		(property "Reference" "D16"
 			(at 471.17 154.305 90)
 			(effects
 				(font
@@ -17622,7 +17622,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D26")
+					(reference "D16")
 					(unit 1)
 				)
 			)
@@ -17638,7 +17638,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6a814ae1-f530-4cb2-95a8-23368b23fa1b")
-		(property "Reference" "D21"
+		(property "Reference" "D12"
 			(at 407.67 135.255 90)
 			(effects
 				(font
@@ -17705,7 +17705,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D21")
+					(reference "D12")
 					(unit 1)
 				)
 			)
@@ -17721,7 +17721,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6c982cae-bc6c-46d5-bce8-b8d18100f1d6")
-		(property "Reference" "R90"
+		(property "Reference" "R11"
 			(at 384.81 177.7999 0)
 			(effects
 				(font
@@ -17784,7 +17784,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R90")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -17878,7 +17878,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6d6e8142-456d-4426-b3ac-10d82af5ae1f")
-		(property "Reference" "Q29"
+		(property "Reference" "Q14"
 			(at 458.47 247.6499 0)
 			(effects
 				(font
@@ -17971,7 +17971,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q29")
+					(reference "Q14")
 					(unit 1)
 				)
 			)
@@ -17987,7 +17987,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6dba98f0-08f4-427f-b0a5-c643807c704a")
-		(property "Reference" "Q23"
+		(property "Reference" "Q10"
 			(at 254 246.3799 0)
 			(effects
 				(font
@@ -18080,7 +18080,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q23")
+					(reference "Q10")
 					(unit 1)
 				)
 			)
@@ -18096,7 +18096,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6f5cb2d1-782d-4cbb-925f-e7cf7b920ee0")
-		(property "Reference" "D43"
+		(property "Reference" "D21"
 			(at 340.36 210.185 90)
 			(effects
 				(font
@@ -18163,7 +18163,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D43")
+					(reference "D21")
 					(unit 1)
 				)
 			)
@@ -18257,7 +18257,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "6fc21bc0-4f1f-4a73-b17b-aa2e5391055e")
-		(property "Reference" "S_P_5"
+		(property "Reference" "S_P_6"
 			(at 389.89 146.558 90)
 			(effects
 				(font
@@ -18312,7 +18312,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "S_P_5")
+					(reference "S_P_6")
 					(unit 1)
 				)
 			)
@@ -18494,7 +18494,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7a3fefa3-2613-45aa-82c6-11998bb03d2b")
-		(property "Reference" "R105"
+		(property "Reference" "R22"
 			(at 350.52 252.7299 0)
 			(effects
 				(font
@@ -18557,7 +18557,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R105")
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -18573,7 +18573,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "7b38464c-ebeb-403d-b8ad-183b9023e6c9")
-		(property "Reference" "S_P_11"
+		(property "Reference" "S_P_10"
 			(at 318.77 227.33 90)
 			(effects
 				(font
@@ -18628,7 +18628,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "S_P_11")
+					(reference "S_P_10")
 					(unit 1)
 				)
 			)
@@ -18644,7 +18644,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7cbc0471-960f-49f7-bf88-37ea6bcc5996")
-		(property "Reference" "R103"
+		(property "Reference" "R25"
 			(at 316.23 252.7299 0)
 			(effects
 				(font
@@ -18707,7 +18707,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R103")
+					(reference "R25")
 					(unit 1)
 				)
 			)
@@ -18723,7 +18723,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7d0c8374-2f4b-4cea-8fc4-4cf48b6ce0c0")
-		(property "Reference" "Q16"
+		(property "Reference" "Q1"
 			(at 289.56 172.7199 0)
 			(effects
 				(font
@@ -18816,7 +18816,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q16")
+					(reference "Q1")
 					(unit 1)
 				)
 			)
@@ -18831,7 +18831,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "8081e0c8-926f-45f6-b7a5-d43c8b9f78c7")
-		(property "Reference" "SD11"
+		(property "Reference" "SD12"
 			(at 311.658 242.824 0)
 			(effects
 				(font
@@ -18892,7 +18892,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "SD11")
+					(reference "SD12")
 					(unit 1)
 				)
 			)
@@ -18908,7 +18908,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8244a21b-87e6-48b7-9db9-63df33cc0c72")
-		(property "Reference" "Q21"
+		(property "Reference" "Q7"
 			(at 458.47 172.7199 0)
 			(effects
 				(font
@@ -19001,7 +19001,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q21")
+					(reference "Q7")
 					(unit 1)
 				)
 			)
@@ -19016,7 +19016,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "8332b305-364d-4759-9189-c5914c392da8")
-		(property "Reference" "SD14"
+		(property "Reference" "SD15"
 			(at 413.258 242.824 0)
 			(effects
 				(font
@@ -19077,7 +19077,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "SD14")
+					(reference "SD15")
 					(unit 1)
 				)
 			)
@@ -19093,7 +19093,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "849466fc-825e-44e6-ac79-3c9086b98842")
-		(property "Reference" "D23"
+		(property "Reference" "D15"
 			(at 440.69 135.255 90)
 			(effects
 				(font
@@ -19160,7 +19160,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D23")
+					(reference "D15")
 					(unit 1)
 				)
 			)
@@ -19176,7 +19176,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8496e954-eb15-4175-a179-6275130c2c62")
-		(property "Reference" "Q22"
+		(property "Reference" "Q8"
 			(at 492.76 172.7199 0)
 			(effects
 				(font
@@ -19269,7 +19269,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q22")
+					(reference "Q8")
 					(unit 1)
 				)
 			)
@@ -19285,7 +19285,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "84c68d50-1293-4a6f-aa40-88e274ef1fdd")
-		(property "Reference" "R100"
+		(property "Reference" "R26"
 			(at 274.32 242.57 90)
 			(effects
 				(font
@@ -19346,7 +19346,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R100")
+					(reference "R26")
 					(unit 1)
 				)
 			)
@@ -19437,7 +19437,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "871aa18c-1289-43a2-9058-a2d82fe0ede0")
-		(property "Reference" "CTimer12"
+		(property "Reference" "CTimer11"
 			(at 352.552 232.918 0)
 			(effects
 				(font
@@ -19500,7 +19500,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "CTimer12")
+					(reference "CTimer11")
 					(unit 1)
 				)
 			)
@@ -19515,7 +19515,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8793efec-f52a-461f-8d41-b3868a5faaf2")
-		(property "Reference" "C11"
+		(property "Reference" "C6"
 			(at 203.581 147.4216 0)
 			(effects
 				(font
@@ -19578,7 +19578,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "C11")
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -19594,7 +19594,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8ab72a0d-7a98-42b4-b9d0-65400d5243ea")
-		(property "Reference" "D49"
+		(property "Reference" "D31"
 			(at 440.69 210.185 90)
 			(effects
 				(font
@@ -19661,7 +19661,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D49")
+					(reference "D31")
 					(unit 1)
 				)
 			)
@@ -19677,7 +19677,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8ba58460-7d22-47c8-9c8f-d12e192cdb33")
-		(property "Reference" "R117"
+		(property "Reference" "R30"
 			(at 450.85 252.7299 0)
 			(effects
 				(font
@@ -19740,7 +19740,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R117")
+					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -19905,7 +19905,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "91864418-426a-45a1-b224-173987b17a9c")
-		(property "Reference" "C10"
+		(property "Reference" "C3"
 			(at 106.68 243.205 0)
 			(effects
 				(font
@@ -19968,7 +19968,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "C10")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -19984,7 +19984,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9482a04a-646d-4884-932a-698a43481866")
-		(property "Reference" "D40"
+		(property "Reference" "D23"
 			(at 302.26 229.235 90)
 			(effects
 				(font
@@ -20051,7 +20051,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D40")
+					(reference "D23")
 					(unit 1)
 				)
 			)
@@ -20067,7 +20067,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "94d9bf33-cf67-443f-91b1-7e40f9ac42a4")
-		(property "Reference" "D6"
+		(property "Reference" "D1"
 			(at 236.22 133.985 90)
 			(effects
 				(font
@@ -20134,7 +20134,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D6")
+					(reference "D1")
 					(unit 1)
 				)
 			)
@@ -20149,7 +20149,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "954bc2e7-1526-443f-83b5-022c19b70e49")
-		(property "Reference" "C15"
+		(property "Reference" "C4"
 			(at 203.581 240.1316 0)
 			(effects
 				(font
@@ -20212,7 +20212,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "C15")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -20228,7 +20228,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "95c847c2-b809-4192-abad-282476102f71")
-		(property "Reference" "Q30"
+		(property "Reference" "Q16"
 			(at 492.76 247.6499 0)
 			(effects
 				(font
@@ -20321,7 +20321,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q30")
+					(reference "Q16")
 					(unit 1)
 				)
 			)
@@ -20337,7 +20337,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9b45acfb-eb83-4554-8cfd-140708959be5")
-		(property "Reference" "R40"
+		(property "Reference" "R19"
 			(at 90.678 154.94 90)
 			(effects
 				(font
@@ -20400,7 +20400,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R40")
+					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -20416,7 +20416,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9bb1d26d-e807-4ee1-959a-8b0f7d809556")
-		(property "Reference" "Q20"
+		(property "Reference" "Q6"
 			(at 425.45 172.7199 0)
 			(effects
 				(font
@@ -20509,7 +20509,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q20")
+					(reference "Q6")
 					(unit 1)
 				)
 			)
@@ -20525,7 +20525,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9c62f3ce-d6cd-492f-a7d6-d03f69719a80")
-		(property "Reference" "U1"
+		(property "Reference" "U5"
 			(at 109.22 52.9433 0)
 			(effects
 				(font
@@ -20645,7 +20645,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "U1")
+					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -20661,7 +20661,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9d3cdac6-5b83-4f15-b308-4b577512e0d8")
-		(property "Reference" "R41"
+		(property "Reference" "R2"
 			(at 109.728 154.94 90)
 			(effects
 				(font
@@ -20724,7 +20724,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R41")
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -20740,7 +20740,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9d7a801c-262d-43d4-99ac-0327d92c86c4")
-		(property "Reference" "D48"
+		(property "Reference" "D25"
 			(at 436.88 229.235 90)
 			(effects
 				(font
@@ -20807,7 +20807,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D48")
+					(reference "D25")
 					(unit 1)
 				)
 			)
@@ -20823,7 +20823,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9dbed9a6-c6a0-4c4e-8b5c-25bb2363bf34")
-		(property "Reference" "D51"
+		(property "Reference" "D32"
 			(at 474.98 210.185 90)
 			(effects
 				(font
@@ -20890,7 +20890,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D51")
+					(reference "D32")
 					(unit 1)
 				)
 			)
@@ -20906,7 +20906,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9f6bbede-4221-486a-bd58-64b5addd50f1")
-		(property "Reference" "R115"
+		(property "Reference" "R27"
 			(at 417.83 252.7299 0)
 			(effects
 				(font
@@ -20969,7 +20969,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R115")
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -20985,7 +20985,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9fa234c5-b7cb-4b42-9fba-28662d5e2080")
-		(property "Reference" "Q24"
+		(property "Reference" "Q9"
 			(at 289.56 247.6499 0)
 			(effects
 				(font
@@ -21078,7 +21078,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q24")
+					(reference "Q9")
 					(unit 1)
 				)
 			)
@@ -21094,7 +21094,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9fe19e20-c1e0-40ca-ba36-fd2e75d46cda")
-		(property "Reference" "R89"
+		(property "Reference" "R12"
 			(at 377.19 167.64 90)
 			(effects
 				(font
@@ -21155,7 +21155,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R89")
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -21171,7 +21171,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a312ea4c-6dc7-4012-9c89-bbfe42aaad0e")
-		(property "Reference" "R95"
+		(property "Reference" "R15"
 			(at 477.52 167.64 90)
 			(effects
 				(font
@@ -21232,7 +21232,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R95")
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -21248,7 +21248,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a761a963-7fac-46c5-8460-7bb49df835c8")
-		(property "Reference" "Q27"
+		(property "Reference" "Q13"
 			(at 392.43 247.6499 0)
 			(effects
 				(font
@@ -21341,7 +21341,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q27")
+					(reference "Q13")
 					(unit 1)
 				)
 			)
@@ -21356,7 +21356,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ab0fd25c-b73d-4eba-bfa3-1b17cfa02409")
-		(property "Reference" "CTimer9"
+		(property "Reference" "CTimer10"
 			(at 248.412 231.648 0)
 			(effects
 				(font
@@ -21419,7 +21419,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "CTimer9")
+					(reference "CTimer10")
 					(unit 1)
 				)
 			)
@@ -21506,7 +21506,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "acaa6ad6-6a16-43a5-9600-fbed38ea02bb")
-		(property "Reference" "R53"
+		(property "Reference" "R38"
 			(at 97.028 143.51 90)
 			(effects
 				(font
@@ -21569,7 +21569,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R53")
+					(reference "R38")
 					(unit 1)
 				)
 			)
@@ -21660,7 +21660,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "af9c6ba3-3dcc-4923-a771-7a672f58a681")
-		(property "Reference" "R69"
+		(property "Reference" "R29"
 			(at 109.982 183.134 0)
 			(effects
 				(font
@@ -21723,7 +21723,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R69")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -21739,7 +21739,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b3556c6f-54e0-401e-b33e-4a9e15eb5b5d")
-		(property "Reference" "R82"
+		(property "Reference" "R1"
 			(at 246.38 176.5299 0)
 			(effects
 				(font
@@ -21802,7 +21802,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R82")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -21818,7 +21818,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b4ba65e1-417f-4033-b551-e4c5ea46d3fe")
-		(property "Reference" "D8"
+		(property "Reference" "D2"
 			(at 232.41 153.035 90)
 			(effects
 				(font
@@ -21885,7 +21885,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D8")
+					(reference "D2")
 					(unit 1)
 				)
 			)
@@ -21901,7 +21901,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "baf926c4-69e4-44e4-bbfd-892bb0a18abd")
-		(property "Reference" "D12"
+		(property "Reference" "D4"
 			(at 271.78 135.255 90)
 			(effects
 				(font
@@ -21968,7 +21968,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D12")
+					(reference "D4")
 					(unit 1)
 				)
 			)
@@ -22059,7 +22059,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "bf9a07a3-eb45-49b1-917e-8007235fdd95")
-		(property "Reference" "SD2"
+		(property "Reference" "SD1"
 			(at 277.368 167.894 0)
 			(effects
 				(font
@@ -22120,7 +22120,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "SD2")
+					(reference "SD1")
 					(unit 1)
 				)
 			)
@@ -22136,7 +22136,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c01cce0e-eb8b-4787-b9f0-5dc1dcaa45e8")
-		(property "Reference" "D17"
+		(property "Reference" "D6"
 			(at 340.36 135.255 90)
 			(effects
 				(font
@@ -22203,7 +22203,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D17")
+					(reference "D6")
 					(unit 1)
 				)
 			)
@@ -22219,7 +22219,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "c21fe901-8b64-4cb1-b766-c2fd692e78d3")
-		(property "Reference" "S_P_7"
+		(property "Reference" "S_P_5"
 			(at 455.93 146.812 90)
 			(effects
 				(font
@@ -22274,7 +22274,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "S_P_7")
+					(reference "S_P_5")
 					(unit 1)
 				)
 			)
@@ -22290,7 +22290,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c23808f3-4474-49d3-9c93-df3cf55d7e94")
-		(property "Reference" "D47"
+		(property "Reference" "D28"
 			(at 407.67 210.185 90)
 			(effects
 				(font
@@ -22357,7 +22357,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D47")
+					(reference "D28")
 					(unit 1)
 				)
 			)
@@ -22373,7 +22373,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c7d027a5-eb59-4261-aeba-55f26b0162d0")
-		(property "Reference" "R94"
+		(property "Reference" "R13"
 			(at 450.85 177.7999 0)
 			(effects
 				(font
@@ -22436,7 +22436,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R94")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -22452,7 +22452,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ca2eda5f-e5a5-4425-8836-6b1164ce43fb")
-		(property "Reference" "D34"
+		(property "Reference" "D17"
 			(at 267.97 229.235 90)
 			(effects
 				(font
@@ -22519,7 +22519,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D34")
+					(reference "D17")
 					(unit 1)
 				)
 			)
@@ -22534,7 +22534,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "cab256a0-591d-43ac-97fe-e3db87023d38")
-		(property "Reference" "C12"
+		(property "Reference" "C2"
 			(at 203.581 196.9516 0)
 			(effects
 				(font
@@ -22597,7 +22597,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "C12")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -22613,7 +22613,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "cab4df22-069e-424f-bdee-a1badcf60aeb")
-		(property "Reference" "S_P_10"
+		(property "Reference" "S_P_11"
 			(at 284.48 227.33 90)
 			(effects
 				(font
@@ -22668,7 +22668,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "S_P_10")
+					(reference "S_P_11")
 					(unit 1)
 				)
 			)
@@ -22683,7 +22683,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "cb858505-f4c0-4fc4-ae57-7b4c999fb688")
-		(property "Reference" "CTimer2"
+		(property "Reference" "CTimer1"
 			(at 283.972 157.988 0)
 			(effects
 				(font
@@ -22746,7 +22746,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "CTimer2")
+					(reference "CTimer1")
 					(unit 1)
 				)
 			)
@@ -22762,7 +22762,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d0a7ede0-2229-4547-acc4-ca2e8cfbe283")
-		(property "Reference" "D27"
+		(property "Reference" "D14"
 			(at 474.98 135.255 90)
 			(effects
 				(font
@@ -22829,7 +22829,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D27")
+					(reference "D14")
 					(unit 1)
 				)
 			)
@@ -22845,7 +22845,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d1dead45-b8e8-4e6b-bb20-ee80b14f13bd")
-		(property "Reference" "R118"
+		(property "Reference" "R39"
 			(at 477.52 242.57 90)
 			(effects
 				(font
@@ -22906,7 +22906,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R118")
+					(reference "R39")
 					(unit 1)
 				)
 			)
@@ -22922,7 +22922,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d7e90298-043e-4754-9a56-61d792282e35")
-		(property "Reference" "R87"
+		(property "Reference" "R8"
 			(at 342.9 167.64 90)
 			(effects
 				(font
@@ -22983,7 +22983,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R87")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -22999,7 +22999,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "da1f5c52-5717-4a13-9331-ecdfab158887")
-		(property "Reference" "Q18"
+		(property "Reference" "Q3"
 			(at 358.14 172.7199 0)
 			(effects
 				(font
@@ -23092,7 +23092,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q18")
+					(reference "Q3")
 					(unit 1)
 				)
 			)
@@ -23107,7 +23107,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "ddf1113a-50c6-4b9f-a704-a95f99ded398")
-		(property "Reference" "SD15"
+		(property "Reference" "SD13"
 			(at 446.278 242.824 0)
 			(effects
 				(font
@@ -23168,7 +23168,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "SD15")
+					(reference "SD13")
 					(unit 1)
 				)
 			)
@@ -23184,7 +23184,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e3122cf3-ebd5-4c04-a09e-966943573cd3")
-		(property "Reference" "D18"
+		(property "Reference" "D13"
 			(at 370.84 154.305 90)
 			(effects
 				(font
@@ -23251,7 +23251,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D18")
+					(reference "D13")
 					(unit 1)
 				)
 			)
@@ -23267,7 +23267,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e54c4a44-e998-4d42-b5b0-29add51182f4")
-		(property "Reference" "R83"
+		(property "Reference" "R7"
 			(at 274.32 167.64 90)
 			(effects
 				(font
@@ -23328,7 +23328,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R83")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -23344,7 +23344,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e5ed36c5-0f03-47fb-b301-9e63f56c167e")
-		(property "Reference" "D15"
+		(property "Reference" "D7"
 			(at 306.07 135.255 90)
 			(effects
 				(font
@@ -23411,7 +23411,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D15")
+					(reference "D7")
 					(unit 1)
 				)
 			)
@@ -23427,7 +23427,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e98b4be4-5d61-42e8-afdc-064674201d24")
-		(property "Reference" "U5"
+		(property "Reference" "U4"
 			(at 203.2 231.0698 90)
 			(effects
 				(font
@@ -23546,7 +23546,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "U5")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -23632,7 +23632,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "eb330dd9-acf0-4723-b479-824fdbf2ecec")
-		(property "Reference" "R70"
+		(property "Reference" "R40"
 			(at 112.522 183.134 0)
 			(effects
 				(font
@@ -23695,7 +23695,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R70")
+					(reference "R40")
 					(unit 1)
 				)
 			)
@@ -23711,7 +23711,7 @@
 		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "eb5a6fda-d618-4386-8c57-d62f452b6d41")
-		(property "Reference" "TP25"
+		(property "Reference" "TP1"
 			(at 102.108 204.47 90)
 			(effects
 				(font
@@ -23760,7 +23760,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "TP25")
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -23852,7 +23852,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f0c38b6d-73dc-441c-b069-d33858e8c39d")
-		(property "Reference" "R86"
+		(property "Reference" "R9"
 			(at 316.23 179.0699 0)
 			(effects
 				(font
@@ -23915,7 +23915,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R86")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -23931,7 +23931,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f0f38876-dc9c-4765-a369-34cd9dc4b0bb")
-		(property "Reference" "R91"
+		(property "Reference" "R14"
 			(at 410.21 167.64 90)
 			(effects
 				(font
@@ -23992,7 +23992,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R91")
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -24008,7 +24008,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f3e46aae-ed41-4637-8e73-2de39ca2674e")
-		(property "Reference" "D45"
+		(property "Reference" "D27"
 			(at 374.65 210.185 90)
 			(effects
 				(font
@@ -24075,7 +24075,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D45")
+					(reference "D27")
 					(unit 1)
 				)
 			)
@@ -24090,7 +24090,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "f425808c-0508-41b4-a31f-7be79ef999cd")
-		(property "Reference" "SD12"
+		(property "Reference" "SD11"
 			(at 345.948 242.824 0)
 			(effects
 				(font
@@ -24151,7 +24151,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "SD12")
+					(reference "SD11")
 					(unit 1)
 				)
 			)
@@ -24167,7 +24167,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f4281ee8-b554-474d-9f75-c2522105287e")
-		(property "Reference" "D50"
+		(property "Reference" "D30"
 			(at 471.17 229.235 90)
 			(effects
 				(font
@@ -24234,7 +24234,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D50")
+					(reference "D30")
 					(unit 1)
 				)
 			)
@@ -24250,7 +24250,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f56a0db3-5d02-44e8-b06b-9838fde8a458")
-		(property "Reference" "D44"
+		(property "Reference" "D29"
 			(at 370.84 229.235 90)
 			(effects
 				(font
@@ -24317,7 +24317,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D44")
+					(reference "D29")
 					(unit 1)
 				)
 			)
@@ -24333,7 +24333,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f7cf33b1-e6a0-4c44-a8bb-f73fa8333e6a")
-		(property "Reference" "Q28"
+		(property "Reference" "Q15"
 			(at 425.45 247.6499 0)
 			(effects
 				(font
@@ -24426,7 +24426,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q28")
+					(reference "Q15")
 					(unit 1)
 				)
 			)
@@ -24442,7 +24442,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fa767b34-00dd-446b-86ae-b01f46df0d14")
-		(property "Reference" "D31"
+		(property "Reference" "D18"
 			(at 236.22 208.915 90)
 			(effects
 				(font
@@ -24509,7 +24509,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D31")
+					(reference "D18")
 					(unit 1)
 				)
 			)
@@ -24601,7 +24601,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fbcc9262-0fbc-4729-9857-8204cd7c17e7")
-		(property "Reference" "Q19"
+		(property "Reference" "Q5"
 			(at 392.43 172.7199 0)
 			(effects
 				(font
@@ -24694,7 +24694,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q19")
+					(reference "Q5")
 					(unit 1)
 				)
 			)
@@ -24710,7 +24710,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fc2c94c4-f84a-4013-afa4-75f221710c71")
-		(property "Reference" "Q15"
+		(property "Reference" "Q2"
 			(at 254 171.4499 0)
 			(effects
 				(font
@@ -24803,7 +24803,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "Q15")
+					(reference "Q2")
 					(unit 1)
 				)
 			)
@@ -24819,7 +24819,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fec96a19-96d0-437b-bec5-e811a737798e")
-		(property "Reference" "R96"
+		(property "Reference" "R16"
 			(at 485.14 177.7999 0)
 			(effects
 				(font
@@ -24882,7 +24882,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "R96")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -24898,7 +24898,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fef5b3f7-c9eb-4bf3-b299-ad6474beef4b")
-		(property "Reference" "D39"
+		(property "Reference" "D20"
 			(at 271.78 210.185 90)
 			(effects
 				(font
@@ -24965,7 +24965,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D39")
+					(reference "D20")
 					(unit 1)
 				)
 			)
@@ -24981,7 +24981,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ff7c06d5-bdf2-41d4-81f7-a5b7f6a5cc0e")
-		(property "Reference" "D46"
+		(property "Reference" "D26"
 			(at 403.86 229.235 90)
 			(effects
 				(font
@@ -25048,7 +25048,7 @@
 		(instances
 			(project "Sensors"
 				(path "/46346c04-8bed-48b4-837b-9342dd403232"
-					(reference "D46")
+					(reference "D26")
 					(unit 1)
 				)
 			)
