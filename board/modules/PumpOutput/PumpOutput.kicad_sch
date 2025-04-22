@@ -5371,7 +5371,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "014628bb-e83b-4a40-bb4e-e1a612452c26")
 		(property "Reference" "PUMP_D5"
@@ -5590,7 +5590,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C5364313"
+		(property "LCSC_PART_NUMBER" "C20917"
 			(at 114.3 205.74 0)
 			(effects
 				(font
@@ -5672,7 +5672,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C25804"
 			(at 326.39 209.55 0)
 			(effects
 				(font
@@ -5703,7 +5703,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "12bd129a-cf86-4865-a1bd-3dfe5a30f757")
 		(property "Reference" "PUMP_D2"
@@ -5791,7 +5791,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "171bfd17-0a4e-4052-90c3-c25ba836589f")
 		(property "Reference" "P_FAULT1"
 			(at 167.64 103.8225 90)
@@ -6087,7 +6087,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C49678"
+		(property "LCSC_PART_NUMBER" "C14663"
 			(at 201.93 73.66 0)
 			(effects
 				(font
@@ -6258,7 +6258,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "431add7c-2a24-4eae-ae69-26f50675a95a")
 		(property "Reference" "P_FAULT8"
 			(at 149.86 103.8225 90)
@@ -6393,7 +6393,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C5364313"
+		(property "LCSC_PART_NUMBER" "C20917"
 			(at 210.82 205.74 0)
 			(effects
 				(font
@@ -6593,7 +6593,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "513e2127-a6ab-4b4e-bd8a-1ba1ef0e9dc0")
 		(property "Reference" "PUMP_D8"
@@ -6729,7 +6729,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C95781"
+		(property "LCSC_PART_NUMBER" "C21190"
 			(at 295.91 200.66 0)
 			(effects
 				(font
@@ -6760,7 +6760,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "556d0d32-2548-4493-8b29-6dea6d8ebb66")
 		(property "Reference" "PUMP_D7"
@@ -6848,7 +6848,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5825a8e9-b336-46d0-82df-239d5a99dac3")
 		(property "Reference" "PUMP_D3"
@@ -7072,7 +7072,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C25804"
 			(at 204.47 209.55 0)
 			(effects
 				(font
@@ -7151,7 +7151,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C95781"
+		(property "LCSC_PART_NUMBER" "C21190"
 			(at 140.97 200.66 0)
 			(effects
 				(font
@@ -7265,7 +7265,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7d96651a-292d-43cc-aa2d-419126cd57a5")
 		(property "Reference" "PUMP_D6"
@@ -7401,7 +7401,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C95781"
+		(property "LCSC_PART_NUMBER" "C21190"
 			(at 204.47 200.66 0)
 			(effects
 				(font
@@ -7480,7 +7480,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C95781"
+		(property "LCSC_PART_NUMBER" "C21190"
 			(at 234.95 200.66 0)
 			(effects
 				(font
@@ -7559,7 +7559,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C25804"
 			(at 140.97 209.55 0)
 			(effects
 				(font
@@ -7637,7 +7637,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C49678"
+		(property "LCSC_PART_NUMBER" "C14663"
 			(at 57.15 66.04 0)
 			(effects
 				(font
@@ -7668,7 +7668,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "9a9e143b-5050-4e66-b9ad-35cb2089e66c")
 		(property "Reference" "P_FAULT2"
 			(at 163.83 102.362 90)
@@ -7871,6 +7871,14 @@
 					(size 1.27 1.27)
 				)
 				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C22396388?"
+			(at 166.37 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "17"
@@ -8159,7 +8167,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C2903489"
+		(property "LCSC_PART_NUMBER" "C252688"
 			(at 36.83 81.28 0)
 			(effects
 				(font
@@ -8244,7 +8252,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C25804"
 			(at 107.95 209.55 0)
 			(effects
 				(font
@@ -8323,7 +8331,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C95781"
+		(property "LCSC_PART_NUMBER" "C21190"
 			(at 107.95 200.66 0)
 			(effects
 				(font
@@ -8402,7 +8410,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C5364313"
+		(property "LCSC_PART_NUMBER" "C20917"
 			(at 271.78 205.74 0)
 			(effects
 				(font
@@ -8484,7 +8492,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C25804"
 			(at 265.43 209.55 0)
 			(effects
 				(font
@@ -8563,7 +8571,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C5364313"
+		(property "LCSC_PART_NUMBER" "C20917"
 			(at 179.07 205.74 0)
 			(effects
 				(font
@@ -8597,7 +8605,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "a9103520-32cb-46b0-aca5-fcb38da6f871")
 		(property "Reference" "P_FAULT5"
 			(at 157.48 103.8225 90)
@@ -8732,7 +8740,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C17590"
+		(property "LCSC_PART_NUMBER" "C23162"
 			(at 110.49 158.75 0)
 			(effects
 				(font
@@ -8811,7 +8819,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C95781"
+		(property "LCSC_PART_NUMBER" "C21190"
 			(at 163.83 111.76 0)
 			(effects
 				(font
@@ -8890,7 +8898,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C5364313"
+		(property "LCSC_PART_NUMBER" "C20917"
 			(at 302.26 205.74 0)
 			(effects
 				(font
@@ -9039,6 +9047,14 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C22859"
+			(at 45.72 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "deb2ddd1-e9d0-45e5-88ba-db023905aa25")
 		)
@@ -9109,7 +9125,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C5364313"
+		(property "LCSC_PART_NUMBER" "C20917"
 			(at 241.3 205.74 0)
 			(effects
 				(font
@@ -9143,7 +9159,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bb8dd331-89fa-4efd-b804-823bb21d1395")
 		(property "Reference" "PUMP_D1"
@@ -9279,7 +9295,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C95781"
+		(property "LCSC_PART_NUMBER" "C21190"
 			(at 326.39 200.66 0)
 			(effects
 				(font
@@ -9310,7 +9326,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "c31e6d3d-d30d-4cf7-afc4-a8e44f0212b7")
 		(property "Reference" "P_FAULT3"
 			(at 162.56 103.8225 90)
@@ -9445,7 +9461,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C25804"
 			(at 172.72 209.55 0)
 			(effects
 				(font
@@ -9524,7 +9540,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C5364313"
+		(property "LCSC_PART_NUMBER" "C20917"
 			(at 147.32 205.74 0)
 			(effects
 				(font
@@ -9558,7 +9574,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "ced1297a-035e-477a-9c49-f48779e7e47e")
 		(property "Reference" "P_FAULT7"
 			(at 152.4 103.8225 90)
@@ -9693,7 +9709,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C95781"
+		(property "LCSC_PART_NUMBER" "C21190"
 			(at 172.72 200.66 0)
 			(effects
 				(font
@@ -9807,7 +9823,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "d0cff7c2-81e0-49bd-b373-895b8249039f")
 		(property "Reference" "P_FAULT6"
 			(at 154.94 103.8225 90)
@@ -9964,7 +9980,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d5bbe20c-b124-4664-9f1a-763ba5f0b6e0")
 		(property "Reference" "PUMP_D4"
@@ -10258,7 +10274,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C25804"
 			(at 234.95 209.55 0)
 			(effects
 				(font
@@ -10420,7 +10436,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C95781"
+		(property "LCSC_PART_NUMBER" "C21190"
 			(at 265.43 200.66 0)
 			(effects
 				(font
@@ -10567,6 +10583,14 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC_PART_NUMBER" "C22859"
+			(at 45.72 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "aa9c6a3b-1ea7-4204-bf0a-48038e17f0d5")
 		)
@@ -10637,7 +10661,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C212284"
+		(property "LCSC_PART_NUMBER" "C25804"
 			(at 295.91 209.55 0)
 			(effects
 				(font
@@ -10668,7 +10692,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "fa24fedd-7ba1-4838-8629-0f537f89bbee")
 		(property "Reference" "P_FAULT4"
 			(at 160.02 103.8225 90)
@@ -10803,7 +10827,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC_PART_NUMBER" "C5364313"
+		(property "LCSC_PART_NUMBER" "C20917"
 			(at 332.74 205.74 0)
 			(effects
 				(font
