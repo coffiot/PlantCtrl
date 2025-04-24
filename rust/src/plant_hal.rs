@@ -668,7 +668,7 @@ impl PlantCtrlBoard<'_> {
             );
             results[repeat] = hz;
         }
-        results.sort_by(|a,b| a.partial_cmp(b).unwrap()); // floats don't seem to implement total_ord
+        results.sort_by(|a, b| a.partial_cmp(b).unwrap()); // floats don't seem to implement total_ord
 
         let mid = results.len() / 2;
 

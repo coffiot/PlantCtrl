@@ -1,4 +1,3 @@
-
 pub trait LimitPrecision {
     fn to_precision(self, presision: i32) -> Self;
 }
