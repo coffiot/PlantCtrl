@@ -4,10 +4,9 @@ use std::{
 };
 
 use anyhow::{bail, Result};
-use chrono::{DateTime, Datelike, TimeDelta, Timelike, Utc};
+use chrono::{DateTime, Datelike, Timelike};
 use chrono_tz::{Europe::Berlin, Tz};
 
-use config::Mode;
 use esp_idf_hal::delay::Delay;
 use esp_idf_sys::{
     esp_ota_get_app_partition_count, esp_ota_get_running_partition, esp_ota_get_state_partition,
@@ -26,20 +25,14 @@ use crate::{config::PlantControllerConfig, webserver::webserver::httpd};
 mod config;
 mod log;
 pub mod plant_hal;
+mod plant_state;
 mod tank;
+pub mod util;
 
+use plant_state::PlantState;
 use tank::*;
 
 const TIME_ZONE: Tz = Berlin;
-
-const MOIST_SENSOR_MAX_FREQUENCY: u32 = 6500; // 60kHz (500Hz margin)
-const MOIST_SENSOR_MIN_FREQUENCY: u32 = 150; // this is really really dry, think like cactus levels
-
-const FROM: (f32, f32) = (
-    MOIST_SENSOR_MIN_FREQUENCY as f32,
-    MOIST_SENSOR_MAX_FREQUENCY as f32,
-);
-const TO: (f32, f32) = (0_f32, 100_f32);
 
 pub static BOARD_ACCESS: Lazy<Mutex<PlantCtrlBoard>> = Lazy::new(|| PlantHal::create().unwrap());
 pub static STAY_ALIVE: Lazy<AtomicBool> = Lazy::new(|| AtomicBool::new(false));
@@ -80,70 +73,12 @@ struct LightState {
     is_day: bool,
 }
 
-#[derive(Debug, PartialEq, Default)]
-/// State of a single plant to be tracked
-///
-/// TODO can some state be replaced with functions
-/// TODO unify with PlantStateMQTT
-struct PlantState {
-    /// state of humidity sensor on bank a
-    a: Option<u8>,
-    /// raw measured frequency value for sensor on bank a in hertz
-    a_raw: Option<u32>,
-    /// state of humidity sensor on bank b
-    b: Option<u8>,
-    /// raw measured frequency value for sensor on bank b in hertz
-    b_raw: Option<u32>,
-    /// how often has the logic determined that plant should have been irrigated but wasn't
-    consecutive_pump_count: u32,
-    /// plant needs to be watered
-    do_water: bool,
-    /// is plant considerd to be dry according to settings
-    dry: bool,
-    /// is pump currently running
-    active: bool,
-    /// TODO: convert this to an Option<PumpErorr> enum for every case that can happen
-    pump_error: bool,
-    /// if pump count has increased higher than configured limit
-    not_effective: bool,
-    /// plant irrigation cooldown is active
-    cooldown: bool,
-    /// we want to irrigate but tank is empty
-    no_water: bool,
-    ///TODO: combine with field a using Result
-    sensor_error_a: Option<SensorError>,
-    ///TODO: combine with field b using Result
-    sensor_error_b: Option<SensorError>,
-    /// pump should not be watered at this time of day
-    out_of_work_hour: bool,
-    /// next time when pump should activate
-    next_pump: Option<DateTime<Tz>>,
-}
-
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 /// humidity sensor error
 enum SensorError {
     Unknown,
     ShortCircuit { hz: f32, max: f32 },
     OpenCircuit { hz: f32, min: f32 },
-}
-
-#[derive(Serialize)]
-struct PlantStateMQTT<'a> {
-    a: &'a str,
-    a_raw: &'a str,
-    b: &'a str,
-    b_raw: &'a str,
-    mode: &'a str,
-    consecutive_pump_count: u32,
-    dry: bool,
-    active: bool,
-    pump_error: bool,
-    not_effective: bool,
-    cooldown: bool,
-    out_of_work_hour: bool,
-    last_pump: &'a str,
-    next_pump: &'a str,
 }
 
 fn safe_main() -> anyhow::Result<()> {
@@ -471,61 +406,70 @@ fn safe_main() -> anyhow::Result<()> {
         }
     };
 
-    let mut plantstate: [PlantState; PLANT_COUNT] = core::array::from_fn(|_| PlantState {
-        ..Default::default()
-    });
-    determine_plant_state(
-        &mut plantstate,
-        timezone_time,
-        &tank_state,
-        &config,
-        &mut board,
-    );
+    let plantstate: [PlantState; PLANT_COUNT] =
+        core::array::from_fn(|i| PlantState::read_hardware_state(i, &mut board, &config.plants[i]));
+    for (plant_id, (plant_state, plant_conf)) in plantstate.iter().zip(&config.plants).enumerate() {
+        match serde_json::to_string(&plant_state.to_mqtt_info(plant_conf, &timezone_time)) {
+            Ok(state) => {
+                let plant_topic = format!("/plant{}", plant_id + 1);
+                let _ = board.mqtt_publish(&config, &plant_topic, state.as_bytes());
+                //reduce speed as else messages will be dropped
+                Delay::new_default().delay_ms(200);
+            }
+            Err(err) => {
+                println!("Error publishing plant state {}", err);
+            }
+        };
+    }
 
-    let pump_required = plantstate.iter().any(|it| it.do_water) && !water_frozen;
+    let pump_required = plantstate
+        .iter()
+        .zip(&config.plants)
+        .any(|(it, conf)| it.needs_to_be_watered(&conf, &timezone_time))
+        && !water_frozen;
     if pump_required {
         log(log::LogMessage::EnableMain, dry_run as u32, 0, "", "");
         if !dry_run {
-            board.any_pump(true)?;
+            board.any_pump(true)?; // what does this do? Does it need to be reset?
         }
-        for plant in 0..PLANT_COUNT {
-            let state = &mut plantstate[plant];
-            if state.do_water {
-                let plant_config = &config.plants[plant];
-                state.consecutive_pump_count = board.consecutive_pump_count(plant) + 1;
-                board.store_consecutive_pump_count(plant, state.consecutive_pump_count);
-                if state.consecutive_pump_count > plant_config.max_consecutive_pump_count as u32 {
-                    log(
-                        log::LogMessage::ConsecutivePumpCountLimit,
-                        state.consecutive_pump_count as u32,
-                        plant_config.max_consecutive_pump_count as u32,
-                        &plant.to_string(),
-                        "",
-                    );
-                    state.not_effective = true;
-                    board.fault(plant, true);
-                }
+        for (plant_id, (state, plant_config)) in plantstate.iter().zip(&config.plants).enumerate() {
+            if state.needs_to_be_watered(&plant_config, &timezone_time) {
+                let pump_count = board.consecutive_pump_count(plant_id) + 1;
+                board.store_consecutive_pump_count(plant_id, pump_count);
+                //TODO(judge) where to put this?
+                //if state.consecutive_pump_count > plant_config.max_consecutive_pump_count as u32 {
+                //    log(
+                //        log::LogMessage::ConsecutivePumpCountLimit,
+                //        state.consecutive_pump_count as u32,
+                //        plant_config.max_consecutive_pump_count as u32,
+                //        &plant.to_string(),
+                //        "",
+                //    );
+                //    state.not_effective = true;
+                //    board.fault(plant, true);
+                //}
                 log(
                     log::LogMessage::PumpPlant,
-                    (plant + 1) as u32,
+                    (plant_id + 1) as u32,
                     plant_config.pump_time_s as u32,
                     &dry_run.to_string(),
                     "",
                 );
-                board.store_last_pump_time(plant, cur);
-                board.last_pump_time(plant);
-                state.active = true;
+                board.store_last_pump_time(plant_id, cur);
+                board.last_pump_time(plant_id);
+                //state.active = true;
                 if !dry_run {
-                    board.pump(plant, true)?;
-                    for _ in 0..plant_config.pump_time_s {
-                        Delay::new_default().delay_ms(1000);
-                    }
-                    board.pump(plant, false)?;
+                    board.pump(plant_id, true)?;
+                    Delay::new_default().delay_ms(1000 * plant_config.pump_time_s as u32);
+                    board.pump(plant_id, false)?;
                 }
+            } else if !state.pump_in_timeout(&plant_config, &timezone_time) {
+                // plant does not need to be watered and is not in timeout
+                // -> reset consecutive pump count
+                board.store_consecutive_pump_count(plant_id, 0);
             }
         }
     }
-    update_plant_state(&mut plantstate, &mut board, &config);
 
     let is_day = board.is_day();
     let state_of_charge = board.state_charge_percent().unwrap_or(0);
@@ -633,279 +577,6 @@ fn publish_battery_state(
     };
 }
 
-fn determine_state_target_moisture_for_plant(
-    board: &mut std::sync::MutexGuard<'_, PlantCtrlBoard<'_>>,
-    plant: usize,
-    state: &mut PlantState,
-    config: &PlantControllerConfig,
-    tank_state: &TankState,
-    cur: DateTime<Tz>,
-) {
-    let plant_config = &config.plants[plant];
-    if plant_config.mode == Mode::OFF {
-        return;
-    }
-    match board.measure_moisture_hz(plant, plant_hal::Sensor::A) {
-        Ok(a) => {
-            state.a_raw = Some(a);
-            let mapped = map_range_moisture(a as f32);
-            match mapped {
-                Ok(result) => state.a = Some(result),
-                Err(err) => {
-                    state.sensor_error_a = Some(err);
-                }
-            }
-        }
-        Err(_) => {
-            state.sensor_error_a = Some(SensorError::Unknown);
-        }
-    }
-    if plant_config.sensor_b {
-        match board.measure_moisture_hz(plant, plant_hal::Sensor::B) {
-            Ok(b) => {
-                state.b_raw = Some(b);
-                let mapped = map_range_moisture(b as f32);
-                match mapped {
-                    Ok(result) => state.b = Some(result),
-                    Err(err) => {
-                        state.sensor_error_b = Some(err);
-                    }
-                }
-            }
-            Err(_) => {
-                state.sensor_error_b = Some(SensorError::Unknown);
-            }
-        }
-    }
-
-    //FIXME how to average analyze whatever?
-    let a_low = state.a.is_some() && state.a.unwrap() < plant_config.target_moisture;
-    let b_low = state.b.is_some() && state.b.unwrap() < plant_config.target_moisture;
-
-    if a_low || b_low {
-        state.dry = true;
-        match tank_state.enough_water(&config.tank) {
-            Err(_tank_err) => {
-                if !config.tank.tank_allow_pumping_if_sensor_error {
-                    state.no_water = true;
-                }
-            }
-            // when no tank error, if plant should be watered depends on if enough water is in tank
-            // no_water behaves inversly to enough_water
-            Ok(enough_water) => state.no_water = !enough_water,
-        }
-    }
-    let duration = TimeDelta::try_minutes(plant_config.pump_cooldown_min as i64).unwrap();
-    let last_pump = board.last_pump_time(plant);
-    match last_pump {
-        Some(last_pump) => {
-            let next_pump = last_pump + duration;
-            if next_pump > cur {
-                let local_time = next_pump.with_timezone(&TIME_ZONE);
-                state.next_pump = Some(local_time);
-                state.cooldown = true;
-            }
-        }
-        None => {
-            println!(
-                "Could not restore last pump for plant {}, restoring",
-                plant + 1
-            );
-            board.store_last_pump_time(plant, DateTime::from_timestamp_millis(0).unwrap());
-            state.pump_error = true;
-        }
-    }
-
-    if !in_time_range(
-        &cur,
-        plant_config.pump_hour_start,
-        plant_config.pump_hour_end,
-    ) {
-        state.out_of_work_hour = true;
-    }
-    if state.dry && !state.no_water && !state.cooldown && !state.out_of_work_hour {
-        state.do_water = true;
-    }
-}
-
-fn determine_state_timer_only_for_plant(
-    board: &mut std::sync::MutexGuard<'_, PlantCtrlBoard<'_>>,
-    plant: usize,
-    state: &mut PlantState,
-    config: &PlantControllerConfig,
-    tank_state: &TankState,
-    cur: DateTime<Tz>,
-) {
-    let plant_config = &config.plants[plant];
-    let duration = TimeDelta::try_minutes(plant_config.pump_cooldown_min as i64).unwrap();
-
-    let last_pump = board.last_pump_time(plant);
-    match last_pump {
-        Some(last_pump) => {
-            let next_pump = last_pump + duration;
-            if next_pump > cur {
-                let europe_time = next_pump.with_timezone(&TIME_ZONE);
-                state.next_pump = Some(europe_time);
-                state.cooldown = true;
-            } else {
-                match tank_state.enough_water(&config.tank) {
-                    Err(_tank_err) => {
-                        if !config.tank.tank_allow_pumping_if_sensor_error {
-                            state.do_water = true;
-                        }
-                    }
-                    Ok(enough_water) => {
-                        state.no_water = !enough_water;
-                    }
-                }
-            }
-        }
-        None => {
-            println!(
-                "Could not restore last pump for plant {}, restoring",
-                plant + 1
-            );
-            board.store_last_pump_time(plant, DateTime::from_timestamp_millis(0).unwrap());
-            state.pump_error = true;
-        }
-    }
-}
-
-fn determine_state_timer_and_deadzone_for_plant(
-    board: &mut std::sync::MutexGuard<'_, PlantCtrlBoard<'_>>,
-    plant: usize,
-    state: &mut PlantState,
-    config: &PlantControllerConfig,
-    tank_state: &TankState,
-    cur: DateTime<Tz>,
-) {
-    let plant_config = &config.plants[plant];
-    let duration = TimeDelta::try_minutes(plant_config.pump_cooldown_min as i64).unwrap();
-
-    let last_pump = board.last_pump_time(plant);
-    match last_pump {
-        Some(last_pump) => {
-            let next_pump = last_pump + duration;
-            if next_pump > cur {
-                let europe_time = next_pump.with_timezone(&TIME_ZONE);
-                state.next_pump = Some(europe_time);
-                state.cooldown = true;
-            }
-            if !in_time_range(
-                &cur,
-                plant_config.pump_hour_start,
-                plant_config.pump_hour_end,
-            ) {
-                state.out_of_work_hour = true;
-            }
-            if !state.cooldown && !state.out_of_work_hour {
-                match tank_state.enough_water(&config.tank) {
-                    Err(_tank_err) => {
-                        if !config.tank.tank_allow_pumping_if_sensor_error {
-                            state.do_water = true;
-                        }
-                    }
-                    Ok(enough_water) => {
-                        state.no_water = !enough_water;
-                    }
-                }
-            }
-        }
-        None => {
-            println!(
-                "Could not restore last pump for plant {}, restoring",
-                plant + 1
-            );
-            board.store_last_pump_time(plant, DateTime::from_timestamp_millis(0).unwrap());
-            state.pump_error = true;
-        }
-    }
-}
-
-fn determine_plant_state(
-    plantstate: &mut [PlantState; PLANT_COUNT],
-    cur: DateTime<Tz>,
-    tank_state: &TankState,
-    config: &PlantControllerConfig,
-    board: &mut std::sync::MutexGuard<'_, PlantCtrlBoard<'_>>,
-) {
-    for plant in 0..PLANT_COUNT {
-        let state = &mut plantstate[plant];
-        let plant_config = &config.plants[plant];
-        match plant_config.mode {
-            config::Mode::OFF => {}
-            config::Mode::TargetMoisture => {
-                determine_state_target_moisture_for_plant(
-                    board, plant, state, config, tank_state, cur,
-                );
-            }
-            config::Mode::TimerOnly => {
-                determine_state_timer_only_for_plant(board, plant, state, config, tank_state, cur);
-            }
-            config::Mode::TimerAndDeadzone => {
-                determine_state_timer_and_deadzone_for_plant(
-                    board, plant, state, config, tank_state, cur,
-                );
-            }
-        }
-
-        if state.sensor_error_a.is_some() || state.sensor_error_b.is_some() {
-            board.fault(plant, true);
-        }
-        if !state.dry {
-            state.consecutive_pump_count = 0;
-            board.store_consecutive_pump_count(plant, 0);
-        }
-        println!("Plant {} state is {:?}", plant, state);
-    }
-}
-
-fn update_plant_state(
-    plantstate: &mut [PlantState; PLANT_COUNT],
-    board: &mut std::sync::MutexGuard<'_, PlantCtrlBoard<'_>>,
-    config: &PlantControllerConfig,
-) {
-    for plant in 0..PLANT_COUNT {
-        let state = &plantstate[plant];
-        let plant_config = &config.plants[plant];
-
-        let mode = format!("{:?}", plant_config.mode);
-
-        let plant_dto = PlantStateMQTT {
-            a: &sensor_to_string(
-                &state.a,
-                &state.sensor_error_a,
-                plant_config.mode != Mode::OFF,
-            ),
-            a_raw: &state.a_raw.unwrap_or(0).to_string(),
-            b: &sensor_to_string(&state.b, &state.sensor_error_b, plant_config.sensor_b),
-            b_raw: &state.b_raw.unwrap_or(0).to_string(),
-            active: state.active,
-            mode: &mode,
-            last_pump: &time_to_string_utc(board.last_pump_time(plant)),
-            next_pump: &time_to_string(state.next_pump),
-            consecutive_pump_count: state.consecutive_pump_count,
-            cooldown: state.cooldown,
-            dry: state.dry,
-            not_effective: state.not_effective,
-            out_of_work_hour: state.out_of_work_hour,
-            pump_error: state.pump_error,
-        };
-
-        match serde_json::to_string(&plant_dto) {
-            Ok(state) => {
-                let plant_topic = format!("/plant{}", plant + 1);
-                let _ = board.mqtt_publish(&config, &plant_topic, state.as_bytes());
-                //reduce speed as else messages will be dropped
-                Delay::new_default().delay_ms(200);
-            }
-            Err(err) => {
-                println!("Error publishing lightstate {}", err);
-            }
-        };
-    }
-}
-
 fn wait_infinity(wait_type: WaitType, reboot_now: Arc<AtomicBool>) -> ! {
     let delay = wait_type.blink_pattern();
 
@@ -963,40 +634,6 @@ fn main() {
     }
 }
 
-fn time_to_string_utc(value_option: Option<DateTime<Utc>>) -> String {
-    let converted = value_option.and_then(|utc| Some(utc.with_timezone(&TIME_ZONE)));
-    return time_to_string(converted);
-}
-
-fn time_to_string(value_option: Option<DateTime<Tz>>) -> String {
-    match value_option {
-        Some(value) => {
-            let europe_time = value.with_timezone(&TIME_ZONE);
-            if europe_time.year() > 2023 {
-                return europe_time.to_rfc3339();
-            } else {
-                //initial value of 0 in rtc memory
-                return "N/A".to_owned();
-            }
-        }
-        None => return "N/A".to_owned(),
-    };
-}
-
-fn sensor_to_string(value: &Option<u8>, error: &Option<SensorError>, enabled: bool) -> String {
-    if enabled {
-        match error {
-            Some(error) => return format!("{:?}", error),
-            None => match value {
-                Some(v) => return v.to_string(),
-                None => return "Error".to_owned(),
-            },
-        }
-    } else {
-        return "disabled".to_owned();
-    };
-}
-
 fn to_string<T: Display>(value: Result<T>) -> String {
     return match value {
         Ok(v) => v.to_string(),
@@ -1006,19 +643,7 @@ fn to_string<T: Display>(value: Result<T>) -> String {
     };
 }
 
-fn map_range_moisture(s: f32) -> Result<u8, SensorError> {
-    if s < FROM.0 {
-        return Err(SensorError::OpenCircuit { hz: s, min: FROM.0 });
-    }
-    if s > FROM.1 {
-        return Err(SensorError::ShortCircuit { hz: s, max: FROM.1 });
-    }
-    let tmp = TO.0 + (s - FROM.0) * (TO.1 - TO.0) / (FROM.1 - FROM.0);
-
-    return Ok(tmp as u8);
-}
-
-fn in_time_range(cur: &DateTime<Tz>, start: u8, end: u8) -> bool {
+pub fn in_time_range(cur: &DateTime<Tz>, start: u8, end: u8) -> bool {
     let curhour = cur.hour() as u8;
     //eg 10-14
     if start < end {
