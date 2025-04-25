@@ -80,7 +80,7 @@ impl TankState {
     }
 
     pub fn is_enabled(&self) -> bool {
-        matches!(self, TankState::TankSensorDisabled)
+        ! matches!(self, TankState::TankSensorDisabled)
     }
 
     pub fn warn_level(&self, config: &TankConfig) -> Result<bool, TankError> {
