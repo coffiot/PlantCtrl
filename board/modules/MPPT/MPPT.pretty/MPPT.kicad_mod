@@ -59,9 +59,9 @@
 		(end -37 25.75)
 		(stroke
 			(width 0.05)
-			(type default)
+			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "d893208d-94bf-4628-afce-16c271a81597")
 	)
 	(fp_line
@@ -69,9 +69,9 @@
 		(end 37 3.75)
 		(stroke
 			(width 0.05)
-			(type default)
+			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "e7c8e738-92f2-4bc1-b1c0-bfc6cdddb430")
 	)
 	(fp_line
@@ -79,9 +79,9 @@
 		(end 37 25.75)
 		(stroke
 			(width 0.05)
-			(type default)
+			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "bff1db86-47a1-47dd-bed5-8a9912edae2a")
 	)
 	(fp_line
@@ -89,9 +89,9 @@
 		(end -37 25.75)
 		(stroke
 			(width 0.05)
-			(type default)
+			(type solid)
 		)
-		(layer "Edge.Cuts")
+		(layer "F.SilkS")
 		(uuid "0c7608c2-fdf4-4830-90bc-0872989771ea")
 	)
 	(fp_text user "${REFERENCE}"
