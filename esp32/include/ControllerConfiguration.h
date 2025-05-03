@@ -127,7 +127,7 @@
 
 #define FIRMWARE_BASENAME "PlantControl"
 #define FIRMWARE_NAME FIRMWARE_BASENAME FIRMWARE_FEATURE1 FIRMWARE_FEATURE2
-#define FIRMWARE_VERSIONNMUMBER "3.014"
+#define FIRMWARE_VERSIONNMUMBER "3.020"
 
 #ifdef HWREVISION07
     #define FIRMWARE_VERSION FIRMWARE_VERSIONNMUMBER " HW0.7"
@@ -170,7 +170,7 @@
 
 #define TEMPERATUR_TIMEOUT              3000    /**< 3 Seconds timeout for the temperatures sensors */
 #define WATERSENSOR_TIMEOUT             3000    /**< 3 Seconds timeout for the water distance sensor */
-#define WATERSENSOR_CYCLE               3       /**< 5 sensor measurement are performed */
+#define WATERSENSOR_CYCLE               10      /**< 10 sensor measurement are performed */
 #define DS18B20_RESOLUTION              9       /**< 9bit temperature resolution -> 0.5°C steps */
 
 #define UTC_OFFSET_DE                   3600    /* UTC offset in seconds for Germany */
