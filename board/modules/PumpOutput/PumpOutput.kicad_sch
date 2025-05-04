@@ -2351,7 +2351,7 @@
 		)
 		(uuid "a692c3ed-8364-41a4-a25b-0517c8420c06")
 	)
-	(text "Address 0101-000  -> dec 40"
+	(text "Address 1000010  -> dec 66"
 		(exclude_from_sim no)
 		(at 70.358 47.498 0)
 		(effects

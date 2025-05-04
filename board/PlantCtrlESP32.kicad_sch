@@ -4924,6 +4924,12 @@
 		(uuid "c39add44-ba76-41fb-8f18-28fa0366e282")
 	)
 	(junction
+		(at 293.37 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ca4591fd-bdc7-468a-a08c-130470748ee6")
+	)
+	(junction
 		(at 72.39 341.63)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5714,6 +5720,16 @@
 			(type default)
 		)
 		(uuid "c80e2422-7139-49dc-b3f9-625263c3cdf8")
+	)
+	(wire
+		(pts
+			(xy 293.37 101.6) (xy 293.37 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cad969f2-74fc-4d70-ae1a-5f7c9f1fafe5")
 	)
 	(wire
 		(pts
@@ -7333,6 +7349,28 @@
 			)
 		)
 	)
+	(global_label "3_3V"
+		(shape input)
+		(at 104.14 208.28 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "79d88d61-bfc5-4b15-b256-dadcb85a8979")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 110.8668 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 278.13 72.39 270)
@@ -8147,6 +8185,28 @@
 			)
 		)
 	)
+	(global_label "3_3V"
+		(shape input)
+		(at 278.13 101.6 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bed21791-d498-49b3-b6f2-a4554cdd0f35")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 271.4032 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "VBAT"
 		(shape input)
 		(at 171.45 294.64 180)
@@ -8924,9 +8984,9 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005f109cd6")
-		(property "Reference" "1WIRE1"
+		(property "Reference" "1"
 			(at 268.7828 55.245 0)
 			(effects
 				(font
@@ -9013,7 +9073,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "1WIRE1")
+					(reference "1")
 					(unit 1)
 				)
 			)
@@ -9138,7 +9198,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-0000603d3402")
-		(property "Reference" "C5"
+		(property "Reference" "C3"
 			(at 91.059 106.5784 0)
 			(effects
 				(font
@@ -9233,7 +9293,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "C5")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -9356,7 +9416,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-0000603dfa42")
-		(property "Reference" "R2"
+		(property "Reference" "R7"
 			(at 54.61 88.7222 90)
 			(effects
 				(font
@@ -9449,7 +9509,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R2")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -9462,9 +9522,9 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "00000000-0000-0000-0000-0000603e007d")
-		(property "Reference" "C2"
+		(property "Reference" "C4"
 			(at 39.2684 100.711 0)
 			(effects
 				(font
@@ -9559,7 +9619,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "C2")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -9572,9 +9632,9 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "00000000-0000-0000-0000-00006053dad5")
-		(property "Reference" "C4"
+		(property "Reference" "C2"
 			(at 66.929 98.9584 0)
 			(effects
 				(font
@@ -9669,7 +9729,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "C4")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -9685,7 +9745,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00006068f329")
-		(property "Reference" "J2"
+		(property "Reference" "J3"
 			(at 58.674 139.7 0)
 			(effects
 				(font
@@ -9771,7 +9831,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "J2")
+					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -9784,9 +9844,9 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "00000000-0000-0000-0000-0000606ef146")
-		(property "Reference" "R5"
+		(property "Reference" "R8"
 			(at 75.1078 90.17 90)
 			(effects
 				(font
@@ -9879,7 +9939,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R5")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -10002,7 +10062,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-000060983db3")
-		(property "Reference" "R1"
+		(property "Reference" "R5"
 			(at 54.61 54.4322 90)
 			(effects
 				(font
@@ -10095,7 +10155,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R1")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -10108,7 +10168,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "00000000-0000-0000-0000-000060983dba")
 		(property "Reference" "C1"
 			(at 39.2684 66.421 0)
@@ -10218,9 +10278,9 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "00000000-0000-0000-0000-000060983dcc")
-		(property "Reference" "C3"
+		(property "Reference" "C5"
 			(at 66.929 65.9384 0)
 			(effects
 				(font
@@ -10315,7 +10375,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "C3")
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -10328,9 +10388,9 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "00000000-0000-0000-0000-000060983dd4")
-		(property "Reference" "R4"
+		(property "Reference" "R6"
 			(at 75.1078 55.88 90)
 			(effects
 				(font
@@ -10423,7 +10483,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R4")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -10439,7 +10499,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-000060b6bc6e")
-		(property "Reference" "D6"
+		(property "Reference" "D7"
 			(at 290.195 63.5 0)
 			(effects
 				(font
@@ -10536,7 +10596,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D6")
+					(reference "D7")
 					(unit 1)
 				)
 			)
@@ -10549,7 +10609,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "00000000-0000-0000-0000-000060bfab84")
 		(property "Reference" "R3"
 			(at 75.1078 45.72 90)
@@ -10762,7 +10822,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0763e0ef-5cb9-477c-8236-5fa2521f9786")
-		(property "Reference" "R10"
+		(property "Reference" "R21"
 			(at 18.796 350.52 90)
 			(effects
 				(font
@@ -10855,7 +10915,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R10")
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -10870,7 +10930,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0baa06f1-57fc-4bb6-8e35-f09b7fef14cd")
-		(property "Reference" "R18"
+		(property "Reference" "R19"
 			(at 283.21 59.69 0)
 			(effects
 				(font
@@ -10965,7 +11025,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R18")
+					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -10980,7 +11040,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "19b9e0b1-6f3d-4e49-8289-aacdafbe4fd8")
-		(property "Reference" "J7"
+		(property "Reference" "J4"
 			(at 336.55 107.95 90)
 			(effects
 				(font
@@ -11067,7 +11127,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "J7")
+					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -11192,10 +11252,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "1fc30857-6cc9-4908-b39c-f3627781ee69")
-		(property "Reference" "U8"
+		(property "Reference" "U4"
 			(at 187.96 299.0849 0)
 			(effects
 				(font
@@ -11293,7 +11353,7 @@
 		(instances
 			(project ""
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "U8")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -11308,7 +11368,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2676c7a6-4040-4f13-9b09-1eccd0cdb6e9")
-		(property "Reference" "D4"
+		(property "Reference" "D3"
 			(at 63.5 245.745 0)
 			(effects
 				(font
@@ -11405,7 +11465,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D4")
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -11421,7 +11481,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "29a99dcf-03b8-455c-9a6e-1aa5041f1ee7")
-		(property "Reference" "D80"
+		(property "Reference" "D9"
 			(at 88.646 341.63 0)
 			(effects
 				(font
@@ -11518,7 +11578,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D80")
+					(reference "D9")
 					(unit 1)
 				)
 			)
@@ -11534,7 +11594,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2d00b761-f178-4a0d-b609-4699bcd00202")
-		(property "Reference" "R21"
+		(property "Reference" "R22"
 			(at 58.166 350.52 90)
 			(effects
 				(font
@@ -11627,7 +11687,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R21")
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -11642,7 +11702,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2fd701fa-11d7-4d9e-80e3-a6c395cbea14")
-		(property "Reference" "R6"
+		(property "Reference" "R4"
 			(at 102.87 51.562 0)
 			(effects
 				(font
@@ -11651,7 +11711,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5k"
+		(property "Value" "5.1k"
 			(at 103.124 49.53 0)
 			(effects
 				(font
@@ -11737,7 +11797,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R6")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -11752,7 +11812,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "34333b78-1f22-4495-8ee9-3bdd9ee609b0")
-		(property "Reference" "R17"
+		(property "Reference" "R16"
 			(at 287.528 116.9416 0)
 			(effects
 				(font
@@ -11847,7 +11907,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R17")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -11862,7 +11922,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "345969a1-6815-4f15-b3a7-8dc3e9ad8d68")
-		(property "Reference" "R14"
+		(property "Reference" "R11"
 			(at 95.758 251.5616 0)
 			(effects
 				(font
@@ -11957,7 +12017,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R14")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -11970,7 +12030,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "34b56029-ee83-4edd-86f8-aaed0fe4a6f4")
 		(property "Reference" "CD1"
 			(at 149.606 114.808 90)
@@ -11980,7 +12040,7 @@
 				)
 			)
 		)
-		(property "Value" "GREEN"
+		(property "Value" "LED GREEN"
 			(at 149.606 117.348 90)
 			(effects
 				(font
@@ -12191,10 +12251,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4c5b5fb3-3695-4abb-aa52-3c3f076f93f8")
-		(property "Reference" "D79"
+		(property "Reference" "D8"
 			(at 69.596 339.4075 0)
 			(effects
 				(font
@@ -12202,7 +12262,7 @@
 				)
 			)
 		)
-		(property "Value" "BLUE"
+		(property "Value" "LED WHITE"
 			(at 72.136 339.4075 0)
 			(effects
 				(font
@@ -12287,7 +12347,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D79")
+					(reference "D8")
 					(unit 1)
 				)
 			)
@@ -12303,7 +12363,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4e525870-011e-4e71-85da-d397b93fa159")
-		(property "Reference" "R11"
+		(property "Reference" "R9"
 			(at 144.78 106.6799 0)
 			(effects
 				(font
@@ -12312,7 +12372,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "4k"
+		(property "Value" "4.7k"
 			(at 144.78 109.2199 0)
 			(effects
 				(font
@@ -12398,7 +12458,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R11")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -12414,7 +12474,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "5958d8d9-6113-4f30-8645-47dd1d2274e5")
-		(property "Reference" "J6"
+		(property "Reference" "J5"
 			(at 225.044 115.57 0)
 			(effects
 				(font
@@ -12503,7 +12563,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "J6")
+					(reference "J5")
 					(unit 1)
 				)
 			)
@@ -12518,7 +12578,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "6005167a-21dc-4561-947b-2ad531f83b3d")
-		(property "Reference" "R13"
+		(property "Reference" "R15"
 			(at 224.6122 118.11 90)
 			(effects
 				(font
@@ -12611,6 +12671,117 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 289.56 101.6 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "603683a9-351f-4bfc-8f99-376fc7f1ace4")
+		(property "Reference" "R13"
+			(at 288.2899 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 290.8299 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 289.56 99.822 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 289.56 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 289.56 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C95781"
+			(at 289.56 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 289.56 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 289.56 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 289.56 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 289.56 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "585dc265-7a76-4f95-8660-f4e13efa8629")
+		)
+		(pin "2"
+			(uuid "96e61a58-5831-4429-963d-0999f2e6ace5")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
 					(reference "R13")
 					(unit 1)
 				)
@@ -12627,7 +12798,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "63501da7-4e8a-4e8f-bc63-8b2c9f634381")
-		(property "Reference" "Q2"
+		(property "Reference" "Q3"
 			(at 36.576 346.71 90)
 			(effects
 				(font
@@ -12723,7 +12894,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "Q2")
+					(reference "Q3")
 					(unit 1)
 				)
 			)
@@ -12738,7 +12909,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "67ed0d15-b7a8-4b03-a8f1-bbc995d6637a")
-		(property "Reference" "D3"
+		(property "Reference" "D1"
 			(at 33.02 245.745 0)
 			(effects
 				(font
@@ -12835,7 +13006,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D3")
+					(reference "D1")
 					(unit 1)
 				)
 			)
@@ -12850,7 +13021,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "69123196-83de-4a2b-aa72-75fa4117fe1c")
-		(property "Reference" "R16"
+		(property "Reference" "R14"
 			(at 280.5684 116.078 0)
 			(effects
 				(font
@@ -12945,7 +13116,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R16")
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -12961,7 +13132,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6f9fec65-44e1-4084-b660-9f0a5d6dd807")
-		(property "Reference" "R22"
+		(property "Reference" "R17"
 			(at 77.47 328.295 0)
 			(effects
 				(font
@@ -12970,7 +13141,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "5k"
+		(property "Value" "4.7k"
 			(at 77.47 330.835 0)
 			(effects
 				(font
@@ -13056,7 +13227,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R22")
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -13069,10 +13240,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "7bcb66a8-8a40-4f92-a2bb-1c75860cd80f")
-		(property "Reference" "J4"
+		(property "Reference" "J2"
 			(at 110.49 67.31 90)
 			(effects
 				(font
@@ -13168,7 +13339,7 @@
 		(instances
 			(project ""
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "J4")
+					(reference "J2")
 					(unit 1)
 				)
 			)
@@ -13184,7 +13355,7 @@
 		(on_board yes)
 		(dnp yes)
 		(uuid "809ba94c-b054-4325-aa4d-0544348446ae")
-		(property "Reference" "J5"
+		(property "Reference" "J1"
 			(at 176.784 115.57 0)
 			(effects
 				(font
@@ -13273,7 +13444,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "J5")
+					(reference "J1")
 					(unit 1)
 				)
 			)
@@ -13286,10 +13457,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "81428cc7-a2dd-4d15-9dac-f3ddcb0103c5")
-		(property "Reference" "U2"
+		(property "Reference" "U5"
 			(at 118.11 148.59 0)
 			(effects
 				(font
@@ -13400,7 +13571,7 @@
 		(instances
 			(project ""
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "U2")
+					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -13413,10 +13584,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "88feae08-49c6-4fc2-bdef-83122d86f68c")
-		(property "Reference" "D1"
+		(property "Reference" "D2"
 			(at 119.38 109.5375 0)
 			(effects
 				(font
@@ -13424,7 +13595,7 @@
 				)
 			)
 		)
-		(property "Value" "RED"
+		(property "Value" "LED RED"
 			(at 116.84 109.5375 0)
 			(effects
 				(font
@@ -13509,7 +13680,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D1")
+					(reference "D2")
 					(unit 1)
 				)
 			)
@@ -13524,7 +13695,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "95a7503e-8c47-4b3b-96d7-4ec0c7eda9b2")
-		(property "Reference" "R12"
+		(property "Reference" "R10"
 			(at 83.82 252.73 0)
 			(effects
 				(font
@@ -13619,7 +13790,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R12")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -13634,7 +13805,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "96fc41d4-55b0-4afa-bb2b-7675a5f8c081")
-		(property "Reference" "D8"
+		(property "Reference" "D6"
 			(at 329.184 122.428 0)
 			(effects
 				(font
@@ -13731,7 +13902,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D8")
+					(reference "D6")
 					(unit 1)
 				)
 			)
@@ -13747,7 +13918,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "971cfc76-cc23-45b8-94aa-891e42c442a6")
-		(property "Reference" "C15"
+		(property "Reference" "C7"
 			(at 81.28 307.086 90)
 			(effects
 				(font
@@ -13840,7 +14011,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "C15")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -13958,7 +14129,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ac6814fd-e543-4f09-ac1d-8df42897f23f")
-		(property "Reference" "R20"
+		(property "Reference" "R18"
 			(at 38.1 328.295 0)
 			(effects
 				(font
@@ -13967,7 +14138,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "5k"
+		(property "Value" "4.7k"
 			(at 38.1 330.835 0)
 			(effects
 				(font
@@ -14053,7 +14224,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R20")
+					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -14066,10 +14237,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b128e395-fddf-47b6-a28b-49893d2381ad")
-		(property "Reference" "U6"
+		(property "Reference" "U7"
 			(at 160.02 160.02 0)
 			(effects
 				(font
@@ -14157,7 +14328,7 @@
 		(instances
 			(project ""
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "U6")
+					(reference "U7")
 					(unit 1)
 				)
 			)
@@ -14170,10 +14341,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b2acf35b-8527-41bc-b122-745761ed8c05")
-		(property "Reference" "D78"
+		(property "Reference" "D10"
 			(at 30.226 339.4075 0)
 			(effects
 				(font
@@ -14181,7 +14352,7 @@
 				)
 			)
 		)
-		(property "Value" "BLUE"
+		(property "Value" "LED WHITE"
 			(at 32.766 339.4075 0)
 			(effects
 				(font
@@ -14266,7 +14437,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D78")
+					(reference "D10")
 					(unit 1)
 				)
 			)
@@ -14282,7 +14453,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b3b9b2dc-8f3e-47fa-8bd9-ea9243d8e89c")
-		(property "Reference" "D77"
+		(property "Reference" "D11"
 			(at 49.276 341.63 0)
 			(effects
 				(font
@@ -14379,7 +14550,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D77")
+					(reference "D11")
 					(unit 1)
 				)
 			)
@@ -14395,7 +14566,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b815d75e-6daf-4449-9190-a465a30fc8df")
-		(property "Reference" "Q3"
+		(property "Reference" "Q2"
 			(at 75.946 346.71 90)
 			(effects
 				(font
@@ -14491,7 +14662,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "Q3")
+					(reference "Q2")
 					(unit 1)
 				)
 			)
@@ -14507,7 +14678,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c211169f-8fd1-42ea-b91f-914ea468ce14")
-		(property "Reference" "R15"
+		(property "Reference" "R23"
 			(at 58.166 341.63 90)
 			(effects
 				(font
@@ -14600,7 +14771,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R15")
+					(reference "R23")
 					(unit 1)
 				)
 			)
@@ -14616,7 +14787,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cb3292d2-1d2a-48cb-860d-d33a7425bcbf")
-		(property "Reference" "R19"
+		(property "Reference" "R12"
 			(at 309.88 107.442 90)
 			(effects
 				(font
@@ -14624,7 +14795,7 @@
 				)
 			)
 		)
-		(property "Value" "50"
+		(property "Value" "51"
 			(at 309.88 109.982 90)
 			(effects
 				(font
@@ -14709,7 +14880,115 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R19")
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 281.94 101.6 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cd8e3b69-61de-41bc-844c-25436b2f6eab")
+		(property "Reference" "CD2"
+			(at 281.178 94.234 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED GREEN"
+			(at 283.718 94.234 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 281.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 281.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 281.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C84256"
+			(at 281.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 281.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 281.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 281.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 281.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "527e6eed-4d27-404a-a8dd-3cedbf2146fd")
+		)
+		(pin "2"
+			(uuid "626e25c5-08f0-4054-b8ae-93b662859aa4")
+		)
+		(instances
+			(project "PlantCtrlESP32"
+				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
+					(reference "CD2")
 					(unit 1)
 				)
 			)
@@ -14724,7 +15003,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "dd4f8d6c-4bcc-48a6-bff3-34beb1fa1e55")
-		(property "Reference" "R7"
+		(property "Reference" "R2"
 			(at 118.11 52.832 0)
 			(effects
 				(font
@@ -14733,7 +15012,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5k"
+		(property "Value" "5.1k"
 			(at 118.11 54.61 0)
 			(effects
 				(font
@@ -14819,7 +15098,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R7")
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -14834,7 +15113,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ddc40b3b-a9ae-4be9-835d-514210214c32")
-		(property "Reference" "D7"
+		(property "Reference" "D4"
 			(at 328.93 98.425 0)
 			(effects
 				(font
@@ -14931,7 +15210,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "D7")
+					(reference "D4")
 					(unit 1)
 				)
 			)
@@ -14947,7 +15226,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ee6c797b-3de3-4642-9429-536ccc47bb9f")
-		(property "Reference" "C14"
+		(property "Reference" "C8"
 			(at 41.91 307.086 90)
 			(effects
 				(font
@@ -15040,7 +15319,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "C14")
+					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -15053,10 +15332,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "efff44ca-5f6c-46f5-8cc3-b6a02bc763db")
-		(property "Reference" "U4"
+		(property "Reference" "U3"
 			(at 92.075 185.42 0)
 			(effects
 				(font
@@ -15167,7 +15446,7 @@
 		(instances
 			(project ""
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "U4")
+					(reference "U3")
 					(unit 1)
 				)
 			)
@@ -15183,7 +15462,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f004ca63-6057-4b8e-8bd7-b9409f600b3f")
-		(property "Reference" "R8"
+		(property "Reference" "R1"
 			(at 118.11 115.57 90)
 			(effects
 				(font
@@ -15276,7 +15555,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R8")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -15292,7 +15571,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f1726545-0a16-42e3-bda5-9cd6d7eaa8f9")
-		(property "Reference" "R9"
+		(property "Reference" "R20"
 			(at 18.796 341.63 90)
 			(effects
 				(font
@@ -15385,7 +15664,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "R9")
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -15398,10 +15677,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "f1e65cad-4179-482d-ac28-4c29a1e700a1")
-		(property "Reference" "U5"
+		(property "Reference" "U6"
 			(at 165.1 221.6149 0)
 			(effects
 				(font
@@ -15505,7 +15784,7 @@
 		(instances
 			(project ""
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "U5")
+					(reference "U6")
 					(unit 1)
 				)
 			)
@@ -15518,10 +15797,10 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "f24c02f7-40e2-495d-bbab-14839d2b6182")
-		(property "Reference" "J1"
+		(property "Reference" "J6"
 			(at 35.56 190.5 90)
 			(effects
 				(font
@@ -15617,7 +15896,7 @@
 		(instances
 			(project ""
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "J1")
+					(reference "J6")
 					(unit 1)
 				)
 			)
@@ -15633,7 +15912,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f7232738-47a5-44b3-868d-eabb66b56887")
-		(property "Reference" "U3"
+		(property "Reference" "U2"
 			(at 204.47 49.53 0)
 			(effects
 				(font
@@ -15998,7 +16277,7 @@
 		(instances
 			(project "PlantCtrlESP32"
 				(path "/c26e8d55-0b6e-4c4e-b7c8-b1fed973201c"
-					(reference "U3")
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -16011,7 +16290,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "f7926f69-e32e-47e6-b64b-89bf25789c10")
 		(property "Reference" "U1"
