@@ -593,190 +593,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R_Shunt"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "R"
-				(at -4.445 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "R_Shunt"
-				(at -2.54 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Shunt resistor"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "R res shunt resistor"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "R_*Shunt*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "R_Shunt_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -2.54) (xy 1.27 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_Shunt_1_1"
-				(pin passive line
-					(at 0 5.08 270)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -5.08 90)
-					(length 2.54)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 2.54 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 -2.54 180)
-					(length 2.54)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Diode:BAS40-04"
 			(pin_names
 				(offset 1.016)
@@ -2415,6 +2231,12 @@
 		(uuid "4396d9fd-e4b3-4774-89c0-f5879b587ea9")
 	)
 	(junction
+		(at 36.83 85.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "50facde5-c849-43d8-9b86-fae1afb52c8a")
+	)
+	(junction
 		(at 276.86 200.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2451,6 +2273,12 @@
 		(uuid "78e83bad-91e3-4858-9956-66ba0240bfef")
 	)
 	(junction
+		(at 38.1 77.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7c52ad28-f246-4488-981a-94a88c75e0ef")
+	)
+	(junction
 		(at 153.67 106.68)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2461,6 +2289,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "94038c3f-a8df-486c-9c85-7d546ccf7920")
+	)
+	(junction
+		(at 38.1 85.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9691379e-03c5-4356-a84d-995a6f4284dd")
 	)
 	(junction
 		(at 243.84 200.66)
@@ -2503,6 +2337,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c79d365a-7eb5-4e17-a150-46b714151130")
+	)
+	(junction
+		(at 36.83 77.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c7b1301d-d308-4c17-a26d-b8bee9e65bbc")
 	)
 	(junction
 		(at 213.36 200.66)
@@ -2621,6 +2461,16 @@
 			(type default)
 		)
 		(uuid "11ad0b0e-d605-4139-9c31-76050fb20950")
+	)
+	(wire
+		(pts
+			(xy 40.64 77.47) (xy 38.1 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13d97c0b-b70b-49c9-aee8-997f1f330cae")
 	)
 	(wire
 		(pts
@@ -2794,6 +2644,16 @@
 	)
 	(wire
 		(pts
+			(xy 36.83 76.2) (xy 36.83 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d75715b-5c03-4f74-962e-65303cc18dcc")
+	)
+	(wire
+		(pts
 			(xy 158.75 106.68) (xy 161.29 106.68)
 		)
 		(stroke
@@ -2964,6 +2824,16 @@
 	)
 	(wire
 		(pts
+			(xy 40.64 83.82) (xy 40.64 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e7fb4b0-87a6-438b-8d87-5f176f93d6c3")
+	)
+	(wire
+		(pts
 			(xy 270.51 213.36) (xy 265.43 213.36)
 		)
 		(stroke
@@ -3011,6 +2881,16 @@
 			(type default)
 		)
 		(uuid "760f68c3-55c4-4d63-b9d1-1242153327ac")
+	)
+	(wire
+		(pts
+			(xy 35.56 77.47) (xy 36.83 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77bf4909-a56c-4f8d-a61a-7f5fa4f91e92")
 	)
 	(wire
 		(pts
@@ -3184,6 +3064,36 @@
 	)
 	(wire
 		(pts
+			(xy 36.83 85.09) (xy 38.1 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a60e5812-7a8a-4db3-bf7a-9e5827aab165")
+	)
+	(wire
+		(pts
+			(xy 36.83 77.47) (xy 38.1 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a74e0287-43ed-4a83-a2e5-58597c0b71ad")
+	)
+	(wire
+		(pts
+			(xy 40.64 78.74) (xy 40.64 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a757fb93-eac8-4231-94e7-e6b64d10a357")
+	)
+	(wire
+		(pts
 			(xy 177.8 213.36) (xy 172.72 213.36)
 		)
 		(stroke
@@ -3264,6 +3174,16 @@
 	)
 	(wire
 		(pts
+			(xy 36.83 85.09) (xy 36.83 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4069663-4cfa-4aa6-97c3-bc3f1da5fcc2")
+	)
+	(wire
+		(pts
 			(xy 243.84 168.91) (xy 243.84 200.66)
 		)
 		(stroke
@@ -3301,6 +3221,16 @@
 			(type default)
 		)
 		(uuid "c8d6b6fe-9173-45b5-904c-d6a48c165dfb")
+	)
+	(wire
+		(pts
+			(xy 40.64 85.09) (xy 38.1 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb9c59ae-5f9e-4b3b-ba2b-b145eb8a3682")
 	)
 	(wire
 		(pts
@@ -3401,6 +3331,16 @@
 			(type default)
 		)
 		(uuid "e3e23ab7-a47a-492a-8f7f-b8876d21c5ce")
+	)
+	(wire
+		(pts
+			(xy 35.56 85.09) (xy 36.83 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e45e4aa6-79d6-4533-8f3c-950a8c425958")
 	)
 	(wire
 		(pts
@@ -5447,6 +5387,91 @@
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
 					(reference "PUMP_D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 35.56 81.28 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "06c66de4-05db-4145-a783-1ccae1cba266")
+		(property "Reference" "R22"
+			(at 29.21 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100mOhm"
+			(at 31.75 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 37.338 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 35.56 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 35.56 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Field5" ""
+			(at 35.56 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C25334"
+			(at 35.56 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "621f9ffa-bc53-4f17-8c67-70556274e5d5")
+		)
+		(pin "1"
+			(uuid "6c18da2f-eff2-4a53-8887-8bcae3c50e33")
+		)
+		(instances
+			(project "PumpOutput"
+				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -8116,88 +8141,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Shunt")
-		(at 36.83 81.28 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "a1bb7c77-426c-4d47-bf3d-412e55f41696")
-		(property "Reference" "R1"
-			(at 31.115 81.28 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0.06"
-			(at 33.655 81.28 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "board:R_Shunt_Vishay_WSK2512_6332Metric_T1.19mm"
-			(at 35.052 81.28 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 36.83 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 36.83 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC_PART_NUMBER" "C252688"
-			(at 36.83 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e0a8ea80-0f81-4231-b874-03b9f5249a2e")
-		)
-		(pin "2"
-			(uuid "bcf029db-6ab1-45fd-8230-ea25cd4b8e39")
-		)
-		(pin "3"
-			(uuid "c3fc705b-3f3f-4a16-a58f-f5731609e069")
-		)
-		(pin "4"
-			(uuid "3f9ec63d-9486-46fd-80da-2e3026ee305c")
-		)
-		(instances
-			(project "PumpOutput"
-				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 107.95 209.55 0)
 		(unit 1)
@@ -9562,6 +9505,91 @@
 			(project "PumpOutput"
 				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
 					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 38.1 81.28 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cd915e50-d838-4be3-a347-a21c637844fb")
+		(property "Reference" "R23"
+			(at 31.75 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100mOhm"
+			(at 34.29 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 39.878 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 38.1 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 38.1 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Field5" ""
+			(at 38.1 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC_PART_NUMBER" "C25334"
+			(at 38.1 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "7fe843c2-c5dd-443c-ae77-3b0b38ae2e61")
+		)
+		(pin "1"
+			(uuid "ff40a99b-897c-44a2-95ab-a9ce9db21ed7")
+		)
+		(instances
+			(project "PumpOutput"
+				(path "/fa7c93d2-7670-4cd5-85ee-82ddfb7f2ba1"
+					(reference "R23")
 					(unit 1)
 				)
 			)
