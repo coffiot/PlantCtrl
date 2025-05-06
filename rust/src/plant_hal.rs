@@ -545,9 +545,7 @@ impl PlantCtrlBoard<'_> {
     }
 
     pub fn consecutive_pump_count(&mut self, plant: usize) -> u32 {
-        unsafe {
-            CONSECUTIVE_WATERING_PLANT[plant]
-        }
+        unsafe { CONSECUTIVE_WATERING_PLANT[plant] }
     }
 
     pub fn fault(&self, plant: usize, enable: bool) {
@@ -568,9 +566,7 @@ impl PlantCtrlBoard<'_> {
     }
 
     pub fn low_voltage_in_cycle(&mut self) -> bool {
-        unsafe {
-            LOW_VOLTAGE_DETECTED
-        }
+        unsafe { LOW_VOLTAGE_DETECTED }
     }
 
     pub fn any_pump(&mut self, enable: bool) -> Result<()> {
@@ -639,8 +635,7 @@ impl PlantCtrlBoard<'_> {
             self.sensor_multiplexer(sensor_channel)?;
 
             self.shift_register.decompose()[MS_4].set_low()?;
-            self.shift_register.decompose()[SENSOR_ON]
-                .set_high()?;
+            self.shift_register.decompose()[SENSOR_ON].set_high()?;
 
             let delay = Delay::new_default();
             let measurement = 100; // TODO what is this scaling factor? what is its purpose?
@@ -652,8 +647,7 @@ impl PlantCtrlBoard<'_> {
             delay.delay_ms(measurement);
             self.signal_counter.counter_pause()?;
             self.shift_register.decompose()[MS_4].set_high()?;
-            self.shift_register.decompose()[SENSOR_ON]
-                .set_low()?;
+            self.shift_register.decompose()[SENSOR_ON].set_low()?;
             delay.delay_ms(10);
             let unscaled = self.signal_counter.get_counter_value()? as i32;
             let hz = unscaled as f32 * factor;
@@ -804,7 +798,7 @@ impl PlantCtrlBoard<'_> {
         }
 
         //destroy backup header
-        let dummy : [u8;0] = [];
+        let dummy: [u8; 0] = [];
         self.backup_config(&dummy)?;
 
         Ok(())
@@ -812,9 +806,7 @@ impl PlantCtrlBoard<'_> {
 
     pub fn get_rtc_time(&mut self) -> Result<DateTime<Utc>> {
         match self.rtc.datetime() {
-            OkStd(rtc_time) => {
-                Ok(rtc_time.and_utc())
-            }
+            OkStd(rtc_time) => Ok(rtc_time.and_utc()),
             Err(err) => {
                 bail!("Error getting rtc time {:?}", err)
             }
@@ -1037,7 +1029,7 @@ impl PlantCtrlBoard<'_> {
 
                             let mut wait_for_roundtrip = 0;
                             while wait_for_roundtrip < 100 {
-                                wait_for_roundtrip+=1;
+                                wait_for_roundtrip += 1;
                                 match round_trip_ok.load(std::sync::atomic::Ordering::Relaxed) {
                                     true => {
                                         println!("Round trip registered, proceeding");
@@ -1094,12 +1086,7 @@ impl PlantCtrlBoard<'_> {
             println!("Some error assembling full_topic 2");
             bail!("Some error assembling full_topic 2")
         };
-        let publish = client.publish(
-            &full_topic,
-            ExactlyOnce,
-            true,
-            message,
-        );
+        let publish = client.publish(&full_topic, ExactlyOnce, true, message);
         Delay::new(10).delay_ms(50);
         match publish {
             OkStd(message_id) => {
@@ -1109,7 +1096,7 @@ impl PlantCtrlBoard<'_> {
                     String::from_utf8_lossy(message),
                     message_id
                 );
-                 Ok(())
+                Ok(())
             }
             Err(err) => {
                 println!(

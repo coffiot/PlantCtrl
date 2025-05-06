@@ -82,10 +82,12 @@ fn get_time(
 ) -> Result<Option<std::string::String>, anyhow::Error> {
     let mut board = BOARD_ACCESS.lock().unwrap();
     let native = board
-        .time().map(|t| t.to_rfc3339())
+        .time()
+        .map(|t| t.to_rfc3339())
         .unwrap_or("error".to_string());
     let rtc = board
-        .get_rtc_time().map(|t| t.to_rfc3339())
+        .get_rtc_time()
+        .map(|t| t.to_rfc3339())
         .unwrap_or("error".to_string());
 
     let data = LoadData {
@@ -136,8 +138,6 @@ fn get_live_moisture(
 
     anyhow::Ok(Some(json))
 }
-
-
 
 fn get_config(
     _request: &mut Request<&mut EspHttpConnection>,
@@ -373,16 +373,12 @@ fn flash_bq(filename: &str, dryrun: bool) -> anyhow::Result<()> {
     anyhow::Ok(())
 }
 
-
-
 fn query_param(uri: &str, param_name: &str) -> Option<std::string::String> {
     println!("{uri} get {param_name}");
     let parsed = Url::parse(&format!("http://127.0.0.1/{uri}")).unwrap();
     let value = parsed.query_pairs().find(|it| it.0 == param_name);
     match value {
-        Some(found) => {
-            Some(found.1.into_owned())
-        }
+        Some(found) => Some(found.1.into_owned()),
         None => None,
     }
 }
@@ -677,7 +673,6 @@ pub fn httpd(reboot_now: Arc<AtomicBool>) -> Box<EspHttpServer<'static>> {
         .unwrap();
     server
 }
-
 
 fn cors_response(
     request: Request<&mut EspHttpConnection>,
