@@ -17,12 +17,12 @@ pub enum TankError {
 }
 
 pub enum TankState {
-    TankSensorPresent(f32),
-    TankSensorError(TankError),
-    TankSensorDisabled,
+    Present(f32),
+    Error(TankError),
+    Disabled,
 }
 
-fn raw_volatge_to_divider_percent(raw_value_mv: f32) -> Result<f32, TankError> {
+fn raw_voltage_to_divider_percent(raw_value_mv: f32) -> Result<f32, TankError> {
     if raw_value_mv > OPEN_TANK_VOLTAGE {
         return Err(TankError::SensorMissing(raw_value_mv));
     }
@@ -37,7 +37,7 @@ fn raw_voltage_to_tank_fill_percent(
     raw_value_mv: f32,
     config: &TankConfig,
 ) -> Result<f32, TankError> {
-    let divider_percent = raw_volatge_to_divider_percent(raw_value_mv)?;
+    let divider_percent = raw_voltage_to_divider_percent(raw_value_mv)?;
     if divider_percent < config.tank_empty_percent.into()
         || divider_percent > config.tank_full_percent.into()
     {
@@ -56,9 +56,9 @@ fn raw_voltage_to_tank_fill_percent(
 impl TankState {
     pub fn left_ml(&self, config: &TankConfig) -> Result<f32, TankError> {
         match self {
-            TankState::TankSensorDisabled => Err(TankError::SensorDisabled),
-            TankState::TankSensorError(err) => Err(err.clone()),
-            TankState::TankSensorPresent(raw_value_mv) => {
+            TankState::Disabled => Err(TankError::SensorDisabled),
+            TankState::Error(err) => Err(err.clone()),
+            TankState::Present(raw_value_mv) => {
                 let tank_fill_percent = raw_voltage_to_tank_fill_percent(*raw_value_mv, config)?;
                 Ok(config.tank_useable_ml as f32 * tank_fill_percent / 100.)
             }
@@ -66,9 +66,9 @@ impl TankState {
     }
     pub fn enough_water(&self, config: &TankConfig) -> Result<bool, TankError> {
         match self {
-            TankState::TankSensorDisabled => Err(TankError::SensorDisabled),
-            TankState::TankSensorError(err) => Err(err.clone()),
-            TankState::TankSensorPresent(raw_value_mv) => {
+            TankState::Disabled => Err(TankError::SensorDisabled),
+            TankState::Error(err) => Err(err.clone()),
+            TankState::Present(raw_value_mv) => {
                 let tank_fill_percent = raw_voltage_to_tank_fill_percent(*raw_value_mv, config)?;
                 if tank_fill_percent > config.tank_empty_percent.into() {
                     Ok(true)
@@ -80,14 +80,14 @@ impl TankState {
     }
 
     pub fn is_enabled(&self) -> bool {
-        matches!(self, TankState::TankSensorDisabled)
+        matches!(self, TankState::Disabled)
     }
 
     pub fn warn_level(&self, config: &TankConfig) -> Result<bool, TankError> {
         match self {
-            TankState::TankSensorDisabled => Err(TankError::SensorDisabled),
-            TankState::TankSensorError(err) => Err(err.clone()),
-            TankState::TankSensorPresent(raw_value_mv) => {
+            TankState::Disabled => Err(TankError::SensorDisabled),
+            TankState::Error(err) => Err(err.clone()),
+            TankState::Present(raw_value_mv) => {
                 let tank_fill_percent = raw_voltage_to_tank_fill_percent(*raw_value_mv, config);
                 match tank_fill_percent {
                     Ok(value) => {
@@ -108,11 +108,11 @@ impl TankState {
 
     pub fn got_error(&self, config: &TankConfig) -> Option<TankError> {
         match self {
-            TankState::TankSensorPresent(raw_value_mv) => {
+            TankState::Present(raw_value_mv) => {
                 raw_voltage_to_tank_fill_percent(*raw_value_mv, config).err()
             }
-            TankState::TankSensorError(err) => Some(err.clone()),
-            TankState::TankSensorDisabled => Some(TankError::SensorDisabled),
+            TankState::Error(err) => Some(err.clone()),
+            TankState::Disabled => Some(TankError::SensorDisabled),
         }
     }
 
@@ -130,10 +130,10 @@ impl TankState {
             Ok(left_ml) => Some(left_ml),
         };
         let enough_water = self.enough_water(config).unwrap_or(false); //NOTE: is this correct if there is an error assume not enough water?
-        let warn_level = self.warn_level(config).unwrap_or(false); //NOTE: should no warn level be triggered if there is an error?
+        let warn_level = self.warn_level(config).unwrap_or(false); //NOTE: should warn level be triggered if there is an error?
         let raw = match self {
-            TankState::TankSensorDisabled | TankState::TankSensorError(_) => None,
-            TankState::TankSensorPresent(raw_value_mv) => Some(*raw_value_mv),
+            TankState::Disabled | TankState::Error(_) => None,
+            TankState::Present(raw_value_mv) => Some(*raw_value_mv),
         };
 
         let percent = match raw {
@@ -163,30 +163,30 @@ pub fn determine_tank_state(
 ) -> TankState {
     if config.tank.tank_sensor_enabled {
         match board.tank_sensor_voltage() {
-            Ok(raw_sensor_value_mv) => TankState::TankSensorPresent(raw_sensor_value_mv),
-            Err(err) => TankState::TankSensorError(TankError::BoardError(err.to_string())),
+            Ok(raw_sensor_value_mv) => TankState::Present(raw_sensor_value_mv),
+            Err(err) => TankState::Error(TankError::BoardError(err.to_string())),
         }
     } else {
-        TankState::TankSensorDisabled
+        TankState::Disabled
     }
 }
 
 #[derive(Debug, Serialize)]
 /// Information structure send to mqtt for monitoring purposes
 pub struct TankInfo {
-    /// is there enough water in the tank
+    /// there is enough water in the tank
     enough_water: bool,
     /// warning that water needs to be refilled soon
     warn_level: bool,
-    /// estimation how many ml are still in tank
+    /// estimation how many ml are still in the tank
     left_ml: Option<f32>,
-    /// if there is was an issue with the water level sensor
+    /// if there is an issue with the water level sensor
     sensor_error: Option<TankError>,
     /// raw water sensor value
     raw: Option<f32>,
     /// percent value
     percent: Option<f32>,
-    /// water in tank might be frozen
+    /// water in the tank might be frozen
     water_frozen: bool,
     /// water temperature
     water_temp: Option<f32>,

@@ -17,7 +17,7 @@ export class OTAView {
         const file = document.getElementById("firmware_file") as HTMLInputElement;
         this.file1Upload = file
         this.file1Upload.onchange = () => {
-            var selectedFile = file.files?.[0];
+            const selectedFile = file.files?.[0];
             if (selectedFile == null) {
                 //TODO error dialog here
                 return

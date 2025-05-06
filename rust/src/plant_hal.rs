@@ -60,9 +60,9 @@ use esp_idf_svc::systime::EspSystemTime;
 use esp_idf_sys::{gpio_hold_dis, gpio_hold_en, vTaskDelay, EspError};
 use one_wire_bus::OneWire;
 
-use crate::config::{self, PlantControllerConfig};
+use crate::config::PlantControllerConfig;
 use crate::log::log;
-use crate::{plant_hal, to_string, STAY_ALIVE};
+use crate::{to_string, STAY_ALIVE};
 
 //Only support for 8 right now!
 pub const PLANT_COUNT: usize = 8;
@@ -168,7 +168,7 @@ pub struct PlantCtrlBoard<'a> {
     tank_power: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
     general_fault: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
     wifi_driver: EspWifi<'a>,
-    one_wire_bus: OneWire<PinDriver<'a, Gpio18, esp_idf_hal::gpio::InputOutput>>,
+    one_wire_bus: OneWire<PinDriver<'a, Gpio18, InputOutput>>,
     mqtt_client: Option<EspMqttClient<'a>>,
     battery_driver: Bq34z100g1Driver<MutexDevice<'a, I2cDriver<'a>>, Delay>,
     rtc:
@@ -229,9 +229,9 @@ impl PlantCtrlBoard<'_> {
     pub fn deep_sleep(&mut self, duration_in_ms: u64) -> ! {
         self.shift_register.decompose()[AWAKE].set_low().unwrap();
         unsafe {
-            //if we dont do this here, we might just revert a newly flashed firmeware
+            //if we don't do this here, we might just revert newly flashed firmware
             mark_app_valid();
-            //allow early wakup by pressing the boot button
+            //allow early wakeup by pressing the boot button
             if duration_in_ms == 0 {
                 esp_restart();
             } else {
@@ -278,7 +278,8 @@ impl PlantCtrlBoard<'_> {
         };
         let header: BackupHeader = bincode::deserialize(&header_page_buffer)?;
 
-        let data_start_address = 1 * self.eeprom.page_size() as u32;
+        //skip page 0, used by the header
+        let data_start_address = self.eeprom.page_size() as u32;
         let mut data_buffer = vec![0_u8; header.size];
         match self.eeprom.read_data(data_start_address, &mut data_buffer) {
             OkStd(_) => {}
@@ -337,9 +338,9 @@ impl PlantCtrlBoard<'_> {
                 OkStd(_) => {}
                 Err(err) => bail!("Error writing eeprom {:?}", err),
             };
-            current_page = current_page + 1;
+            current_page += 1;
 
-            let iter = ((current_page / 1) % 8) as usize;
+            let iter = (current_page % 8) as usize;
             if iter != lastiter {
                 for i in 0..PLANT_COUNT {
                     self.fault(i, iter == i);
@@ -350,11 +351,11 @@ impl PlantCtrlBoard<'_> {
             //update led here?
             delay.delay_ms(5);
         }
-        return Ok(());
+        Ok(())
     }
 
     pub fn get_battery_state(&mut self) -> BatteryState {
-        let bat = BatteryState {
+        BatteryState {
             voltage_milli_volt: to_string(self.voltage_milli_volt()),
             current_milli_ampere: to_string(self.average_current_milli_ampere()),
             cycle_count: to_string(self.cycle_count()),
@@ -363,14 +364,13 @@ impl PlantCtrlBoard<'_> {
             state_of_charge: to_string(self.state_charge_percent()),
             state_of_health: to_string(self.state_health_percent()),
             temperature: to_string(self.bat_temperature()),
-        };
-        return bat;
+        }
     }
 
     pub fn list_files(&self) -> FileList {
         let storage = CString::new(SPIFFS_PARTITION_NAME).unwrap();
 
-        let mut file_system_corrupt = Option::None;
+        let mut file_system_corrupt = None;
 
         let mut iter_error = None;
         let mut result = Vec::new();
@@ -386,7 +386,7 @@ impl PlantCtrlBoard<'_> {
                                 filename: file.file_name().into_string().unwrap(),
                                 size: file
                                     .metadata()
-                                    .and_then(|it| core::result::Result::Ok(it.len()))
+                                    .and_then(|it| Result::Ok(it.len()))
                                     .unwrap_or_default()
                                     as usize,
                             };
@@ -409,13 +409,13 @@ impl PlantCtrlBoard<'_> {
             esp_spiffs_info(storage.as_ptr(), &mut total, &mut used);
         }
 
-        return FileList {
+        FileList {
             total,
             used,
             file_system_corrupt,
             files: result,
             iter_error,
-        };
+        }
     }
 
     pub fn delete_file(&self, filename: &str) -> Result<()> {
@@ -430,11 +430,11 @@ impl PlantCtrlBoard<'_> {
 
     pub fn get_file_handle(&self, filename: &str, write: bool) -> Result<File> {
         let filepath = Path::new(BASE_PATH).join(Path::new(filename));
-        return Ok(if write {
+        Ok(if write {
             File::create(filepath)?
         } else {
             File::open(filepath)?
-        });
+        })
     }
 
     pub fn is_day(&self) -> bool {
@@ -522,17 +522,17 @@ impl PlantCtrlBoard<'_> {
             7 => PUMP8_BIT,
             _ => bail!("Invalid pump {plant}",),
         };
-        //currently infailable error, keep for future as result anyway
+        //currently infallible error, keep for future as result anyway
         self.shift_register.decompose()[index].set_state(enable.into())?;
         Ok(())
     }
 
-    pub fn last_pump_time(&self, plant: usize) -> Option<chrono::DateTime<Utc>> {
+    pub fn last_pump_time(&self, plant: usize) -> Option<DateTime<Utc>> {
         let ts = unsafe { LAST_WATERING_TIMESTAMP }[plant];
-        return Some(DateTime::from_timestamp_millis(ts)?);
+        DateTime::from_timestamp_millis(ts)
     }
 
-    pub fn store_last_pump_time(&mut self, plant: usize, time: chrono::DateTime<Utc>) {
+    pub fn store_last_pump_time(&mut self, plant: usize, time: DateTime<Utc>) {
         unsafe {
             LAST_WATERING_TIMESTAMP[plant] = time.timestamp_millis();
         }
@@ -546,7 +546,7 @@ impl PlantCtrlBoard<'_> {
 
     pub fn consecutive_pump_count(&mut self, plant: usize) -> u32 {
         unsafe {
-            return CONSECUTIVE_WATERING_PLANT[plant];
+            CONSECUTIVE_WATERING_PLANT[plant]
         }
     }
 
@@ -569,18 +569,18 @@ impl PlantCtrlBoard<'_> {
 
     pub fn low_voltage_in_cycle(&mut self) -> bool {
         unsafe {
-            return LOW_VOLTAGE_DETECTED;
+            LOW_VOLTAGE_DETECTED
         }
     }
 
     pub fn any_pump(&mut self, enable: bool) -> Result<()> {
         {
-            self.main_pump.set_state(enable.into()).unwrap();
+            self.main_pump.set_state(enable.into())?;
             Ok(())
         }
     }
 
-    pub fn time(&mut self) -> Result<chrono::DateTime<Utc>> {
+    pub fn time(&mut self) -> Result<DateTime<Utc>> {
         let time = EspSystemTime {}.now().as_millis();
         let smaller_time = time as i64;
         let local_time = DateTime::from_timestamp_millis(smaller_time)
@@ -588,7 +588,7 @@ impl PlantCtrlBoard<'_> {
         Ok(local_time)
     }
 
-    pub fn sntp(&mut self, max_wait_ms: u32) -> Result<chrono::DateTime<Utc>> {
+    pub fn sntp(&mut self, max_wait_ms: u32) -> Result<DateTime<Utc>> {
         let sntp = sntp::EspSntp::new_default()?;
         let mut counter = 0;
         while sntp.get_sync_status() != SyncStatus::Completed {
@@ -634,28 +634,26 @@ impl PlantCtrlBoard<'_> {
             self.signal_counter.counter_pause()?;
             self.signal_counter.counter_clear()?;
             //Disable all
-            self.shift_register.decompose()[MS_4].set_high().unwrap();
+            self.shift_register.decompose()[MS_4].set_high()?;
 
             self.sensor_multiplexer(sensor_channel)?;
 
-            self.shift_register.decompose()[MS_4].set_low().unwrap();
+            self.shift_register.decompose()[MS_4].set_low()?;
             self.shift_register.decompose()[SENSOR_ON]
-                .set_high()
-                .unwrap();
+                .set_high()?;
 
             let delay = Delay::new_default();
             let measurement = 100; // TODO what is this scaling factor? what is its purpose?
-            let factor = 1000 as f32 / measurement as f32;
+            let factor = 1000f32 / measurement as f32;
 
             //give some time to stabilize
             delay.delay_ms(10);
             self.signal_counter.counter_resume()?;
             delay.delay_ms(measurement);
             self.signal_counter.counter_pause()?;
-            self.shift_register.decompose()[MS_4].set_high().unwrap();
+            self.shift_register.decompose()[MS_4].set_high()?;
             self.shift_register.decompose()[SENSOR_ON]
-                .set_low()
-                .unwrap();
+                .set_low()?;
             delay.delay_ms(10);
             let unscaled = self.signal_counter.get_counter_value()? as i32;
             let hz = unscaled as f32 * factor;
@@ -707,7 +705,7 @@ impl PlantCtrlBoard<'_> {
                 //TODO expect error due to invalid pw or similar! //call this during configuration and check if works, revert to config mode if not
                 self.wifi_driver.set_configuration(&Configuration::Client(
                     ClientConfiguration {
-                        ssid: ssid,
+                        ssid,
                         password: pw,
                         ..Default::default()
                     },
@@ -716,7 +714,7 @@ impl PlantCtrlBoard<'_> {
             None => {
                 self.wifi_driver.set_configuration(&Configuration::Client(
                     ClientConfiguration {
-                        ssid: ssid,
+                        ssid,
                         auth_method: AuthMethod::None,
                         ..Default::default()
                     },
@@ -733,7 +731,7 @@ impl PlantCtrlBoard<'_> {
             delay.delay_ms(250);
             counter += 250;
             if counter > max_wait {
-                //ignore these errors, wifi will not be used this
+                //ignore these errors, Wi-Fi will not be used this
                 self.wifi_driver.disconnect().unwrap_or(());
                 self.wifi_driver.stop().unwrap_or(());
                 bail!("Did not manage wifi connection within timeout");
@@ -745,7 +743,7 @@ impl PlantCtrlBoard<'_> {
             delay.delay_ms(250);
             counter += 250;
             if counter > max_wait {
-                //ignore these errors, wifi will not be used this
+                //ignore these errors, Wi-Fi will not be used this
                 self.wifi_driver.disconnect().unwrap_or(());
                 self.wifi_driver.stop().unwrap_or(());
                 bail!("Did not manage wifi connection within timeout");
@@ -780,7 +778,7 @@ impl PlantCtrlBoard<'_> {
         let mut total_size = 0;
         let mut used_size = 0;
         unsafe {
-            esp_idf_sys::esp!(esp_idf_sys::esp_spiffs_info(
+            esp_idf_sys::esp!(esp_spiffs_info(
                 storage.as_ptr(),
                 &mut total_size,
                 &mut used_size
@@ -793,7 +791,7 @@ impl PlantCtrlBoard<'_> {
         })
     }
 
-    pub fn is_mode_override(&mut self) -> bool {
+    pub fn mode_override_pressed(&mut self) -> bool {
         self.boot_button.get_level() == Level::Low
     }
 
@@ -802,16 +800,20 @@ impl PlantCtrlBoard<'_> {
         let config = Path::new(CONFIG_FILE);
         if config.exists() {
             println!("Removing config");
-            std::fs::remove_file(config)?;
+            fs::remove_file(config)?;
         }
-        //TODO clear eeprom
+
+        //destroy backup header
+        let dummy : [u8;0] = [];
+        self.backup_config(&dummy)?;
+
         Ok(())
     }
 
     pub fn get_rtc_time(&mut self) -> Result<DateTime<Utc>> {
         match self.rtc.datetime() {
             OkStd(rtc_time) => {
-                return Ok(rtc_time.and_utc());
+                Ok(rtc_time.and_utc())
             }
             Err(err) => {
                 bail!("Error getting rtc time {:?}", err)
@@ -829,7 +831,7 @@ impl PlantCtrlBoard<'_> {
         }
     }
 
-    pub fn get_config(&mut self) -> Result<config::PlantControllerConfig> {
+    pub fn get_config(&mut self) -> Result<PlantControllerConfig> {
         let cfg = File::open(CONFIG_FILE)?;
         let config: PlantControllerConfig = serde_json::from_reader(cfg)?;
         Ok(config)
@@ -889,8 +891,8 @@ impl PlantCtrlBoard<'_> {
             unsafe { vTaskDelay(100) };
         }
         for plant in 0..PLANT_COUNT {
-            let a = self.measure_moisture_hz(plant, plant_hal::Sensor::A);
-            let b = self.measure_moisture_hz(plant, plant_hal::Sensor::B);
+            let a = self.measure_moisture_hz(plant, Sensor::A);
+            let b = self.measure_moisture_hz(plant, Sensor::B);
             let aa = match a {
                 OkStd(a) => a as u32,
                 Err(_) => u32::MAX,
@@ -903,11 +905,6 @@ impl PlantCtrlBoard<'_> {
         }
         Delay::new_default().delay_ms(10);
         Ok(())
-    }
-
-    pub fn is_wifi_config_file_existant(&mut self) -> bool {
-        let config = Path::new(CONFIG_FILE);
-        config.exists()
     }
 
     pub fn mqtt(&mut self, config: &PlantControllerConfig) -> Result<()> {
@@ -956,8 +953,8 @@ impl PlantCtrlBoard<'_> {
         let round_trip_topic_copy = round_trip_topic.clone();
         let round_trip_ok_copy = round_trip_ok.clone();
         let client_id = mqtt_client_config.client_id.unwrap_or("not set");
-        log(LogMessage::MqttInfo, 0, 0, client_id, &mqtt_url);
-        let mut client = EspMqttClient::new_cb(&mqtt_url, &mqtt_client_config, move |event| {
+        log(LogMessage::MqttInfo, 0, 0, client_id, mqtt_url);
+        let mut client = EspMqttClient::new_cb(mqtt_url, &mqtt_client_config, move |event| {
             let payload = event.payload();
             match payload {
                 embedded_svc::mqtt::client::EventPayload::Received {
@@ -977,7 +974,7 @@ impl PlantCtrlBoard<'_> {
                             log(LogMessage::MqttStayAliveRec, 0, 0, &data, "");
                             STAY_ALIVE.store(value, std::sync::atomic::Ordering::Relaxed);
                         } else {
-                            log(LogMessage::UnknownTopic, 0, 0, "", &topic);
+                            log(LogMessage::UnknownTopic, 0, 0, "", topic);
                         }
                     }
                 }
@@ -1018,8 +1015,9 @@ impl PlantCtrlBoard<'_> {
             }
         })?;
 
-        let wait_for_connections_event = 0;
+        let mut wait_for_connections_event = 0;
         while wait_for_connections_event < 100 {
+            wait_for_connections_event += 1;
             match mqtt_connected_event_received.load(std::sync::atomic::Ordering::Relaxed) {
                 true => {
                     println!("Mqtt connection callback received, progressing");
@@ -1037,8 +1035,9 @@ impl PlantCtrlBoard<'_> {
                                 "online_test".as_bytes(),
                             )?;
 
-                            let wait_for_roundtrip = 0;
+                            let mut wait_for_roundtrip = 0;
                             while wait_for_roundtrip < 100 {
+                                wait_for_roundtrip+=1;
                                 match round_trip_ok.load(std::sync::atomic::Ordering::Relaxed) {
                                     true => {
                                         println!("Round trip registered, proceeding");
@@ -1085,7 +1084,7 @@ impl PlantCtrlBoard<'_> {
         let client = self.mqtt_client.as_mut().unwrap();
         let mut full_topic: heapless::String<256> = heapless::String::new();
         if full_topic
-            .push_str(&config.network.base_topic.as_ref().unwrap())
+            .push_str(config.network.base_topic.as_ref().unwrap())
             .is_err()
         {
             println!("Some error assembling full_topic 1");
@@ -1097,7 +1096,7 @@ impl PlantCtrlBoard<'_> {
         };
         let publish = client.publish(
             &full_topic,
-            embedded_svc::mqtt::client::QoS::ExactlyOnce,
+            ExactlyOnce,
             true,
             message,
         );
@@ -1110,7 +1109,7 @@ impl PlantCtrlBoard<'_> {
                     String::from_utf8_lossy(message),
                     message_id
                 );
-                return Ok(());
+                 Ok(())
             }
             Err(err) => {
                 println!(
@@ -1119,13 +1118,13 @@ impl PlantCtrlBoard<'_> {
                     String::from_utf8_lossy(message),
                     err
                 );
-                return Err(err)?;
+                Err(err)?
             }
-        };
+        }
     }
 
     pub fn get_restart_to_conf(&mut self) -> bool {
-        return unsafe { RESTART_TO_CONF };
+        unsafe { RESTART_TO_CONF }
     }
 
     pub fn set_restart_to_conf(&mut self, to_conf: bool) {
@@ -1192,7 +1191,7 @@ impl PlantCtrlBoard<'_> {
 
     pub fn bat_temperature(&mut self) -> Result<u16> {
         match self.battery_driver.temperature() {
-            OkStd(r) => Ok(r as u16),
+            OkStd(r) => Ok(r),
             Err(err) => bail!("Error reading Temperature {:?}", err),
         }
     }
@@ -1241,7 +1240,7 @@ fn print_battery(
 ) -> Result<(), Bq34Z100Error<I2cError>> {
     println!("Try communicating with battery");
     let fwversion = battery_driver.fw_version().unwrap_or_else(|e| {
-        println!("Firmeware {:?}", e);
+        println!("Firmware {:?}", e);
         0
     });
     println!("fw version is {}", fwversion);
@@ -1291,10 +1290,10 @@ fn print_battery(
     println!("ChemId: {} Current voltage {} and current {} with charge {}% and temp {} CVolt: {} CCur {}", chem_id, voltage, current, state, temp_c, charge_voltage, charge_current);
     let _ = battery_driver.unsealed();
     let _ = battery_driver.it_enable();
-    return Result::Ok(());
+    Result::Ok(())
 }
 
-pub static I2C_DRIVER: Lazy<Mutex<I2cDriver<'static>>> = Lazy::new(|| PlantHal::create_i2c());
+pub static I2C_DRIVER: Lazy<Mutex<I2cDriver<'static>>> = Lazy::new(PlantHal::create_i2c);
 impl PlantHal {
     fn create_i2c() -> Mutex<I2cDriver<'static>> {
         let peripherals = unsafe { Peripherals::new() };
@@ -1315,15 +1314,15 @@ impl PlantHal {
         let peripherals = Peripherals::take()?;
 
         let mut clock = PinDriver::input_output(peripherals.pins.gpio15.downgrade())?;
-        clock.set_pull(Pull::Floating).unwrap();
+        clock.set_pull(Pull::Floating)?;
         let mut latch = PinDriver::input_output(peripherals.pins.gpio3.downgrade())?;
-        latch.set_pull(Pull::Floating).unwrap();
+        latch.set_pull(Pull::Floating)?;
         let mut data = PinDriver::input_output(peripherals.pins.gpio23.downgrade())?;
-        data.set_pull(Pull::Floating).unwrap();
-        let shift_register = ShiftRegister40::new(clock.into(), latch.into(), data.into());
+        data.set_pull(Pull::Floating)?;
+        let shift_register = ShiftRegister40::new(clock, latch, data);
         //disable all
         for mut pin in shift_register.decompose() {
-            pin.set_low().unwrap();
+            pin.set_low()?;
         }
 
         let awake = &mut shift_register.decompose()[AWAKE];
@@ -1363,7 +1362,7 @@ impl PlantHal {
         };
 
         let mut one_wire_pin = PinDriver::input_output_od(peripherals.pins.gpio18)?;
-        one_wire_pin.set_pull(Pull::Floating).unwrap();
+        one_wire_pin.set_pull(Pull::Floating)?;
 
         let rtc_time = rtc.datetime();
         match rtc_time {
@@ -1498,7 +1497,7 @@ impl PlantHal {
         boot_button.set_pull(Pull::Floating)?;
 
         let mut light = PinDriver::input_output(peripherals.pins.gpio10.downgrade())?;
-        light.set_pull(Pull::Floating).unwrap();
+        light.set_pull(Pull::Floating)?;
 
         let mut main_pump = PinDriver::input_output(peripherals.pins.gpio2.downgrade())?;
         main_pump.set_pull(Pull::Floating)?;
@@ -1518,7 +1517,7 @@ impl PlantHal {
             Err(err) => {
                 log(
                     LogMessage::BatteryCommunicationError,
-                    0 as u32,
+                    0u32,
                     0,
                     "",
                     &format!("{err:?})"),
@@ -1541,16 +1540,16 @@ impl PlantHal {
             signal_counter: counter_unit1,
             wifi_driver,
             mqtt_client: None,
-            battery_driver: battery_driver,
-            rtc: rtc,
-            eeprom: eeprom,
+            battery_driver,
+            rtc,
+            eeprom,
         });
 
         let _ = rv.lock().is_ok_and(|mut board| {
             unsafe { gpio_hold_dis(board.shift_register_enable_invert.pin()) };
             board.shift_register_enable_invert.set_low().unwrap();
             unsafe { gpio_hold_en(board.shift_register_enable_invert.pin()) };
-            return true;
+            true
         });
 
         Ok(rv)

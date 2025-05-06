@@ -3,9 +3,9 @@ import { Controller } from "./main";
 export class NetworkConfigView {
     setScanResult(ssidList: SSIDList) {
       this.ssidlist.innerHTML = ''
-      for (var ssid of ssidList.ssids) {
-        var wi = document.createElement("option");
-        wi.value = ssid;
+      for (const ssid of ssidList.ssids) {
+          const wi = document.createElement("option");
+          wi.value = ssid;
         this.ssidlist.appendChild(wi);
       }
     }
