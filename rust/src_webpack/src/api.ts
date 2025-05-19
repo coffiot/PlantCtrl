@@ -106,8 +106,8 @@ interface GetTime {
 }
 
 interface Moistures {
-  moisture_a: [number],
-  moisture_b: [number],
+  moisture_a: [string],
+  moisture_b: [string],
 }
 
 interface VersionInfo {
