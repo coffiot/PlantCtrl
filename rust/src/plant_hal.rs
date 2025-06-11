@@ -12,7 +12,7 @@ use embedded_svc::wifi::{
 
 use esp_idf_hal::adc::oneshot::config::AdcChannelConfig;
 use esp_idf_hal::adc::oneshot::{AdcChannelDriver, AdcDriver};
-use esp_idf_hal::adc::{attenuation, Resolution};
+use esp_idf_hal::adc::{attenuation, Resolution, ADC1};
 use esp_idf_hal::i2c::{APBTickType, I2cConfig, I2cDriver, I2cError};
 use esp_idf_hal::units::FromValueType;
 use esp_idf_svc::eventloop::EspSystemEventLoop;
@@ -49,10 +49,8 @@ use std::time::Duration;
 
 use embedded_hal::digital::OutputPin;
 use esp_idf_hal::delay::Delay;
-use esp_idf_hal::gpio::{AnyInputPin, Gpio18, Gpio5, IOPin, InputOutput, Level, PinDriver, Pull};
-use esp_idf_hal::pcnt::{
-    PcntChannel, PcntChannelConfig, PcntControlMode, PcntCountMode, PcntDriver, PinIndex,
-};
+use esp_idf_hal::gpio::{AnyInputPin, Gpio0, Gpio1, Gpio10, Gpio11, Gpio12, Gpio13, Gpio14, Gpio15, Gpio16, Gpio17, Gpio18, Gpio19, Gpio2, Gpio20, Gpio21, Gpio22, Gpio23, Gpio24, Gpio25, Gpio26, Gpio27, Gpio28, Gpio29, Gpio3, Gpio30, Gpio4, Gpio5, Gpio6, Gpio7, Gpio8, IOPin, InputOutput, Level, PinDriver, Pull};
+use esp_idf_hal::pcnt::{PcntChannel, PcntChannelConfig, PcntControlMode, PcntCountMode, PcntDriver, PinIndex, PCNT0};
 use esp_idf_hal::prelude::Peripherals;
 use esp_idf_hal::reset::ResetReason;
 use esp_idf_svc::sntp::{self, SyncStatus};
@@ -60,18 +58,14 @@ use esp_idf_svc::systime::EspSystemTime;
 use esp_idf_sys::{gpio_hold_dis, gpio_hold_en, vTaskDelay, EspError};
 use one_wire_bus::OneWire;
 
-use crate::config::PlantControllerConfig;
+use crate::config::{BatteryBoardVersion, BoardVersion, PlantControllerConfig};
 use crate::log::log;
-use crate::plant_hal::BoardHal::V3;
+use crate::plant_hal::BoardHal::{Initial, V3, V4};
 use crate::{plant_hal, to_string, STAY_ALIVE};
 
 //Only support for 8 right now!
 pub const PLANT_COUNT: usize = 8;
 const REPEAT_MOIST_MEASURE: usize = 1;
-
-const SPIFFS_PARTITION_NAME: &str = "storage";
-const CONFIG_FILE: &str = "/spiffs/config.cfg";
-const BASE_PATH: &str = "/spiffs";
 
 const TANK_MULTI_SAMPLE: usize = 11;
 
@@ -151,16 +145,194 @@ pub enum Sensor {
 }
 
 pub struct PlantHal {}
-
 pub struct ESP<'a> {
     mqtt_client: Option<EspMqttClient<'a>>,
-    signal_counter: PcntDriver<'a>,
     wifi_driver: EspWifi<'a>,
-    boot_button: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, esp_idf_hal::gpio::Input>,
-    one_wire_bus: OneWire<PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>>,
+    boot_button: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, esp_idf_hal::gpio::Input>
+}
+
+impl ESP<'_> {
+    const SPIFFS_PARTITION_NAME: &'static str = "storage";
+    const CONFIG_FILE: &'static str = "/spiffs/config.cfg";
+    const BASE_PATH: &'static str = "/spiffs";
+    fn get_config(&mut self) -> Result<PlantControllerConfig> {
+        let cfg = File::open(Self::CONFIG_FILE)?;
+        let config: PlantControllerConfig = serde_json::from_reader(cfg)?;
+        Ok(config)
+    }
+    pub(crate) fn set_config(&mut self, config: &PlantControllerConfig) -> Result<()> {
+        let mut cfg = File::create(Self::CONFIG_FILE)?;
+        serde_json::to_writer(&mut cfg, &config)?;
+        println!("Wrote config config {:?}", config);
+        Ok(())
+    }
+    fn delete_config(&self) -> Result<()>{
+        let config = Path::new(Self::CONFIG_FILE);
+        if config.exists() {
+            println!("Removing config");
+            fs::remove_file(config)?
+        }
+        Ok(())
+    }
+    fn mount_file_system(&mut self) -> Result<()> {
+        log(LogMessage::MountingFilesystem, 0, 0, "", "");
+        let base_path = CString::new("/spiffs")?;
+        let storage = CString::new(Self::SPIFFS_PARTITION_NAME)?;
+        let conf = esp_idf_sys::esp_vfs_spiffs_conf_t {
+            base_path: base_path.as_ptr(),
+            partition_label: storage.as_ptr(),
+            max_files: 5,
+            format_if_mount_failed: true,
+        };
+
+        unsafe {
+            esp_idf_sys::esp!(esp_idf_sys::esp_vfs_spiffs_register(&conf))?;
+        }
+
+        let free_space = self.file_system_size()?;
+        log(
+            LogMessage::FilesystemMount,
+            free_space.free_size as u32,
+            free_space.total_size as u32,
+            &free_space.used_size.to_string(),
+            "",
+        );
+        Ok(())
+    }
+    fn file_system_size(&mut self) -> Result<FileSystemSizeInfo> {
+        let storage = CString::new(Self::SPIFFS_PARTITION_NAME)?;
+        let mut total_size = 0;
+        let mut used_size = 0;
+        unsafe {
+            esp_idf_sys::esp!(esp_spiffs_info(
+                storage.as_ptr(),
+                &mut total_size,
+                &mut used_size
+            ))?;
+        }
+        Ok(FileSystemSizeInfo {
+            total_size,
+            used_size,
+            free_size: total_size - used_size,
+        })
+    }
+
+
+    pub(crate) fn list_files(&self) -> FileList {
+        let storage = CString::new(Self::SPIFFS_PARTITION_NAME).unwrap();
+
+        let mut file_system_corrupt = None;
+
+        let mut iter_error = None;
+        let mut result = Vec::new();
+
+        let filepath = Path::new(Self::BASE_PATH);
+        let read_dir = fs::read_dir(filepath);
+        match read_dir {
+            OkStd(read_dir) => {
+                for item in read_dir {
+                    match item {
+                        OkStd(file) => {
+                            let f = FileInfo {
+                                filename: file.file_name().into_string().unwrap(),
+                                size: file
+                                    .metadata()
+                                    .and_then(|it| Result::Ok(it.len()))
+                                    .unwrap_or_default()
+                                    as usize,
+                            };
+                            result.push(f);
+                        }
+                        Err(err) => {
+                            iter_error = Some(format!("{err:?}"));
+                            break;
+                        }
+                    }
+                }
+            }
+            Err(err) => {
+                file_system_corrupt = Some(format!("{err:?}"));
+            }
+        }
+        let mut total: usize = 0;
+        let mut used: usize = 0;
+        unsafe {
+            esp_spiffs_info(storage.as_ptr(), &mut total, &mut used);
+        }
+
+        FileList {
+            total,
+            used,
+            file_system_corrupt,
+            files: result,
+            iter_error,
+        }
+    }
+    pub(crate) fn delete_file(&self, filename: &str) -> Result<()> {
+        let filepath = Path::new(Self::BASE_PATH).join(Path::new(filename));
+        match fs::remove_file(filepath) {
+            OkStd(_) => Ok(()),
+            Err(err) => {
+                bail!(format!("{err:?}"))
+            }
+        }
+    }
+    pub(crate) fn get_file_handle(&self, filename: &str, write: bool) -> Result<File> {
+        let filepath = Path::new(Self::BASE_PATH).join(Path::new(filename));
+        Ok(if write {
+            File::create(filepath)?
+        } else {
+            File::open(filepath)?
+        })
+    }
+
+    fn init_rtc_deepsleep_memory(&self, init_rtc_store: bool, to_config_mode: bool){
+        if init_rtc_store {
+            unsafe {
+                LAST_WATERING_TIMESTAMP = [0; PLANT_COUNT];
+                CONSECUTIVE_WATERING_PLANT = [0; PLANT_COUNT];
+                LOW_VOLTAGE_DETECTED = false;
+                crate::log::init();
+                RESTART_TO_CONF = to_config_mode;
+            };
+        } else {
+            unsafe {
+                if to_config_mode {
+                    RESTART_TO_CONF = true;
+                }
+                log(
+                    LogMessage::RestartToConfig,
+                    RESTART_TO_CONF as u32,
+                    0,
+                    "",
+                    "",
+                );
+                log(
+                    LogMessage::LowVoltage,
+                    LOW_VOLTAGE_DETECTED as u32,
+                    0,
+                    "",
+                    "",
+                );
+                for i in 0..PLANT_COUNT {
+                    println!(
+                        "LAST_WATERING_TIMESTAMP[{}] = UTC {}",
+                        i, LAST_WATERING_TIMESTAMP[i]
+                    );
+                }
+                for i in 0..PLANT_COUNT {
+                    println!(
+                        "CONSECUTIVE_WATERING_PLANT[{}] = {}",
+                        i, CONSECUTIVE_WATERING_PLANT[i]
+                    );
+                }
+            }
+        }
+    }
 }
 
 pub struct HAL<'a>{
+    pub config: PlantControllerConfig,
     pub board_hal: BoardHal<'a>,
     pub esp: ESP<'a>,
     pub battery_monitor: BatteryMonitor<'a>
@@ -180,7 +352,7 @@ pub enum BatteryMonitor<'a> {
 
 pub enum BoardHal<'a>{
     Initial {
-
+        general_fault: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>
     },
     V3 {
         shift_register: ShiftRegister40<
@@ -196,7 +368,8 @@ pub enum BoardHal<'a>{
         main_pump: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
         tank_power: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
         general_fault: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
-
+        signal_counter: PcntDriver<'a>,
+        one_wire_bus: OneWire<PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>>,
         rtc:
             Ds323x<ds323x::interface::I2cInterface<MutexDevice<'a, I2cDriver<'a>>>, ds323x::ic::DS3231>,
         eeprom: Eeprom24x<
@@ -216,8 +389,7 @@ pub enum BoardHal<'a>{
         tank_power: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
         general_fault: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
         wifi_driver: EspWifi<'a>,
-        one_wire_bus: OneWire<PinDriver<'a, Gpio18, InputOutput>>,
-        battery_driver: Bq34z100g1Driver<MutexDevice<'a, I2cDriver<'a>>, Delay>,
+        one_wire_bus: OneWire<PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>>,
         rtc:
             Ds323x<ds323x::interface::I2cInterface<MutexDevice<'a, I2cDriver<'a>>>, ds323x::ic::DS3231>,
         eeprom: Eeprom24x<
@@ -414,24 +586,24 @@ impl BatteryInteraction for BatteryMonitor<'_> {
 impl BoardInteraction for HAL<'_> {
     fn set_charge_indicator(&mut self, charging: bool) {
         match &mut self.board_hal {
-            BoardHal::V3 { shift_register, .. } => {
+            V3 { shift_register, .. } => {
                 shift_register.decompose()[CHARGING]
                     .set_state(charging.into())
                     .unwrap();
             }
-            BoardHal::V4 { .. } => {},
-            &mut plant_hal::BoardHal::Initial {  } => {
+            V4 { .. } => {},
+            Initial { ..  } => {
 
             }
         }
     }
     fn deep_sleep(&mut self, duration_in_ms: u64) -> ! {
         match &mut self.board_hal {
-            BoardHal::V3 { shift_register, .. } => {
+            V3 { shift_register, .. } => {
                 shift_register.decompose()[AWAKE].set_low().unwrap();
             }
-            BoardHal::V4 { .. } => {},
-            &mut plant_hal::BoardHal::Initial {  } => {
+            V4 { .. } => {},
+            Initial { .. } => {
 
             }
         }
@@ -456,7 +628,7 @@ impl BoardInteraction for HAL<'_> {
         let eeprom = match &mut self.board_hal {
             BoardHal::V3 {  eeprom, .. } => {eeprom}
             BoardHal::V4 { eeprom, .. } => {eeprom },
-            &mut plant_hal::BoardHal::Initial {  } => {
+            &mut plant_hal::BoardHal::Initial { .. } => {
                 bail!("Board not configured yet")
             }
         };
@@ -480,7 +652,7 @@ impl BoardInteraction for HAL<'_> {
         let eeprom = match &mut self.board_hal {
             BoardHal::V3 {  eeprom, .. } => {eeprom}
             BoardHal::V4 { eeprom, .. } => {eeprom }
-            &mut plant_hal::BoardHal::Initial {  } => {
+            &mut plant_hal::BoardHal::Initial { .. } => {
                 bail!("Board not configured yet")
             }
         };
@@ -525,7 +697,7 @@ impl BoardInteraction for HAL<'_> {
                 eeprom
             }
             BoardHal::V4 { eeprom, .. } => { eeprom },
-            &mut plant_hal::BoardHal::Initial {  } => {
+            &mut plant_hal::BoardHal::Initial { .. } => {
                 bail!("Board not configured yet")
             }
         };
@@ -568,7 +740,7 @@ impl BoardInteraction for HAL<'_> {
                     eeprom
                 }
                 BoardHal::V4 { eeprom, .. } => { eeprom }
-                &mut plant_hal::BoardHal::Initial {  } => {
+                &mut plant_hal::BoardHal::Initial { .. } => {
                     bail!("Board not configured yet")
                 }
             };
@@ -581,7 +753,7 @@ impl BoardInteraction for HAL<'_> {
             let iter = (current_page % 8) as usize;
             if iter != lastiter {
                 for i in 0..PLANT_COUNT {
-                    self.fault(i, iter == i);
+                    let _ = self.fault(i, iter == i);
                 }
                 lastiter = iter;
             }
@@ -612,78 +784,11 @@ impl BoardInteraction for HAL<'_> {
             }
         }
     }
-    fn list_files(&self) -> FileList {
-        let storage = CString::new(SPIFFS_PARTITION_NAME).unwrap();
-
-        let mut file_system_corrupt = None;
-
-        let mut iter_error = None;
-        let mut result = Vec::new();
-
-        let filepath = Path::new(BASE_PATH);
-        let read_dir = fs::read_dir(filepath);
-        match read_dir {
-            OkStd(read_dir) => {
-                for item in read_dir {
-                    match item {
-                        OkStd(file) => {
-                            let f = FileInfo {
-                                filename: file.file_name().into_string().unwrap(),
-                                size: file
-                                    .metadata()
-                                    .and_then(|it| Result::Ok(it.len()))
-                                    .unwrap_or_default()
-                                    as usize,
-                            };
-                            result.push(f);
-                        }
-                        Err(err) => {
-                            iter_error = Some(format!("{err:?}"));
-                            break;
-                        }
-                    }
-                }
-            }
-            Err(err) => {
-                file_system_corrupt = Some(format!("{err:?}"));
-            }
-        }
-        let mut total: usize = 0;
-        let mut used: usize = 0;
-        unsafe {
-            esp_spiffs_info(storage.as_ptr(), &mut total, &mut used);
-        }
-
-        FileList {
-            total,
-            used,
-            file_system_corrupt,
-            files: result,
-            iter_error,
-        }
-    }
-    fn delete_file(&self, filename: &str) -> Result<()> {
-        let filepath = Path::new(BASE_PATH).join(Path::new(filename));
-        match fs::remove_file(filepath) {
-            OkStd(_) => Ok(()),
-            Err(err) => {
-                bail!(format!("{err:?}"))
-            }
-        }
-    }
-    fn get_file_handle(&self, filename: &str, write: bool) -> Result<File> {
-        let filepath = Path::new(BASE_PATH).join(Path::new(filename));
-        Ok(if write {
-            File::create(filepath)?
-        } else {
-            File::open(filepath)?
-        })
-    }
     fn is_day(& self) -> bool {
         match & self.board_hal {
             BoardHal::V3 {  solar_is_day, .. } => {solar_is_day.get_level().into()}
             BoardHal::V4 { solar_is_day, .. } => {solar_is_day.get_level().into() }
-            plant_hal::BoardHal::Initial {} => {
+            plant_hal::BoardHal::Initial { .. } => {
                 false
             }
         }
@@ -692,10 +797,18 @@ impl BoardInteraction for HAL<'_> {
     fn water_temperature_c(&mut self) -> Result<f32> {
         let mut delay = Delay::new_default();
 
-        self.esp.one_wire_bus
+        let one_wire_bus = match &mut self.board_hal {
+            BoardHal::V3 { one_wire_bus, .. } => one_wire_bus,
+            BoardHal::V4 { one_wire_bus, .. } => one_wire_bus,
+            &mut plant_hal::BoardHal::Initial { .. } => {
+                bail!("Board not configured yet")
+            }
+        };
+
+        one_wire_bus
             .reset(&mut delay)
             .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
-        let first = self.esp.one_wire_bus.devices(false, &mut delay).next();
+        let first = one_wire_bus.devices(false, &mut delay).next();
         if first.is_none() {
             bail!("Not found any one wire  Ds18b20");
         }
@@ -707,11 +820,11 @@ impl BoardInteraction for HAL<'_> {
             .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
 
         water_temp_sensor
-            .start_temp_measurement(&mut self.esp.one_wire_bus, &mut delay)
+            .start_temp_measurement(one_wire_bus, &mut delay)
             .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
         ds18b20::Resolution::Bits12.delay_for_measurement_time(&mut delay);
         let sensor_data = water_temp_sensor
-            .read_data(&mut self.esp.one_wire_bus, &mut delay)
+            .read_data(one_wire_bus, &mut delay)
             .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
         if sensor_data.temperature == 85_f32 {
             bail!("Ds18b20 dummy temperature returned");
@@ -723,7 +836,7 @@ impl BoardInteraction for HAL<'_> {
         let (tank_power, tank_channel) = match &mut self.board_hal {
             BoardHal::V3 {  tank_power, tank_channel, .. } => {(tank_power,tank_channel)}
             BoardHal::V4 { tank_power, tank_channel, .. } => {(tank_power,tank_channel) }
-            &mut plant_hal::BoardHal::Initial {  } => {
+            &mut plant_hal::BoardHal::Initial { .. } => {
                 bail!("Board not configured yet")
             }
         };
@@ -759,7 +872,7 @@ impl BoardInteraction for HAL<'_> {
         let light = match &mut self.board_hal {
             BoardHal::V3 { light, .. } => light,
             BoardHal::V4 { light, .. } => light,
-                &mut plant_hal::BoardHal::Initial {  } => {
+                &mut plant_hal::BoardHal::Initial { .. } => {
                 bail!("Board not configured yet")
             }
         };
@@ -789,7 +902,7 @@ impl BoardInteraction for HAL<'_> {
             BoardHal::V4 { .. } => {
                 bail!("Not yet implemented")
             },
-            &plant_hal::BoardHal::Initial {} => {
+            &plant_hal::BoardHal::Initial { .. } => {
                 bail!("Board not configured yet")
             }
         }
@@ -835,7 +948,7 @@ impl BoardInteraction for HAL<'_> {
             BoardHal::V4 { .. } => {
                 bail!("Not yet implemented")
             }
-            &plant_hal::BoardHal::Initial {} => {
+            &plant_hal::BoardHal::Initial { .. } => {
                 bail!("Board not configured yet")
             }
         }
@@ -853,7 +966,7 @@ impl BoardInteraction for HAL<'_> {
             BoardHal::V4 { main_pump, .. } => {
                 main_pump.set_state(enable.into())?;
             }
-            &mut plant_hal::BoardHal::Initial {  } => {
+            &mut plant_hal::BoardHal::Initial { .. } => {
                 bail!("Board not configured yet")
             }
         }
@@ -883,11 +996,11 @@ impl BoardInteraction for HAL<'_> {
     }
     fn measure_moisture_hz(&mut self, plant: usize, sensor: Sensor) -> Result<f32> {
         match &mut self.board_hal {
-             V3{  shift_register, .. } => {
+             V3{  signal_counter, shift_register, .. } => {
                 let mut results = [0_f32; REPEAT_MOIST_MEASURE];
                 for repeat in 0..REPEAT_MOIST_MEASURE {
-                    self.esp.signal_counter.counter_pause()?;
-                    self.esp.signal_counter.counter_clear()?;
+                    signal_counter.counter_pause()?;
+                    signal_counter.counter_clear()?;
                     //Disable all
                     shift_register.decompose()[MS_4].set_high()?;
 
@@ -952,13 +1065,13 @@ impl BoardInteraction for HAL<'_> {
 
                     //give some time to stabilize
                     delay.delay_ms(10);
-                    self.esp.signal_counter.counter_resume()?;
+                    signal_counter.counter_resume()?;
                     delay.delay_ms(measurement);
-                    self.esp.signal_counter.counter_pause()?;
+                    signal_counter.counter_pause()?;
                     shift_register.decompose()[MS_4].set_high()?;
                     shift_register.decompose()[SENSOR_ON].set_low()?;
                     delay.delay_ms(10);
-                    let unscaled = self.esp.signal_counter.get_counter_value()? as i32;
+                    let unscaled = signal_counter.get_counter_value()? as i32;
                     let hz = unscaled as f32 * factor;
                     log(
                         LogMessage::RawMeasure,
@@ -983,19 +1096,24 @@ impl BoardInteraction for HAL<'_> {
     }
     fn general_fault(&mut self, enable: bool) {
         let general_fault = match &mut self.board_hal {
-            BoardHal::V3 {  general_fault, .. } => {general_fault}
-            BoardHal::V4 { general_fault,  .. } => {general_fault},
-            &mut plant_hal::BoardHal::Initial {  } => {
-                return
-            }
+            V3 {  general_fault, .. } => {general_fault}
+            V4 { general_fault,  .. } => {general_fault},
+            Initial { general_fault, .. } => {general_fault}
         };
         unsafe { gpio_hold_dis(general_fault.pin()) };
         general_fault.set_state(enable.into()).unwrap();
         unsafe { gpio_hold_en(general_fault.pin()) };
     }
-    fn wifi_ap(&mut self, ap_ssid: Option<heapless::String<32>>) -> Result<()> {
-        let ssid =
-            ap_ssid.unwrap_or(heapless::String::from_str("PlantCtrl Emergency Mode").unwrap());
+    fn wifi_ap(&mut self) -> Result<()> {
+        let ssid = match self.board_hal {
+            Initial { .. } => {
+                //this mode is only used if no config file is found, or it is unparseable
+                heapless::String::from_str("PlantCtrl Emergency Mode").unwrap()
+            },
+            _ => {
+                self.config.network.ap_ssid.clone()
+            }
+        };
         let apconfig = AccessPointConfiguration {
             ssid,
             auth_method: AuthMethod::None,
@@ -1008,11 +1126,12 @@ impl BoardInteraction for HAL<'_> {
         Ok(())
     }
     fn wifi(
-        &mut self,
-        ssid: heapless::String<32>,
-        password: Option<heapless::String<64>>,
-        max_wait: u32,
+        &mut self
     ) -> Result<IpInfo> {
+        let ssid = self.config.network.ssid.clone().ok_or(anyhow!("No ssid configured"))?;
+        let password = self.config.network.password.clone();
+        let max_wait = self.config.network.max_wait;
+
         match password {
             Some(pw) => {
                 //TODO expect error due to invalid pw or similar! //call this during configuration and check if works, revert to config mode if not
@@ -1050,7 +1169,7 @@ impl BoardInteraction for HAL<'_> {
                 bail!("Did not manage wifi connection within timeout");
             }
         }
-        println!("Should be connected now");
+        println!("Should be connected now, waiting for link to be up");
 
         while !self.esp.wifi_driver.is_up()? {
             delay.delay_ms(250);
@@ -1067,51 +1186,12 @@ impl BoardInteraction for HAL<'_> {
         log(LogMessage::WifiInfo, 0, 0, "", &format!("{address:?}"));
         Ok(address)
     }
-    fn mount_file_system(&mut self) -> Result<()> {
-        let base_path = CString::new("/spiffs")?;
-        let storage = CString::new(SPIFFS_PARTITION_NAME)?;
-        let conf = esp_idf_sys::esp_vfs_spiffs_conf_t {
-            base_path: base_path.as_ptr(),
-            partition_label: storage.as_ptr(),
-            max_files: 5,
-            format_if_mount_failed: true,
-        };
-
-        //TODO check fielsystem esp_spiffs_check
-
-        unsafe {
-            esp_idf_sys::esp!(esp_idf_sys::esp_vfs_spiffs_register(&conf))?;
-            Ok(())
-        }
-    }
-    fn file_system_size(&mut self) -> Result<FileSystemSizeInfo> {
-        let storage = CString::new(SPIFFS_PARTITION_NAME)?;
-        let mut total_size = 0;
-        let mut used_size = 0;
-        unsafe {
-            esp_idf_sys::esp!(esp_spiffs_info(
-                storage.as_ptr(),
-                &mut total_size,
-                &mut used_size
-            ))?;
-        }
-        Ok(FileSystemSizeInfo {
-            total_size,
-            used_size,
-            free_size: total_size - used_size,
-        })
-    }
     fn mode_override_pressed(&mut self) -> bool {
         self.esp.boot_button.get_level() == Level::Low
     }
     fn factory_reset(&mut self) -> Result<()> {
         println!("factory resetting");
-        let config = Path::new(CONFIG_FILE);
-        if config.exists() {
-            println!("Removing config");
-            fs::remove_file(config)?;
-        }
-
+        self.esp.delete_config()?;
         //destroy backup header
         let dummy: [u8; 0] = [];
         self.backup_config(&dummy)?;
@@ -1120,9 +1200,9 @@ impl BoardInteraction for HAL<'_> {
     }
     fn get_rtc_time(&mut self) -> Result<DateTime<Utc>> {
         let rtc = match &mut self.board_hal {
-            BoardHal::V3 { rtc, .. } => {rtc}
-            BoardHal::V4 { rtc, .. } => {rtc},
-            &mut plant_hal::BoardHal::Initial {  } => {
+            V3 { rtc, .. } => {rtc}
+            V4 { rtc, .. } => {rtc},
+            Initial { .. } => {
                 bail!("Board not configured yet")
             }
         };
@@ -1135,9 +1215,9 @@ impl BoardInteraction for HAL<'_> {
     }
     fn set_rtc_time(&mut self, time: &DateTime<Utc>) -> Result<()> {
         let rtc = match &mut self.board_hal {
-            BoardHal::V3 { rtc, .. } => {rtc}
-            BoardHal::V4 { rtc, .. } => {rtc}
-            &mut plant_hal::BoardHal::Initial {  } => {
+            V3 { rtc, .. } => {rtc}
+            V4 { rtc, .. } => {rtc}
+            Initial { .. } => {
                 bail!("Board not configured yet")
             }
         };
@@ -1148,17 +1228,6 @@ impl BoardInteraction for HAL<'_> {
                 bail!("Error getting rtc time {:?}", err)
             }
         }
-    }
-    fn get_config(&mut self) -> Result<PlantControllerConfig> {
-        let cfg = File::open(CONFIG_FILE)?;
-        let config: PlantControllerConfig = serde_json::from_reader(cfg)?;
-        Ok(config)
-    }
-    fn set_config(&mut self, config: &PlantControllerConfig) -> Result<()> {
-        let mut cfg = File::create(CONFIG_FILE)?;
-        serde_json::to_writer(&mut cfg, &config)?;
-        println!("Wrote config config {:?}", config);
-        Ok(())
     }
     fn wifi_scan(&mut self) -> Result<Vec<AccessPointInfo>> {
         self.esp.wifi_driver.start_scan(
@@ -1220,8 +1289,8 @@ impl BoardInteraction for HAL<'_> {
         Delay::new_default().delay_ms(10);
         Ok(())
     }
-    fn mqtt(&mut self, config: &PlantControllerConfig) -> Result<()> {
-        let base_topic = config
+    fn mqtt(&mut self) -> Result<()> {
+        let base_topic = self.config
             .network
             .base_topic
             .as_ref()
@@ -1229,7 +1298,7 @@ impl BoardInteraction for HAL<'_> {
         if base_topic.is_empty() {
             bail!("Mqtt base_topic was empty")
         }
-        let mqtt_url = config
+        let mqtt_url = self.config
             .network
             .mqtt_url
             .as_ref()
@@ -1378,7 +1447,6 @@ impl BoardInteraction for HAL<'_> {
     }
     fn mqtt_publish(
         &mut self,
-        config: &PlantControllerConfig,
         subtopic: &str,
         message: &[u8],
     ) -> Result<()> {
@@ -1396,7 +1464,7 @@ impl BoardInteraction for HAL<'_> {
         let client = self.esp.mqtt_client.as_mut().unwrap();
         let mut full_topic: heapless::String<256> = heapless::String::new();
         if full_topic
-            .push_str(config.network.base_topic.as_ref().unwrap())
+            .push_str(self.config.network.base_topic.as_ref().unwrap())
             .is_err()
         {
             println!("Some error assembling full_topic 1");
@@ -1458,9 +1526,6 @@ pub trait BoardInteraction {
     fn get_backup_config(&mut self) -> Result<Vec<u8>>;
     fn backup_config(&mut self, bytes: &[u8]) -> Result<()>;
     fn get_battery_state(&mut self) -> String;
-    fn list_files(&self) -> FileList;
-    fn delete_file(&self, filename: &str) -> Result<()>;
-    fn get_file_handle(&self, filename: &str, write: bool) -> Result<File>;
     fn is_day(&self) -> bool;
     //should be multsampled
     fn water_temperature_c(&mut self) -> Result<f32>;
@@ -1481,28 +1546,20 @@ pub trait BoardInteraction {
     fn sntp(&mut self, max_wait_ms: u32) -> Result<DateTime<Utc>>;
     fn measure_moisture_hz(&mut self, plant: usize, sensor: Sensor) -> Result<f32>;
     fn general_fault(&mut self, enable: bool);
-    fn wifi_ap(&mut self, ap_ssid: Option<heapless::String<32>>) -> Result<()>;
+    fn wifi_ap(&mut self) -> Result<()>;
     fn wifi(
         &mut self,
-        ssid: heapless::String<32>,
-        password: Option<heapless::String<64>>,
-        max_wait: u32,
     ) -> Result<IpInfo>;
-    fn mount_file_system(&mut self) -> Result<()>;
-    fn file_system_size(&mut self) -> Result<FileSystemSizeInfo>;
     fn mode_override_pressed(&mut self) -> bool;
     fn factory_reset(&mut self) -> Result<()>;
     fn get_rtc_time(&mut self) -> Result<DateTime<Utc>>;
     fn set_rtc_time(&mut self, time: &DateTime<Utc>) -> Result<()>;
-    fn get_config(&mut self) -> Result<PlantControllerConfig>;
-    fn set_config(&mut self, config: &PlantControllerConfig) -> Result<()>;
     fn wifi_scan(&mut self) -> Result<Vec<AccessPointInfo>>;
     fn test_pump(&mut self, plant: usize) -> Result<()>;
     fn test(&mut self) -> Result<()>;
-    fn mqtt(&mut self, config: &PlantControllerConfig) -> Result<()>;
+    fn mqtt(&mut self) -> Result<()>;
     fn mqtt_publish(
         &mut self,
-        config: &PlantControllerConfig,
         subtopic: &str,
         message: &[u8],
     ) -> Result<()>;
@@ -1511,7 +1568,7 @@ pub trait BoardInteraction {
 
 }
 
-fn print_battery(
+fn print_battery_bq34z100(
     battery_driver: &mut Bq34z100g1Driver<MutexDevice<I2cDriver<'_>>, Delay>,
 ) -> Result<(), Bq34Z100Error<I2cError>> {
     println!("Try communicating with battery");
@@ -1569,6 +1626,42 @@ fn print_battery(
     Result::Ok(())
 }
 
+
+pub struct FreePeripherals {
+    pub gpio0: Gpio0,
+    pub gpio1: Gpio1,
+    pub gpio2: Gpio2,
+    pub gpio3: Gpio3,
+    pub gpio4: Gpio4,
+    pub gpio5: Gpio5,
+    pub gpio6: Gpio6,
+    pub gpio7: Gpio7,
+    pub gpio8: Gpio8,
+    pub gpio10: Gpio10,
+    pub gpio11: Gpio11,
+    pub gpio12: Gpio12,
+    pub gpio13: Gpio13,
+    pub gpio14: Gpio14,
+    pub gpio15: Gpio15,
+    pub gpio16: Gpio16,
+    pub gpio17: Gpio17,
+    pub gpio18: Gpio18,
+    pub gpio19: Gpio19,
+    pub gpio20: Gpio20,
+    pub gpio21: Gpio21,
+    pub gpio22: Gpio22,
+    pub gpio23: Gpio23,
+    pub gpio24: Gpio24,
+    pub gpio25: Gpio25,
+    pub gpio26: Gpio26,
+    pub gpio27: Gpio27,
+    pub gpio28: Gpio28,
+    pub gpio29: Gpio29,
+    pub gpio30: Gpio30,
+    pub pcnt0: PCNT0,
+    pub adc1: ADC1,
+}
+
 pub static I2C_DRIVER: Lazy<Mutex<I2cDriver<'static>>> = Lazy::new(PlantHal::create_i2c);
 impl PlantHal {
     fn create_i2c() -> Mutex<I2cDriver<'static>> {
@@ -1586,77 +1679,59 @@ impl PlantHal {
 
         Mutex::new(I2cDriver::new(i2c, sda, scl, &config).unwrap())
     }
-    pub fn create_v3() -> Result<Mutex<HAL<'static>>> {
+
+
+    pub fn create()  -> Result<Mutex<HAL<'static>>> {
         let peripherals = Peripherals::take()?;
+        let sys_loop = EspSystemEventLoop::take()?;
+        let nvs = EspDefaultNvsPartition::take()?;
+        let wifi_driver = EspWifi::new(peripherals.modem, sys_loop, Some(nvs))?;
 
-        let mut clock = PinDriver::input_output(peripherals.pins.gpio15.downgrade())?;
-        clock.set_pull(Pull::Floating)?;
-        let mut latch = PinDriver::input_output(peripherals.pins.gpio3.downgrade())?;
-        latch.set_pull(Pull::Floating)?;
-        let mut data = PinDriver::input_output(peripherals.pins.gpio23.downgrade())?;
-        data.set_pull(Pull::Floating)?;
-        let shift_register = ShiftRegister40::new(clock, latch, data);
-        //disable all
-        for mut pin in shift_register.decompose() {
-            pin.set_low()?;
-        }
 
-        let awake = &mut shift_register.decompose()[AWAKE];
-        awake.set_high()?;
+        let mut boot_button = PinDriver::input(peripherals.pins.gpio9.downgrade())?;
+        boot_button.set_pull(Pull::Floating)?;
 
-        let charging = &mut shift_register.decompose()[CHARGING];
-        charging.set_high()?;
-
-        let ms0 = &mut shift_register.decompose()[MS_0];
-        ms0.set_low()?;
-        let ms1 = &mut shift_register.decompose()[MS_1];
-        ms1.set_low()?;
-        let ms2 = &mut shift_register.decompose()[MS_2];
-        ms2.set_low()?;
-        let ms3 = &mut shift_register.decompose()[MS_3];
-        ms3.set_low()?;
-
-        let ms4 = &mut shift_register.decompose()[MS_4];
-        ms4.set_high()?;
-
-        println!("Init battery driver");
-        let mut battery_driver = Bq34z100g1Driver {
-            i2c: MutexDevice::new(&I2C_DRIVER),
-            delay: Delay::new(0),
-            flash_block_data: [0; 32],
+        let free_pins = FreePeripherals {
+            adc1: peripherals.adc1,
+            pcnt0: peripherals.pcnt0,
+            gpio0: peripherals.pins.gpio0,
+            gpio1: peripherals.pins.gpio1,
+            gpio2: peripherals.pins.gpio2,
+            gpio3: peripherals.pins.gpio3,
+            gpio4: peripherals.pins.gpio4,
+            gpio5: peripherals.pins.gpio5,
+            gpio6: peripherals.pins.gpio6,
+            gpio7: peripherals.pins.gpio7,
+            gpio8: peripherals.pins.gpio8,
+            gpio10: peripherals.pins.gpio10,
+            gpio11: peripherals.pins.gpio11,
+            gpio12: peripherals.pins.gpio12,
+            gpio13: peripherals.pins.gpio13,
+            gpio14: peripherals.pins.gpio14,
+            gpio15: peripherals.pins.gpio15,
+            gpio16: peripherals.pins.gpio16,
+            gpio17: peripherals.pins.gpio17,
+            gpio18: peripherals.pins.gpio18,
+            gpio19: peripherals.pins.gpio19,
+            gpio20: peripherals.pins.gpio20,
+            gpio21: peripherals.pins.gpio21,
+            gpio22: peripherals.pins.gpio22,
+            gpio23: peripherals.pins.gpio23,
+            gpio24: peripherals.pins.gpio24,
+            gpio25: peripherals.pins.gpio25,
+            gpio26: peripherals.pins.gpio26,
+            gpio27: peripherals.pins.gpio27,
+            gpio28: peripherals.pins.gpio28,
+            gpio29: peripherals.pins.gpio29,
+            gpio30: peripherals.pins.gpio30,
         };
 
-        println!("Init rtc driver");
-        let mut rtc = Ds323x::new_ds3231(MutexDevice::new(&I2C_DRIVER));
-
-        println!("Init rtc eeprom driver");
-        let mut eeprom = {
-            Eeprom24x::new_24x32(
-                MutexDevice::new(&I2C_DRIVER),
-                SlaveAddr::Alternative(true, true, true),
-            )
+        let mut esp = ESP {
+            mqtt_client: None,
+            wifi_driver,
+            boot_button
         };
 
-        let mut one_wire_pin = PinDriver::input_output_od(peripherals.pins.gpio18.downgrade())?;
-        one_wire_pin.set_pull(Pull::Floating)?;
-
-        let rtc_time = rtc.datetime();
-        match rtc_time {
-            OkStd(tt) => {
-                println!("Rtc Module reports time at UTC {}", tt);
-            }
-            Err(err) => {
-                println!("Rtc Module could not be read {:?}", err);
-            }
-        }
-        match eeprom.read_byte(0) {
-            OkStd(byte) => {
-                println!("Read first byte with status {}", byte);
-            }
-            Err(err) => {
-                println!("Eeprom could not read first byte {:?}", err);
-            }
-        }
 
         //init,reset rtc memory depending on cause
         let mut init_rtc_store: bool = false;
@@ -1689,57 +1764,178 @@ impl PlantHal {
             "",
             &format!("{reasons:?}"),
         );
-        if init_rtc_store {
-            unsafe {
-                LAST_WATERING_TIMESTAMP = [0; PLANT_COUNT];
-                CONSECUTIVE_WATERING_PLANT = [0; PLANT_COUNT];
-                LOW_VOLTAGE_DETECTED = false;
-                crate::log::init();
-                RESTART_TO_CONF = to_config_mode;
-            };
-        } else {
-            unsafe {
-                if to_config_mode {
-                    RESTART_TO_CONF = true;
+
+        esp.init_rtc_deepsleep_memory(init_rtc_store, to_config_mode);
+        let fs_mount_error = esp.mount_file_system().is_err();
+
+        let config = esp.get_config();
+        let hal = match config {
+            Result::Ok(config) => {
+                let board_hal : BoardHal = match config.board_hardware {
+
+                    BoardVersion::INITIAL => {
+                        let mut general_fault = PinDriver::input_output(free_pins.gpio6.downgrade())?;
+                        general_fault.set_pull(Pull::Floating)?;
+                        general_fault.set_low()?;
+
+                        if fs_mount_error {
+                            general_fault.set_high()?
+                        }
+
+                        Initial { general_fault}},
+                    BoardVersion::V3 => {PlantHal::create_v3(free_pins)?},
+                    BoardVersion::V4 => {PlantHal::create_v4(free_pins)?}
+                };
+
+                let battery_monitor : BatteryMonitor = match config.battery_hardware {
+                    BatteryBoardVersion::Disabled => { BatteryMonitor::Disabled {}}
+                    BatteryBoardVersion::BQ34Z100G1 => {
+                        let mut battery_driver = Bq34z100g1Driver {
+                            i2c: MutexDevice::new(&I2C_DRIVER),
+                            delay: Delay::new(0),
+                            flash_block_data: [0; 32],
+                        };
+                        let status = print_battery_bq34z100(&mut battery_driver);
+                        match status {
+                            OkStd(_) => {}
+                            Err(err) => {
+                                log(
+                                    LogMessage::BatteryCommunicationError,
+                                    0u32,
+                                    0,
+                                    "",
+                                    &format!("{err:?})"),
+                                );
+                            }
+                        }
+                        BatteryMonitor::BQ34Z100G1 { battery_driver }
+                    }
+                    BatteryBoardVersion::WchI2cSlave => {
+                        BatteryMonitor::WchI2cSlave {}
+                    }
+                };
+
+
+                HAL{
+                    config,
+                    board_hal,
+                    esp,
+                    battery_monitor
                 }
+            }
+            Err(err) => {
                 log(
-                    LogMessage::RestartToConfig,
-                    RESTART_TO_CONF as u32,
+                    LogMessage::ConfigModeMissingConfig,
+                    0,
                     0,
                     "",
-                    "",
+                    &err.to_string(),
                 );
-                log(
-                    LogMessage::LowVoltage,
-                    LOW_VOLTAGE_DETECTED as u32,
-                    0,
-                    "",
-                    "",
-                );
-                for i in 0..PLANT_COUNT {
-                    println!(
-                        "LAST_WATERING_TIMESTAMP[{}] = UTC {}",
-                        i, LAST_WATERING_TIMESTAMP[i]
-                    );
+
+                let mut general_fault = PinDriver::input_output(free_pins.gpio6.downgrade())?;
+                general_fault.set_pull(Pull::Floating)?;
+                general_fault.set_low()?;
+
+                HAL{
+                    config: Default::default(),
+                    board_hal: Initial { general_fault},
+                    esp,
+                    battery_monitor: BatteryMonitor::Disabled {},
                 }
-                for i in 0..PLANT_COUNT {
-                    println!(
-                        "CONSECUTIVE_WATERING_PLANT[{}] = {}",
-                        i, CONSECUTIVE_WATERING_PLANT[i]
-                    );
-                }
+            }
+        };
+
+        Ok(Mutex::new(hal))
+    }
+
+    fn create_v4(peripherals: FreePeripherals) -> Result<BoardHal<'static>> {
+        let mut general_fault = PinDriver::input_output(peripherals.gpio6.downgrade())?;
+        general_fault.set_pull(Pull::Floating)?;
+        general_fault.set_low()?;
+
+
+        //temp remove me
+        general_fault.set_high()?;
+
+        bail!("not implemented");
+    }
+
+    fn create_v3(peripherals: FreePeripherals) -> Result<BoardHal<'static>> {
+        let mut clock = PinDriver::input_output(peripherals.gpio15.downgrade())?;
+        clock.set_pull(Pull::Floating)?;
+        let mut latch = PinDriver::input_output(peripherals.gpio3.downgrade())?;
+        latch.set_pull(Pull::Floating)?;
+        let mut data = PinDriver::input_output(peripherals.gpio23.downgrade())?;
+        data.set_pull(Pull::Floating)?;
+        let shift_register = ShiftRegister40::new(clock, latch, data);
+        //disable all
+        for mut pin in shift_register.decompose() {
+            pin.set_low()?;
+        }
+
+        let awake = &mut shift_register.decompose()[AWAKE];
+        awake.set_high()?;
+
+        let charging = &mut shift_register.decompose()[CHARGING];
+        charging.set_high()?;
+
+        let ms0 = &mut shift_register.decompose()[MS_0];
+        ms0.set_low()?;
+        let ms1 = &mut shift_register.decompose()[MS_1];
+        ms1.set_low()?;
+        let ms2 = &mut shift_register.decompose()[MS_2];
+        ms2.set_low()?;
+        let ms3 = &mut shift_register.decompose()[MS_3];
+        ms3.set_low()?;
+
+        let ms4 = &mut shift_register.decompose()[MS_4];
+        ms4.set_high()?;
+
+        println!("Init battery driver");
+
+
+        println!("Init rtc driver");
+        let mut rtc = Ds323x::new_ds3231(MutexDevice::new(&I2C_DRIVER));
+
+        println!("Init rtc eeprom driver");
+        let mut eeprom = {
+            Eeprom24x::new_24x32(
+                MutexDevice::new(&I2C_DRIVER),
+                SlaveAddr::Alternative(true, true, true),
+            )
+        };
+
+        let mut one_wire_pin = PinDriver::input_output_od(peripherals.gpio18.downgrade())?;
+        one_wire_pin.set_pull(Pull::Floating)?;
+
+        let rtc_time = rtc.datetime();
+        match rtc_time {
+            OkStd(tt) => {
+                println!("Rtc Module reports time at UTC {}", tt);
+            }
+            Err(err) => {
+                println!("Rtc Module could not be read {:?}", err);
+            }
+        }
+        match eeprom.read_byte(0) {
+            OkStd(byte) => {
+                println!("Read first byte with status {}", byte);
+            }
+            Err(err) => {
+                println!("Eeprom could not read first byte {:?}", err);
             }
         }
 
-        let mut counter_unit1 = PcntDriver::new(
+
+        let mut signal_counter = PcntDriver::new(
             peripherals.pcnt0,
-            Some(peripherals.pins.gpio22),
+            Some(peripherals.gpio22),
             Option::<AnyInputPin>::None,
             Option::<AnyInputPin>::None,
             Option::<AnyInputPin>::None,
         )?;
 
-        counter_unit1.channel_config(
+        signal_counter.channel_config(
             PcntChannel::Channel0,
             PinIndex::Pin0,
             PinIndex::Pin1,
@@ -1753,9 +1949,7 @@ impl PlantHal {
             },
         )?;
 
-        let sys_loop = EspSystemEventLoop::take()?;
-        let nvs = EspDefaultNvsPartition::take()?;
-        let wifi_driver = EspWifi::new(peripherals.modem, sys_loop, Some(nvs))?;
+
 
         let adc_config = AdcChannelConfig {
             attenuation: attenuation::DB_11,
@@ -1764,73 +1958,50 @@ impl PlantHal {
         };
         let tank_driver = AdcDriver::new(peripherals.adc1)?;
         let tank_channel: AdcChannelDriver<Gpio5, AdcDriver<esp_idf_hal::adc::ADC1>> =
-            AdcChannelDriver::new(tank_driver, peripherals.pins.gpio5, &adc_config)?;
+            AdcChannelDriver::new(tank_driver, peripherals.gpio5, &adc_config)?;
 
-        let mut solar_is_day = PinDriver::input(peripherals.pins.gpio7.downgrade())?;
+        let mut solar_is_day = PinDriver::input(peripherals.gpio7.downgrade())?;
         solar_is_day.set_pull(Pull::Floating)?;
 
-        let mut boot_button = PinDriver::input(peripherals.pins.gpio9.downgrade())?;
-        boot_button.set_pull(Pull::Floating)?;
 
-        let mut light = PinDriver::input_output(peripherals.pins.gpio10.downgrade())?;
+
+        let mut light = PinDriver::input_output(peripherals.gpio10.downgrade())?;
         light.set_pull(Pull::Floating)?;
 
-        let mut main_pump = PinDriver::input_output(peripherals.pins.gpio2.downgrade())?;
+        let mut main_pump = PinDriver::input_output(peripherals.gpio2.downgrade())?;
         main_pump.set_pull(Pull::Floating)?;
         main_pump.set_low()?;
-        let mut tank_power = PinDriver::input_output(peripherals.pins.gpio11.downgrade())?;
+        let mut tank_power = PinDriver::input_output(peripherals.gpio11.downgrade())?;
         tank_power.set_pull(Pull::Floating)?;
-        let mut general_fault = PinDriver::input_output(peripherals.pins.gpio6.downgrade())?;
+        let mut general_fault = PinDriver::input_output(peripherals.gpio6.downgrade())?;
         general_fault.set_pull(Pull::Floating)?;
         general_fault.set_low()?;
 
         let one_wire_bus = OneWire::new(one_wire_pin)
             .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
 
-        let status = print_battery(&mut battery_driver);
-        match status {
-            OkStd(_) => {}
-            Err(err) => {
-                log(
-                    LogMessage::BatteryCommunicationError,
-                    0u32,
-                    0,
-                    "",
-                    &format!("{err:?})"),
-                );
-            }
-        }
-        let mut shift_register_enable_invert = PinDriver::output(peripherals.pins.gpio21.downgrade())?;
+
+        let mut shift_register_enable_invert = PinDriver::output(peripherals.gpio21.downgrade())?;
 
 
         unsafe { gpio_hold_dis(shift_register_enable_invert.pin()) };
         shift_register_enable_invert.set_low()?;
         unsafe { gpio_hold_en(shift_register_enable_invert.pin()) };
 
-        let rv = Mutex::new(HAL {
-            board_hal: BoardHal::V3 {
-                shift_register,
-                shift_register_enable_invert,
-                tank_channel,
-                solar_is_day,
-                light,
-                main_pump,
-                tank_power,
-                general_fault,
-                rtc,
-                eeprom,
-            },
-            esp: ESP {
-                mqtt_client: None,
-                signal_counter: counter_unit1,
-                wifi_driver,
-                boot_button,
-                one_wire_bus,
-            },
-            battery_monitor: BatteryMonitor::BQ34Z100G1 {
-                battery_driver
-            },
-        });
-        Ok(rv)
+
+        Ok(BoardHal::V3 {
+            shift_register,
+            shift_register_enable_invert,
+            tank_channel,
+            solar_is_day,
+            light,
+            main_pump,
+            tank_power,
+            general_fault,
+            signal_counter,
+            one_wire_bus,
+            rtc,
+            eeprom,
+        })
     }
 }
