@@ -328,7 +328,7 @@ fn ota(
         let iter = (total_read / 1024) % 8;
         if iter != lastiter {
             for i in 0..PLANT_COUNT {
-                board.fault(i, iter == i);
+                let _ = board.fault(i, iter == i);
             }
             lastiter = iter;
         }
@@ -541,7 +541,7 @@ pub fn httpd(reboot_now: Arc<AtomicBool>) -> Box<EspHttpServer<'static>> {
                         let iter = (total_read / 1024) % 8;
                         if iter != lastiter {
                             for i in 0..PLANT_COUNT {
-                                lock.fault(i, iter == i);
+                                let _ = lock.fault(i, iter == i);
                             }
                             lastiter = iter;
                         }

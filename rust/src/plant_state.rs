@@ -170,7 +170,7 @@ impl PlantState {
             },
         };
         if state.is_err() {
-            board.fault(plant_id, true);
+            let _ = board.fault(plant_id, true);
         }
         state
     }
