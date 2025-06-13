@@ -57,7 +57,7 @@ use esp_idf_svc::sntp::{self, SyncStatus};
 use esp_idf_svc::systime::EspSystemTime;
 use esp_idf_sys::{gpio_hold_dis, gpio_hold_en, vTaskDelay, EspError};
 use one_wire_bus::OneWire;
-
+use pca9535::{GPIOBank, Pca9535Immediate, StandardExpanderInterface};
 use crate::config::{BatteryBoardVersion, BoardVersion, PlantControllerConfig};
 use crate::log::log;
 use crate::plant_hal::BoardHal::{Initial, V3, V4};
@@ -78,12 +78,39 @@ const PUMP5_BIT: usize = 5;
 const PUMP6_BIT: usize = 6;
 const PUMP7_BIT: usize = 7;
 
-const MS_0: usize = 8;
-const MS_4: usize = 9;
-const MS_2: usize = 10;
-const MS_3: usize = 11;
-const SENSOR_ON: usize = 12;
-const MS_1: usize = 13;
+#[non_exhaustive]
+struct V3Constants;
+
+impl V3Constants {
+    const MS_0: usize = 8;
+    const MS_4: usize = 9;
+    const MS_2: usize = 10;
+    const MS_3: usize = 11;
+    const MS_1: usize = 13;
+    const SENSOR_ON: usize = 12;
+
+    const SENSOR_A_1: u8 = 7;
+    const SENSOR_A_2: u8 = 6;
+    const SENSOR_A_3: u8 = 5;
+    const SENSOR_A_4: u8 = 4;
+    const SENSOR_A_5: u8 = 3;
+    const SENSOR_A_6: u8 = 2;
+    const SENSOR_A_7: u8 = 1;
+    const SENSOR_A_8: u8 = 0;
+
+    const SENSOR_B_1: u8 = 8;
+    const SENSOR_B_2: u8 = 9;
+    const SENSOR_B_3: u8 = 10;
+    const SENSOR_B_4: u8 = 11;
+    const SENSOR_B_5: u8 = 12;
+    const SENSOR_B_6: u8 = 13;
+    const SENSOR_B_7: u8 = 14;
+    const SENSOR_B_8: u8 = 15;
+}
+
+
+
+
 const CHARGING: usize = 14;
 const AWAKE: usize = 15;
 
@@ -96,23 +123,7 @@ const FAULT_4: usize = 21;
 const FAULT_1: usize = 22;
 const FAULT_2: usize = 23;
 
-const SENSOR_A_1: u8 = 7;
-const SENSOR_A_2: u8 = 6;
-const SENSOR_A_3: u8 = 5;
-const SENSOR_A_4: u8 = 4;
-const SENSOR_A_5: u8 = 3;
-const SENSOR_A_6: u8 = 2;
-const SENSOR_A_7: u8 = 1;
-const SENSOR_A_8: u8 = 0;
 
-const SENSOR_B_1: u8 = 8;
-const SENSOR_B_2: u8 = 9;
-const SENSOR_B_3: u8 = 10;
-const SENSOR_B_4: u8 = 11;
-const SENSOR_B_5: u8 = 12;
-const SENSOR_B_6: u8 = 13;
-const SENSOR_B_7: u8 = 14;
-const SENSOR_B_8: u8 = 15;
 
 const X25: crc::Crc<u16> = crc::Crc::<u16>::new(&crc::CRC_16_IBM_SDLC);
 
@@ -382,13 +393,9 @@ pub enum BoardHal<'a>{
     V4 {
         tank_channel: AdcChannelDriver<'a, Gpio5, AdcDriver<'a, esp_idf_hal::adc::ADC1>>,
         solar_is_day: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, esp_idf_hal::gpio::Input>,
-        boot_button: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, esp_idf_hal::gpio::Input>,
         signal_counter: PcntDriver<'a>,
         light: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
-        main_pump: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
         tank_power: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
-        general_fault: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
-        wifi_driver: EspWifi<'a>,
         one_wire_bus: OneWire<PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>>,
         rtc:
             Ds323x<ds323x::interface::I2cInterface<MutexDevice<'a, I2cDriver<'a>>>, ds323x::ic::DS3231>,
@@ -398,6 +405,9 @@ pub enum BoardHal<'a>{
             eeprom24x::addr_size::TwoBytes,
             eeprom24x::unique_serial::No,
         >,
+        general_fault: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
+        pump_expander: Pca9535Immediate<MutexDevice<'a, I2cDriver<'a>>>,
+        sensor_expander: Pca9535Immediate<MutexDevice<'a, I2cDriver<'a>>>,
     }
 }
 
@@ -882,9 +892,9 @@ impl BoardInteraction for HAL<'_> {
         unsafe { gpio_hold_en(light.pin()) };
         Ok(())
     }
-    fn pump(& self, plant: usize, enable: bool) -> Result<()> {
-        match & self.board_hal {
-            BoardHal::V3 { shift_register, .. } => {
+    fn pump(&mut self, plant: usize, enable: bool) -> Result<()> {
+        match &mut self.board_hal {
+            V3 { shift_register, .. } => {
                 let index = match plant {
                     0 => PUMP1_BIT,
                     1 => PUMP2_BIT,
@@ -899,10 +909,14 @@ impl BoardInteraction for HAL<'_> {
                 //currently infallible error, keep for future as result anyway
                 shift_register.decompose()[index].set_state(enable.into())?;
             }
-            BoardHal::V4 { .. } => {
-                bail!("Not yet implemented")
+            V4 { pump_expander,  .. } => {
+                if enable {
+                    pump_expander.pin_set_high(GPIOBank::Bank0, plant.try_into()?)?;
+                } else {
+                    pump_expander.pin_set_low(GPIOBank::Bank0, plant.try_into()?)?;
+                }
             },
-            &plant_hal::BoardHal::Initial { .. } => {
+            &mut Initial { .. } => {
                 bail!("Board not configured yet")
             }
         }
@@ -926,8 +940,8 @@ impl BoardInteraction for HAL<'_> {
     fn consecutive_pump_count(&mut self, plant: usize) -> u32 {
         unsafe { CONSECUTIVE_WATERING_PLANT[plant] }
     }
-    fn fault(& self, plant: usize, enable: bool) -> Result<()>{
-        match & self.board_hal {
+    fn fault(&mut self, plant: usize, enable: bool) -> Result<()>{
+        match &mut self.board_hal {
             V3 { shift_register, .. } => {
                 let index = match plant {
                     0 => FAULT_1,
@@ -942,29 +956,31 @@ impl BoardInteraction for HAL<'_> {
                 };
                 shift_register.decompose()[index]
                     .set_state(enable.into())?;
-                Ok(())
+            }
+            V4 { pump_expander, .. } => {
+                if enable {
+                    pump_expander.pin_set_high(GPIOBank::Bank1, plant.try_into()?)?;
+                } else {
+                    pump_expander.pin_set_low(GPIOBank::Bank1, plant.try_into()?)?;
+                }
 
             }
-            BoardHal::V4 { .. } => {
-                bail!("Not yet implemented")
-            }
-            &plant_hal::BoardHal::Initial { .. } => {
+            &mut Initial { .. } => {
                 bail!("Board not configured yet")
             }
         }
-
+        Ok(())
     }
     fn low_voltage_in_cycle(&mut self) -> bool {
         unsafe { LOW_VOLTAGE_DETECTED }
     }
     fn any_pump(&mut self, enable: bool) -> Result<()> {
-
         match &mut self.board_hal {
-            BoardHal::V3 { main_pump, .. } => {
+            V3 { main_pump, .. } => {
                 main_pump.set_state(enable.into())?;
             }
-            BoardHal::V4 { main_pump, .. } => {
-                main_pump.set_state(enable.into())?;
+            V4 { .. } => {
+                //does not exist in v4, ignore it
             }
             &mut plant_hal::BoardHal::Initial { .. } => {
                 bail!("Board not configured yet")
@@ -1002,39 +1018,39 @@ impl BoardInteraction for HAL<'_> {
                     signal_counter.counter_pause()?;
                     signal_counter.counter_clear()?;
                     //Disable all
-                    shift_register.decompose()[MS_4].set_high()?;
+                    shift_register.decompose()[V3Constants::MS_4].set_high()?;
 
                     let sensor_channel = match sensor {
                         Sensor::A => match plant {
-                            0 => SENSOR_A_1,
-                            1 => SENSOR_A_2,
-                            2 => SENSOR_A_3,
-                            3 => SENSOR_A_4,
-                            4 => SENSOR_A_5,
-                            5 => SENSOR_A_6,
-                            6 => SENSOR_A_7,
-                            7 => SENSOR_A_8,
+                            0 => V3Constants::SENSOR_A_1,
+                            1 => V3Constants::SENSOR_A_2,
+                            2 => V3Constants::SENSOR_A_3,
+                            3 => V3Constants::SENSOR_A_4,
+                            4 => V3Constants::SENSOR_A_5,
+                            5 => V3Constants::SENSOR_A_6,
+                            6 => V3Constants::SENSOR_A_7,
+                            7 => V3Constants::SENSOR_A_8,
                             _ => bail!("Invalid plant id {}", plant),
                         },
                         Sensor::B => match plant {
-                            0 => SENSOR_B_1,
-                            1 => SENSOR_B_2,
-                            2 => SENSOR_B_3,
-                            3 => SENSOR_B_4,
-                            4 => SENSOR_B_5,
-                            5 => SENSOR_B_6,
-                            6 => SENSOR_B_7,
-                            7 => SENSOR_B_8,
+                            0 => V3Constants::SENSOR_B_1,
+                            1 => V3Constants::SENSOR_B_2,
+                            2 => V3Constants::SENSOR_B_3,
+                            3 => V3Constants::SENSOR_B_4,
+                            4 => V3Constants::SENSOR_B_5,
+                            5 => V3Constants::SENSOR_B_6,
+                            6 => V3Constants::SENSOR_B_7,
+                            7 => V3Constants::SENSOR_B_8,
                             _ => bail!("Invalid plant id {}", plant),
                         },
                     };
 
 
                     let is_bit_set = |b: u8| -> bool { sensor_channel & (1 << b) != 0 };
-                    let pin_0 = &mut shift_register.decompose()[MS_0];
-                    let pin_1 = &mut shift_register.decompose()[MS_1];
-                    let pin_2 = &mut shift_register.decompose()[MS_2];
-                    let pin_3 = &mut shift_register.decompose()[MS_3];
+                    let pin_0 = &mut shift_register.decompose()[V3Constants::MS_0];
+                    let pin_1 = &mut shift_register.decompose()[V3Constants::MS_1];
+                    let pin_2 = &mut shift_register.decompose()[V3Constants::MS_2];
+                    let pin_3 = &mut shift_register.decompose()[V3Constants::MS_3];
                     if is_bit_set(0) {
                         pin_0.set_high()?;
                     } else {
@@ -1056,8 +1072,8 @@ impl BoardInteraction for HAL<'_> {
                         pin_3.set_low()?;
                     }
 
-                    shift_register.decompose()[MS_4].set_low()?;
-                    shift_register.decompose()[SENSOR_ON].set_high()?;
+                    shift_register.decompose()[V3Constants::MS_4].set_low()?;
+                    shift_register.decompose()[V3Constants::SENSOR_ON].set_high()?;
 
                     let delay = Delay::new_default();
                     let measurement = 100; // TODO what is this scaling factor? what is its purpose?
@@ -1068,8 +1084,8 @@ impl BoardInteraction for HAL<'_> {
                     signal_counter.counter_resume()?;
                     delay.delay_ms(measurement);
                     signal_counter.counter_pause()?;
-                    shift_register.decompose()[MS_4].set_high()?;
-                    shift_register.decompose()[SENSOR_ON].set_low()?;
+                    shift_register.decompose()[V3Constants::MS_4].set_high()?;
+                    shift_register.decompose()[V3Constants::SENSOR_ON].set_low()?;
                     delay.delay_ms(10);
                     let unscaled = signal_counter.get_counter_value()? as i32;
                     let hz = unscaled as f32 * factor;
@@ -1088,6 +1104,91 @@ impl BoardInteraction for HAL<'_> {
                 let median = results[mid];
                 Ok(median)
             },
+            V4 {sensor_expander, signal_counter, ..} => {
+                let mut results = [0_f32; REPEAT_MOIST_MEASURE];
+                for repeat in 0..REPEAT_MOIST_MEASURE {
+                    signal_counter.counter_pause()?;
+                    signal_counter.counter_clear()?;
+
+
+                    const MS0: u8 = 1_u8;
+                    const MS1: u8 = 0_u8;
+                    const MS2: u8 = 3_u8;
+                    const MS3: u8 = 4_u8;
+                    const MS4: u8 = 2_u8;
+                    const SENSOR_ON: u8 = 5_u8;
+                    //Disable all
+                    sensor_expander.pin_set_high(GPIOBank::Bank0, MS4)?;
+
+                    let sensor_channel = match sensor {
+                        Sensor::A =>{
+                            plant as u32
+                        },
+                        Sensor::B => {
+                            (15 - plant) as u32
+                        },
+                    };
+
+
+
+                    let is_bit_set = |b: u8| -> bool { sensor_channel & (1 << b) != 0 };
+                    if is_bit_set(0) {
+                        sensor_expander.pin_set_high(GPIOBank::Bank0, MS0)?;
+                    } else {
+                        sensor_expander.pin_set_low(GPIOBank::Bank0, MS0)?;
+                    }
+                    if is_bit_set(1) {
+                        sensor_expander.pin_set_high(GPIOBank::Bank0, MS1)?;
+                    } else {
+                        sensor_expander.pin_set_low(GPIOBank::Bank0, MS1)?;
+                    }
+                    if is_bit_set(2) {
+                        sensor_expander.pin_set_high(GPIOBank::Bank0, MS2)?;
+                    } else {
+                        sensor_expander.pin_set_low(GPIOBank::Bank0, MS2)?;
+                    }
+                    if is_bit_set(3) {
+                        sensor_expander.pin_set_high(GPIOBank::Bank0, MS3)?;
+                    } else {
+                        sensor_expander.pin_set_low(GPIOBank::Bank0, MS3)?;
+                    }
+
+                    sensor_expander.pin_set_low(GPIOBank::Bank0, MS4)?;
+                    sensor_expander.pin_set_high(GPIOBank::Bank0, SENSOR_ON)?;
+
+                    let delay = Delay::new_default();
+                    let measurement = 100; // TODO what is this scaling factor? what is its purpose?
+                    let factor = 1000f32 / measurement as f32;
+
+                    //give some time to stabilize
+                    delay.delay_ms(10);
+                    signal_counter.counter_resume()?;
+                    delay.delay_ms(measurement);
+                    signal_counter.counter_pause()?;
+                    sensor_expander.pin_set_high(GPIOBank::Bank0, MS4)?;
+                    sensor_expander.pin_set_low(GPIOBank::Bank0, SENSOR_ON)?;
+                    sensor_expander.pin_set_low(GPIOBank::Bank0, MS0);
+                    sensor_expander.pin_set_low(GPIOBank::Bank0, MS1);
+                    sensor_expander.pin_set_low(GPIOBank::Bank0, MS2);
+                    sensor_expander.pin_set_low(GPIOBank::Bank0, MS3);
+                    delay.delay_ms(10);
+                    let unscaled = signal_counter.get_counter_value()? as i32;
+                    let hz = unscaled as f32 * factor;
+                    log(
+                        LogMessage::RawMeasure,
+                        unscaled as u32,
+                        hz as u32,
+                        &plant.to_string(),
+                        &format!("{sensor:?}"),
+                    );
+                    results[repeat] = hz;
+                }
+                results.sort_by(|a, b| a.partial_cmp(b).unwrap()); // floats don't seem to implement total_ord
+
+                let mid = results.len() / 2;
+                let median = results[mid];
+                Ok(median)
+            }
             _ => {
                 bail!("Not implemented for this board")
             }
@@ -1534,12 +1635,12 @@ pub trait BoardInteraction {
     fn set_low_voltage_in_cycle(&mut self);
     fn clear_low_voltage_in_cycle(&mut self);
     fn light(&mut self, enable: bool) -> Result<()>;
-    fn pump(&self, plant: usize, enable: bool) -> Result<()>;
+    fn pump(&mut self, plant: usize, enable: bool) -> Result<()>;
     fn last_pump_time(&self, plant: usize) -> Option<DateTime<Utc>>;
     fn store_last_pump_time(&mut self, plant: usize, time: DateTime<Utc>);
     fn store_consecutive_pump_count(&mut self, plant: usize, count: u32);
     fn consecutive_pump_count(&mut self, plant: usize) -> u32;
-    fn fault(&self, plant: usize, enable: bool) -> Result<()>;
+    fn fault(&mut self, plant: usize, enable: bool) -> Result<()>;
     fn low_voltage_in_cycle(&mut self) -> bool;
     fn any_pump(&mut self, enable: bool) -> Result<()>;
     fn time(&mut self) -> Result<DateTime<Utc>>;
@@ -1771,8 +1872,7 @@ impl PlantHal {
         let config = esp.get_config();
         let hal = match config {
             Result::Ok(config) => {
-                let board_hal : BoardHal = match config.board_hardware {
-
+                let board_hal : BoardHal = match config.hardware.board {
                     BoardVersion::INITIAL => {
                         let mut general_fault = PinDriver::input_output(free_pins.gpio6.downgrade())?;
                         general_fault.set_pull(Pull::Floating)?;
@@ -1787,7 +1887,7 @@ impl PlantHal {
                     BoardVersion::V4 => {PlantHal::create_v4(free_pins)?}
                 };
 
-                let battery_monitor : BatteryMonitor = match config.battery_hardware {
+                let battery_monitor : BatteryMonitor = match config.hardware.battery {
                     BatteryBoardVersion::Disabled => { BatteryMonitor::Disabled {}}
                     BatteryBoardVersion::BQ34Z100G1 => {
                         let mut battery_driver = Bq34z100g1Driver {
@@ -1849,15 +1949,124 @@ impl PlantHal {
     }
 
     fn create_v4(peripherals: FreePeripherals) -> Result<BoardHal<'static>> {
+        let mut awake = PinDriver::output(peripherals.gpio15.downgrade())?;
+        awake.set_high()?;
+
         let mut general_fault = PinDriver::input_output(peripherals.gpio6.downgrade())?;
         general_fault.set_pull(Pull::Floating)?;
         general_fault.set_low()?;
 
 
-        //temp remove me
-        general_fault.set_high()?;
 
-        bail!("not implemented");
+        println!("Init rtc driver");
+        let mut rtc = Ds323x::new_ds3231(MutexDevice::new(&I2C_DRIVER));
+
+        println!("Init rtc eeprom driver");
+        let mut eeprom = {
+            Eeprom24x::new_24x32(
+                MutexDevice::new(&I2C_DRIVER),
+                SlaveAddr::Alternative(true, true, true),
+            )
+        };
+
+        let mut one_wire_pin = PinDriver::input_output_od(peripherals.gpio18.downgrade())?;
+        one_wire_pin.set_pull(Pull::Floating)?;
+
+        let one_wire_bus = OneWire::new(one_wire_pin)
+            .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
+
+
+        let rtc_time = rtc.datetime();
+        match rtc_time {
+            OkStd(tt) => {
+                println!("Rtc Module reports time at UTC {}", tt);
+            }
+            Err(err) => {
+                println!("Rtc Module could not be read {:?}", err);
+            }
+        }
+        match eeprom.read_byte(0) {
+            OkStd(byte) => {
+                println!("Read first byte with status {}", byte);
+            }
+            Err(err) => {
+                println!("Eeprom could not read first byte {:?}", err);
+            }
+        }
+
+
+        let mut signal_counter = PcntDriver::new(
+            peripherals.pcnt0,
+            Some(peripherals.gpio22),
+            Option::<AnyInputPin>::None,
+            Option::<AnyInputPin>::None,
+            Option::<AnyInputPin>::None,
+        )?;
+
+        signal_counter.channel_config(
+            PcntChannel::Channel0,
+            PinIndex::Pin0,
+            PinIndex::Pin1,
+            &PcntChannelConfig {
+                lctrl_mode: PcntControlMode::Keep,
+                hctrl_mode: PcntControlMode::Keep,
+                pos_mode: PcntCountMode::Increment,
+                neg_mode: PcntCountMode::Hold,
+                counter_h_lim: i16::MAX,
+                counter_l_lim: 0,
+            },
+        )?;
+
+        let adc_config = AdcChannelConfig {
+            attenuation: attenuation::DB_11,
+            resolution: Resolution::Resolution12Bit,
+            calibration: esp_idf_hal::adc::oneshot::config::Calibration::Curve,
+        };
+        let tank_driver = AdcDriver::new(peripherals.adc1)?;
+        let tank_channel: AdcChannelDriver<Gpio5, AdcDriver<esp_idf_hal::adc::ADC1>> =
+            AdcChannelDriver::new(tank_driver, peripherals.gpio5, &adc_config)?;
+
+        let mut solar_is_day = PinDriver::input(peripherals.gpio7.downgrade())?;
+        solar_is_day.set_pull(Pull::Floating)?;
+
+        let mut light = PinDriver::input_output(peripherals.gpio10.downgrade())?;
+        light.set_pull(Pull::Floating)?;
+
+        let mut tank_power = PinDriver::input_output(peripherals.gpio11.downgrade())?;
+        tank_power.set_pull(Pull::Floating)?;
+
+
+        let mut pump_expander = Pca9535Immediate::new(MutexDevice::new(&I2C_DRIVER), 32);
+
+        //todo error handing if init error
+        for pin in 0..8{
+            let _ = pump_expander.pin_into_output(GPIOBank::Bank0, pin);
+            let _ = pump_expander.pin_into_output(GPIOBank::Bank1, pin);
+            let _ = pump_expander.pin_set_low(GPIOBank::Bank0, pin);
+            let _ = pump_expander.pin_set_low(GPIOBank::Bank1, pin);
+        }
+
+        let mut sensor_expander = Pca9535Immediate::new(MutexDevice::new(&I2C_DRIVER), 34);
+        for pin in 0..8{
+            let _ = sensor_expander.pin_into_output(GPIOBank::Bank0, pin);
+            let _ = sensor_expander.pin_into_output(GPIOBank::Bank1, pin);
+            let _ = sensor_expander.pin_set_low(GPIOBank::Bank0, pin);
+            let _ = sensor_expander.pin_set_low(GPIOBank::Bank1, pin);
+        }
+
+        Ok(V4 {
+            tank_channel,
+            solar_is_day,
+            signal_counter,
+            light,
+            tank_power,
+            one_wire_bus,
+            rtc,
+            eeprom,
+            general_fault,
+            pump_expander,
+            sensor_expander
+        })
     }
 
     fn create_v3(peripherals: FreePeripherals) -> Result<BoardHal<'static>> {
@@ -1879,16 +2088,16 @@ impl PlantHal {
         let charging = &mut shift_register.decompose()[CHARGING];
         charging.set_high()?;
 
-        let ms0 = &mut shift_register.decompose()[MS_0];
+        let ms0 = &mut shift_register.decompose()[V3Constants::MS_0];
         ms0.set_low()?;
-        let ms1 = &mut shift_register.decompose()[MS_1];
+        let ms1 = &mut shift_register.decompose()[V3Constants::MS_1];
         ms1.set_low()?;
-        let ms2 = &mut shift_register.decompose()[MS_2];
+        let ms2 = &mut shift_register.decompose()[V3Constants::MS_2];
         ms2.set_low()?;
-        let ms3 = &mut shift_register.decompose()[MS_3];
+        let ms3 = &mut shift_register.decompose()[V3Constants::MS_3];
         ms3.set_low()?;
 
-        let ms4 = &mut shift_register.decompose()[MS_4];
+        let ms4 = &mut shift_register.decompose()[V3Constants::MS_4];
         ms4.set_high()?;
 
         println!("Init battery driver");
