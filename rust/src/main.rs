@@ -1,8 +1,4 @@
-use std::{
-    fmt::Display,
-    sync::{atomic::AtomicBool, Arc, Mutex},
-};
-use std::sync::MutexGuard;
+use crate::webserver::webserver::httpd;
 use anyhow::bail;
 use chrono::{DateTime, Datelike, Timelike, Utc};
 use chrono_tz::Tz;
@@ -18,19 +14,24 @@ use esp_idf_sys::{
 use esp_ota::{mark_app_valid, rollback_and_reboot};
 use log::{log, LogMessage};
 use once_cell::sync::Lazy;
-use plant_hal::{PlantCtrlBoard, PlantHal, PLANT_COUNT};
+use plant_hal::{PlantHal, PLANT_COUNT};
 use serde::{Deserialize, Serialize};
-use crate::{config::PlantControllerConfig, webserver::webserver::httpd};
+use std::sync::MutexGuard;
+use std::{
+    fmt::Display,
+    sync::{atomic::AtomicBool, Arc, Mutex},
+};
 mod config;
 mod log;
 pub mod plant_hal;
 mod plant_state;
 mod tank;
 
+use crate::plant_hal::{BatteryInteraction, BoardHal, BoardInteraction, HAL};
 use plant_state::PlantState;
 use tank::*;
 
-pub static BOARD_ACCESS: Lazy<Mutex<PlantCtrlBoard>> = Lazy::new(|| PlantHal::create().unwrap());
+pub static BOARD_ACCESS: Lazy<Mutex<HAL>> = Lazy::new(|| PlantHal::create().unwrap());
 pub static STAY_ALIVE: Lazy<AtomicBool> = Lazy::new(|| AtomicBool::new(false));
 
 mod webserver {
@@ -112,7 +113,6 @@ fn safe_main() -> anyhow::Result<()> {
             esp_idf_sys::CONFIG_MAIN_TASK_STACK_SIZE
         )
     }
-
     println!("Startup Rust");
 
     let mut to_config = false;
@@ -150,19 +150,8 @@ fn safe_main() -> anyhow::Result<()> {
     };
     log(LogMessage::PartitionState, 0, 0, "", ota_state_string);
 
-    let mut board: std::sync::MutexGuard<'_, PlantCtrlBoard<'_>> = BOARD_ACCESS.lock().unwrap();
+    let mut board = BOARD_ACCESS.lock().expect("Could not lock board no other lock should be able to exist during startup!");
     board.general_fault(false);
-
-    log(LogMessage::MountingFilesystem, 0, 0, "", "");
-    board.mount_file_system()?;
-    let free_space = board.file_system_size()?;
-    log(
-        LogMessage::FilesystemMount,
-        free_space.free_size as u32,
-        free_space.total_size as u32,
-        &free_space.used_size.to_string(),
-        "",
-    );
 
     let cur = board
         .get_rtc_time()
@@ -183,7 +172,12 @@ fn safe_main() -> anyhow::Result<()> {
     }
 
     println!("cur is {}", cur);
-    board.update_charge_indicator();
+    match board.battery_monitor.average_current_milli_ampere() {
+        Ok(charging) => {
+            board.set_charge_indicator(charging > 20)
+        }
+        Err(_) => {}
+    }
 
     if board.get_restart_to_conf() {
         log(LogMessage::ConfigModeSoftwareOverride, 0, 0, "", "");
@@ -214,28 +208,22 @@ fn safe_main() -> anyhow::Result<()> {
         }
     }
 
-    let config: PlantControllerConfig = match board.get_config() {
-        Ok(valid) => valid,
-        Err(err) => {
-            log(
-                LogMessage::ConfigModeMissingConfig,
-                0,
-                0,
-                "",
-                &err.to_string(),
-            );
-            //config upload will trigger reboot!
-            let _ = board.wifi_ap(None);
+    match board.board_hal {
+        BoardHal::Initial { .. } => {
+            //config upload will trigger reboot and then switch to selected board_hal
+            let _ = board.wifi_ap();
             drop(board);
             let reboot_now = Arc::new(AtomicBool::new(false));
             let _webserver = httpd(reboot_now.clone());
             wait_infinity(WaitType::MissingConfig, reboot_now.clone());
         }
-    };
+        _ => {}
+    }
+
 
     println!("attempting to connect wifi");
-    let network_mode = if config.network.ssid.is_some() {
-        try_connect_wifi_sntp_mqtt(&mut board, &config)
+    let network_mode = if board.config.network.ssid.is_some() {
+        try_connect_wifi_sntp_mqtt(&mut board)
     } else {
         println!("No wifi configured");
         NetworkMode::OFFLINE
@@ -243,7 +231,7 @@ fn safe_main() -> anyhow::Result<()> {
 
     if matches!(network_mode, NetworkMode::OFFLINE) && to_config {
         println!("Could not connect to station and config mode forced, switching to ap mode!");
-        match board.wifi_ap(Some(config.network.ap_ssid.clone())) {
+        match board.wifi_ap() {
             Ok(_) => {
                 println!("Started ap, continuing")
             }
@@ -251,7 +239,7 @@ fn safe_main() -> anyhow::Result<()> {
         }
     }
 
-    let timezone = match &config.timezone {
+    let timezone = match & board.config.timezone {
         Some(tz_str) => tz_str.parse::<Tz>().unwrap_or_else(|_| {
             println!("Invalid timezone '{}', falling back to UTC", tz_str);
             UTC
@@ -268,8 +256,8 @@ fn safe_main() -> anyhow::Result<()> {
     );
 
     if let NetworkMode::WIFI { ref ip_address, .. } = network_mode {
-        publish_firmware_info(version, address, ota_state_string, &mut board, &config, &ip_address, timezone_time);
-        publish_battery_state(&mut board, &config);
+        publish_firmware_info(version, address, ota_state_string, &mut board, &ip_address, timezone_time);
+        publish_battery_state(&mut board);
     }
 
 
@@ -295,10 +283,10 @@ fn safe_main() -> anyhow::Result<()> {
 
     let dry_run = false;
 
-    let tank_state = determine_tank_state(&mut board, &config);
+    let tank_state = determine_tank_state(&mut board);
 
     if tank_state.is_enabled() {
-        if let Some(err) = tank_state.got_error(&config.tank) {
+        if let Some(err) = tank_state.got_error(&board.config.tank) {
             match err {
                 TankError::SensorDisabled => { /* unreachable */ }
                 TankError::SensorMissing(raw_value_mv) => log(
@@ -321,7 +309,7 @@ fn safe_main() -> anyhow::Result<()> {
             }
             // disabled cannot trigger this because of wrapping if is_enabled
             board.general_fault(true);
-        } else if tank_state.warn_level(&config.tank).is_ok_and(|warn| warn) {
+        } else if tank_state.warn_level(&board.config.tank).is_ok_and(|warn| warn) {
             log(LogMessage::TankWaterLevelLow, 0, 0, "", "");
             board.general_fault(true);
         }
@@ -336,15 +324,15 @@ fn safe_main() -> anyhow::Result<()> {
         }
     }
 
-    publish_tank_state(&mut board, &config, &tank_state, &water_temp);
+    publish_tank_state(&mut board, &tank_state, &water_temp);
 
     let plantstate: [PlantState; PLANT_COUNT] =
-        core::array::from_fn(|i| PlantState::read_hardware_state(i, &mut board, &config.plants[i]));
-    publish_plant_states(&mut board, &config, &timezone_time, &plantstate);
+        core::array::from_fn(|i| PlantState::read_hardware_state(i, &mut board));
+    publish_plant_states(&mut board, &timezone_time, &plantstate);
 
     let pump_required = plantstate
         .iter()
-        .zip(&config.plants)
+        .zip(&board.config.plants)
         .any(|(it, conf)| it.needs_to_be_watered(conf, &timezone_time))
         && !water_frozen;
     if pump_required {
@@ -352,7 +340,7 @@ fn safe_main() -> anyhow::Result<()> {
         if !dry_run {
             board.any_pump(true)?; // enables main power output, eg for a central pump with valve setup or a main water valve for the risk affine
         }
-        for (plant_id, (state, plant_config)) in plantstate.iter().zip(&config.plants).enumerate() {
+        for (plant_id, (state, plant_config)) in plantstate.iter().zip(&board.config.plants.clone()).enumerate() {
             if state.needs_to_be_watered(plant_config, &timezone_time) {
                 let pump_count = board.consecutive_pump_count(plant_id) + 1;
                 board.store_consecutive_pump_count(plant_id, pump_count);
@@ -361,12 +349,12 @@ fn safe_main() -> anyhow::Result<()> {
                 if pump_ineffective {
                     log(
                         LogMessage::ConsecutivePumpCountLimit,
-                        pump_count as u32,
+                        pump_count,
                         plant_config.max_consecutive_pump_count as u32,
                         &(plant_id+1).to_string(),
                         "",
                     );
-                    board.fault(plant_id, true);
+                    board.fault(plant_id, true)?;
                 }
                 log(
                     LogMessage::PumpPlant,
@@ -379,14 +367,14 @@ fn safe_main() -> anyhow::Result<()> {
                 board.last_pump_time(plant_id);
                 //state.active = true;
 
-                pump_info(&mut board, &config, plant_id, true, pump_ineffective);
+                pump_info(&mut board,  plant_id, true, pump_ineffective);
 
                 if !dry_run {
                     board.pump(plant_id, true)?;
                     Delay::new_default().delay_ms(1000 * plant_config.pump_time_s as u32);
                     board.pump(plant_id, false)?;
                 }
-                pump_info(&mut board, &config, plant_id, false, pump_ineffective);
+                pump_info(&mut board,  plant_id, false, pump_ineffective);
 
             } else if !state.pump_in_timeout(plant_config, &timezone_time) {
                 // plant does not need to be watered and is not in timeout
@@ -400,29 +388,29 @@ fn safe_main() -> anyhow::Result<()> {
     }
 
     let is_day = board.is_day();
-    let state_of_charge = board.state_charge_percent().unwrap_or(0);
+    let state_of_charge = board.battery_monitor.state_charge_percent().unwrap_or(0);
 
     let mut light_state = LightState {
-        enabled: config.night_lamp.enabled,
+        enabled: board.config.night_lamp.enabled,
         ..Default::default()
     };
     if light_state.enabled {
         light_state.is_day = is_day;
         light_state.out_of_work_hour = !in_time_range(
             &timezone_time,
-            config.night_lamp.night_lamp_hour_start,
-            config.night_lamp.night_lamp_hour_end,
+            board.config.night_lamp.night_lamp_hour_start,
+            board.config.night_lamp.night_lamp_hour_end,
         );
 
-        if state_of_charge < config.night_lamp.low_soc_cutoff {
+        if state_of_charge < board.config.night_lamp.low_soc_cutoff {
             board.set_low_voltage_in_cycle();
-        } else if state_of_charge > config.night_lamp.low_soc_restore {
+        } else if state_of_charge > board.config.night_lamp.low_soc_restore {
             board.clear_low_voltage_in_cycle();
         }
         light_state.battery_low = board.low_voltage_in_cycle();
 
         if !light_state.out_of_work_hour {
-            if config.night_lamp.night_lamp_only_when_dark {
+            if board.config.night_lamp.night_lamp_only_when_dark {
                 if !light_state.is_day {
                     if light_state.battery_low {
                         board.light(false)?;
@@ -447,7 +435,7 @@ fn safe_main() -> anyhow::Result<()> {
 
     match serde_json::to_string(&light_state) {
         Ok(state) => {
-            let _ = board.mqtt_publish(&config, "/light", state.as_bytes());
+            let _ = board.mqtt_publish( "/light", state.as_bytes());
         }
         Err(err) => {
             println!("Error publishing lightstate {}", err);
@@ -455,16 +443,16 @@ fn safe_main() -> anyhow::Result<()> {
     };
 
     let deep_sleep_duration_minutes: u32 = if state_of_charge < 10 {
-        let _ = board.mqtt_publish(&config, "/deepsleep", "low Volt 12h".as_bytes());
+        let _ = board.mqtt_publish( "/deepsleep", "low Volt 12h".as_bytes());
         12 * 60
     } else if is_day {
-        let _ = board.mqtt_publish(&config, "/deepsleep", "normal 20m".as_bytes());
+        let _ = board.mqtt_publish( "/deepsleep", "normal 20m".as_bytes());
         20
     } else {
-        let _ = board.mqtt_publish(&config, "/deepsleep", "night 1h".as_bytes());
+        let _ = board.mqtt_publish( "/deepsleep", "night 1h".as_bytes());
         60
     };
-    let _ = board.mqtt_publish(&config, "/state", "sleep".as_bytes());
+    let _ = board.mqtt_publish( "/state", "sleep".as_bytes());
 
     mark_app_valid();
 
@@ -484,7 +472,7 @@ fn safe_main() -> anyhow::Result<()> {
     board.deep_sleep(1000 * 1000 * 60 * deep_sleep_duration_minutes as u64);
 }
 
-fn obtain_tank_temperature(board: &mut MutexGuard<PlantCtrlBoard>) -> anyhow::Result<f32> {
+fn obtain_tank_temperature(board: &mut MutexGuard<HAL>) -> anyhow::Result<f32> {
     //multisample should be moved to water_temperature_c
     let mut attempt = 1;
     let water_temp: Result<f32, anyhow::Error> = loop {
@@ -506,10 +494,10 @@ fn obtain_tank_temperature(board: &mut MutexGuard<PlantCtrlBoard>) -> anyhow::Re
     water_temp
 }
 
-fn publish_tank_state(board: &mut MutexGuard<PlantCtrlBoard>, config: &PlantControllerConfig, tank_state: &TankState, water_temp: &anyhow::Result<f32>) {
-    match serde_json::to_string(&tank_state.as_mqtt_info(&config.tank, water_temp)) {
+fn publish_tank_state(board: &mut MutexGuard<HAL>, tank_state: &TankState, water_temp: &anyhow::Result<f32>) {
+    match serde_json::to_string(&tank_state.as_mqtt_info(&board.config.tank, water_temp)) {
         Ok(state) => {
-            let _ = board.mqtt_publish(&config, "/water", state.as_bytes());
+            let _ = board.mqtt_publish("/water", state.as_bytes());
         }
         Err(err) => {
             println!("Error publishing tankstate {}", err);
@@ -517,12 +505,12 @@ fn publish_tank_state(board: &mut MutexGuard<PlantCtrlBoard>, config: &PlantCont
     };
 }
 
-fn publish_plant_states(board: &mut MutexGuard<PlantCtrlBoard>, config: &PlantControllerConfig, timezone_time: &DateTime<Tz>, plantstate: &[PlantState; 8]) {
-    for (plant_id, (plant_state, plant_conf)) in plantstate.iter().zip(&config.plants).enumerate() {
+fn publish_plant_states(board: &mut MutexGuard<HAL>, timezone_time: &DateTime<Tz>, plantstate: &[PlantState; 8]) {
+    for (plant_id, (plant_state, plant_conf)) in plantstate.iter().zip(& board.config.plants.clone()).enumerate() {
         match serde_json::to_string(&plant_state.to_mqtt_info(plant_conf, &timezone_time)) {
             Ok(state) => {
                 let plant_topic = format!("/plant{}", plant_id + 1);
-                let _ = board.mqtt_publish(&config, &plant_topic, state.as_bytes());
+                let _ = board.mqtt_publish(&plant_topic, state.as_bytes());
                 //reduce speed as else messages will be dropped
                 Delay::new_default().delay_ms(200);
             }
@@ -533,34 +521,27 @@ fn publish_plant_states(board: &mut MutexGuard<PlantCtrlBoard>, config: &PlantCo
     }
 }
 
-fn publish_firmware_info(version: VersionInfo, address: u32, ota_state_string: &str, board: &mut MutexGuard<PlantCtrlBoard>, config: &PlantControllerConfig, ip_address: &String, timezone_time: DateTime<Tz>) {
-    let _ = board.mqtt_publish(&config, "/firmware/address", ip_address.as_bytes());
-    let _ = board.mqtt_publish(&config, "/firmware/githash", version.git_hash.as_bytes());
+fn publish_firmware_info(version: VersionInfo, address: u32, ota_state_string: &str, board: &mut MutexGuard<HAL>, ip_address: &String, timezone_time: DateTime<Tz>) {
+    let _ = board.mqtt_publish("/firmware/address", ip_address.as_bytes());
+    let _ = board.mqtt_publish( "/firmware/githash", version.git_hash.as_bytes());
     let _ = board.mqtt_publish(
-        &config,
         "/firmware/buildtime",
         version.build_time.as_bytes(),
     );
     let _ = board.mqtt_publish(
-        &config,
         "/firmware/last_online",
         timezone_time.to_rfc3339().as_bytes(),
     );
-    let _ = board.mqtt_publish(&config, "/firmware/ota_state", ota_state_string.as_bytes());
+    let _ = board.mqtt_publish( "/firmware/ota_state", ota_state_string.as_bytes());
     let _ = board.mqtt_publish(
-        &config,
         "/firmware/partition_address",
         format!("{:#06x}", address).as_bytes(),
     );
-    let _ = board.mqtt_publish(&config, "/state", "online".as_bytes());
+    let _ = board.mqtt_publish( "/state", "online".as_bytes());
 }
 
-fn try_connect_wifi_sntp_mqtt(board: &mut MutexGuard<PlantCtrlBoard>, config: &PlantControllerConfig) -> NetworkMode{
-    match board.wifi(
-        config.network.ssid.clone().unwrap(),
-        config.network.password.clone(),
-        10000,
-    ) {
+fn try_connect_wifi_sntp_mqtt(board: &mut MutexGuard<HAL>) -> NetworkMode{
+    match board.wifi() {
         Ok(ip_info) => {
             let sntp_mode: SntpMode = match board.sntp(1000 * 10) {
                 Ok(new_time) => {
@@ -574,8 +555,8 @@ fn try_connect_wifi_sntp_mqtt(board: &mut MutexGuard<PlantCtrlBoard>, config: &P
                     SntpMode::OFFLINE
                 }
             };
-            let mqtt_connected = if let Some(_) = config.network.mqtt_url {
-                match board.mqtt(&config) {
+            let mqtt_connected = if let Some(_) = board.config.network.mqtt_url {
+                match board.mqtt() {
                     Ok(_) => {
                         println!("Mqtt connection ready");
                         true
@@ -603,7 +584,7 @@ fn try_connect_wifi_sntp_mqtt(board: &mut MutexGuard<PlantCtrlBoard>, config: &P
 }
 
 //TODO clean this up? better state
-fn pump_info(board: &mut MutexGuard<PlantCtrlBoard>, config: &PlantControllerConfig, plant_id: usize, pump_active: bool, pump_ineffective: bool)  {
+fn pump_info(board: &mut MutexGuard<HAL>, plant_id: usize, pump_active: bool, pump_ineffective: bool)  {
     let pump_info = PumpInfo {
         enabled: pump_active,
         pump_ineffective
@@ -611,7 +592,7 @@ fn pump_info(board: &mut MutexGuard<PlantCtrlBoard>, config: &PlantControllerCon
     let pump_topic = format!("/pump{}", plant_id + 1);
     match serde_json::to_string(&pump_info) {
         Ok(state) => {
-            let _ = board.mqtt_publish(config, &pump_topic, state.as_bytes());
+            let _ = board.mqtt_publish(&pump_topic, state.as_bytes());
             //reduce speed as else messages will be dropped
             Delay::new_default().delay_ms(200);
         }
@@ -622,18 +603,10 @@ fn pump_info(board: &mut MutexGuard<PlantCtrlBoard>, config: &PlantControllerCon
 }
 
 fn publish_battery_state(
-    board: &mut std::sync::MutexGuard<'_, PlantCtrlBoard<'_>>,
-    config: &PlantControllerConfig,
+    board: &mut MutexGuard<'_, HAL<'_>>
 ) {
-    let bat = board.get_battery_state();
-    match serde_json::to_string(&bat) {
-        Ok(state) => {
-            let _ = board.mqtt_publish(config, "/battery", state.as_bytes());
-        }
-        Err(err) => {
-            println!("Error publishing battery_state {}", err);
-        }
-    };
+    let state = board.get_battery_state();
+    let _ = board.mqtt_publish( "/battery", state.as_bytes());
 }
 
 fn wait_infinity(wait_type: WaitType, reboot_now: Arc<AtomicBool>) -> ! {
@@ -644,28 +617,30 @@ fn wait_infinity(wait_type: WaitType, reboot_now: Arc<AtomicBool>) -> ! {
     loop {
         unsafe {
             let mut lock = BOARD_ACCESS.lock().unwrap();
-            lock.update_charge_indicator();
+            if let Ok(charging) = lock.battery_monitor.average_current_milli_ampere() {
+                lock.set_charge_indicator(charging > 20)
+            }
             match wait_type {
                 WaitType::MissingConfig => {
                     // Keep existing behavior: circular filling pattern
                     led_count %= 8;
                     led_count += 1;
                     for i in 0..8 {
-                        lock.fault(i, i < led_count);
+                        let _ = lock.fault(i, i < led_count);
                     }
                 }
                 WaitType::ConfigButton => {
                     // Alternating pattern: 1010 1010 -> 0101 0101
                     pattern_step = (pattern_step + 1) % 2;
                     for i in 0..8 {
-                        lock.fault(i, (i + pattern_step) % 2 == 0);
+                        let _ = lock.fault(i, (i + pattern_step) % 2 == 0);
                     }
                 }
                 WaitType::MqttConfig => {
                     // Moving dot pattern
                     pattern_step = (pattern_step + 1) % 8;
                     for i in 0..8 {
-                        lock.fault(i, i == pattern_step);
+                        let _ = lock.fault(i, i == pattern_step);
                     }
                 }
             }
@@ -678,7 +653,7 @@ fn wait_infinity(wait_type: WaitType, reboot_now: Arc<AtomicBool>) -> ! {
 
             // Clear all LEDs
             for i in 0..8 {
-                lock.fault(i, false);
+                let _ = lock.fault(i, false);
             }
             drop(lock);
             vTaskDelay(delay);
