@@ -21397,6 +21397,19 @@
 			(justify left bottom)
 		)
 	)
+	(gr_text "Actual wiring:\nVCC CC CC D- D+ GND"
+		(at 183.48 36.47 0)
+		(layer "F.SilkS")
+		(uuid "c398a3be-0b41-4502-98f9-70b590b56270")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+	)
 	(gr_text "FAULT"
 		(at 180.58 51.27 90)
 		(layer "F.SilkS")

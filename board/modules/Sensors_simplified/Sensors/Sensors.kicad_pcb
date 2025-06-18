@@ -21868,7 +21868,7 @@
 		)
 	)
 	(gr_text "Sense"
-		(at 99 66.5 0)
+		(at 99 70.6 0)
 		(layer "F.SilkS")
 		(uuid "a3c60569-6d77-4432-ab38-a5614ee64150")
 		(effects
@@ -21881,7 +21881,7 @@
 		)
 	)
 	(gr_text "Active"
-		(at 99 70.5 0)
+		(at 99 66.3 0)
 		(layer "F.SilkS")
 		(uuid "c917385f-787e-48ef-b4a6-e44db34f2012")
 		(effects

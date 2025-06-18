@@ -4839,6 +4839,16 @@
 		)
 		(uuid "bb806151-ed93-4260-a513-d3f8a6d3ffec")
 	)
+	(text "PUMP_ENABLE is dead"
+		(exclude_from_sim no)
+		(at 158.242 24.892 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "f55c64b8-30c5-485a-856a-ebed595657ec")
+	)
 	(junction
 		(at 31.75 59.69)
 		(diameter 0)
@@ -7769,7 +7779,7 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 106.68 50.8 90)
+		(at 111.76 50.8 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7779,7 +7789,7 @@
 		)
 		(uuid "9ae143ea-a34a-42dc-8e79-ec1d21bd550d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 106.68 44.5985 90)
+			(at 111.76 44.5985 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8033,7 +8043,7 @@
 	)
 	(global_label "USB_D+"
 		(shape input)
-		(at 111.76 58.42 90)
+		(at 106.68 58.42 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8043,7 +8053,7 @@
 		)
 		(uuid "b267c976-c56d-48cb-8ab6-27c3817cfb04")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 111.76 48.469 90)
+			(at 106.68 48.469 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11695,7 +11705,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 106.68 54.61 180)
+		(at 111.76 54.61 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11703,7 +11713,7 @@
 		(dnp no)
 		(uuid "2fd701fa-11d7-4d9e-80e3-a6c395cbea14")
 		(property "Reference" "R4"
-			(at 102.87 51.562 0)
+			(at 107.95 51.562 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11712,7 +11722,7 @@
 			)
 		)
 		(property "Value" "5.1k"
-			(at 103.124 49.53 0)
+			(at 108.204 49.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11721,7 +11731,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 108.458 54.61 90)
+			(at 113.538 54.61 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11730,7 +11740,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 106.68 54.61 0)
+			(at 111.76 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11739,7 +11749,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 106.68 54.61 0)
+			(at 111.76 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11748,7 +11758,7 @@
 			)
 		)
 		(property "LCSC_PART_NUMBER" "C95781"
-			(at 106.68 54.61 0)
+			(at 111.76 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11757,7 +11767,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 106.68 54.61 0)
+			(at 111.76 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11765,7 +11775,7 @@
 			)
 		)
 		(property "Sim.Device" ""
-			(at 106.68 54.61 0)
+			(at 111.76 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11773,7 +11783,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 106.68 54.61 0)
+			(at 111.76 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11781,7 +11791,7 @@
 			)
 		)
 		(property "Sim.Type" ""
-			(at 106.68 54.61 0)
+			(at 111.76 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
