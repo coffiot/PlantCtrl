@@ -1,7 +1,7 @@
 use serde::Serialize;
 
 use crate::config::TankConfig;
-use crate::plant_hal::{BoardInteraction, HAL};
+use crate::hal::{BoardInteraction, HAL};
 
 const OPEN_TANK_VOLTAGE: f32 = 3.0;
 pub const WATER_FROZEN_THRESH: f32 = 4.0;
