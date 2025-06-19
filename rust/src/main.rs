@@ -208,7 +208,7 @@ fn safe_main() -> anyhow::Result<()> {
         }
     }
 
-    if board.board_hal.get_config().hardware.board == INITIAL {
+    if board.board_hal.get_config().hardware.board == INITIAL && board.board_hal.get_config().network.ssid.is_none(){
         let _ = board.board_hal.get_esp().wifi_ap();
         drop(board);
         let reboot_now = Arc::new(AtomicBool::new(false));

@@ -117,4 +117,10 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
     fn test(&mut self) -> Result<()> {
         bail!("Please configure board revision")
     }
+
+    fn set_config(&mut self, config: PlantControllerConfig) -> anyhow::Result<()> {
+        self.config = config;
+        self.esp.save_config(&self.config)?;
+        anyhow::Ok(())
+    }
 }

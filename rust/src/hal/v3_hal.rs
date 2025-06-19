@@ -629,4 +629,10 @@ impl<'a> BoardInteraction<'a> for V3<'a> {
         self.esp.delay.delay_ms(10);
         Ok(())
     }
+
+    fn set_config(&mut self, config: PlantControllerConfig) -> anyhow::Result<()> {
+        self.config = config;
+        self.esp.save_config(&self.config)?;
+        anyhow::Ok(())
+    }
 }
