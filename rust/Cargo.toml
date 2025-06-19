@@ -85,6 +85,7 @@ strum_macros = "0.27.0"
 esp-ota = { version = "0.2.2", features = ["log"] }
 unit-enum = "1.4.1"
 pca9535 = { version = "2.0.0", features = ["std"] }
+ina219 = { version = "0.2.0", features = ["std"] }
 
 
 [patch.crates-io]
