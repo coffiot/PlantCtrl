@@ -305,7 +305,8 @@ impl PlantHal {
                     }
                     BatteryBoardVersion::WchI2cSlave => BatteryMonitor::WchI2cSlave {},
                 };
-                let battery_interaction = Box::new(battery_monitor) as Box<dyn BatteryInteraction + Send>;
+                let battery_interaction =
+                    Box::new(battery_monitor) as Box<dyn BatteryInteraction + Send>;
 
                 let board_hal: Box<dyn BoardInteraction + Send> = match config.hardware.board {
                     BoardVersion::INITIAL => {
