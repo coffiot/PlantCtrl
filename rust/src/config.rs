@@ -1,7 +1,7 @@
-use serde::{Deserialize, Serialize};
-use std::str::FromStr;
 use crate::hal::PLANT_COUNT;
 use crate::plant_state::PlantWateringMode;
+use serde::{Deserialize, Serialize};
+use std::str::FromStr;
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(default)]
@@ -11,7 +11,7 @@ pub struct NetworkConfig {
     pub password: Option<heapless::String<64>>,
     pub mqtt_url: Option<heapless::String<128>>,
     pub base_topic: Option<heapless::String<64>>,
-    pub max_wait: u32
+    pub max_wait: u32,
 }
 impl Default for NetworkConfig {
     fn default() -> Self {
@@ -21,7 +21,7 @@ impl Default for NetworkConfig {
             password: None,
             mqtt_url: None,
             base_topic: None,
-            max_wait: 10000
+            max_wait: 10000,
         }
     }
 }
@@ -73,18 +73,18 @@ impl Default for TankConfig {
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
-pub enum BatteryBoardVersion{
+pub enum BatteryBoardVersion {
     #[default]
     Disabled,
     BQ34Z100G1,
-    WchI2cSlave
+    WchI2cSlave,
 }
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
-pub enum BoardVersion{
+pub enum BoardVersion {
     #[default]
     INITIAL,
     V3,
-    V4
+    V4,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
