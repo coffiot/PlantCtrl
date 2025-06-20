@@ -9,7 +9,7 @@ console.log("Dev server is " + isDevServer);
 var host;
 if (isDevServer){
   //ensure no trailing /
-  host = 'http://192.168.71.1';
+  host = 'http://10.23.44.186';
 } else {
   host = '';
 }

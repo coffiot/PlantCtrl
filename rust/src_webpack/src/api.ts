@@ -38,6 +38,12 @@ export interface FileList {
   iter_error: string,
 }
 
+export interface SolarState{
+  mppt_voltage: number,
+  mppt_current: number,
+  is_day: boolean
+}
+
 export interface FileInfo{
   filename: string,
   size: number,
