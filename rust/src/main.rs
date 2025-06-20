@@ -20,11 +20,7 @@ use log::{log, LogMessage};
 use once_cell::sync::Lazy;
 use plant_state::PlantState;
 use serde::{Deserialize, Serialize};
-use std::sync::MutexGuard;
-use std::{
-    fmt::Display,
-    sync::{atomic::AtomicBool, Arc, Mutex},
-};
+use std::sync::{atomic::AtomicBool, Arc, Mutex, MutexGuard};
 use tank::*;
 
 mod config;
@@ -837,15 +833,6 @@ fn main() {
             println!("Failed main {}", err);
             let _rollback_successful = rollback_and_reboot();
             panic!("Failed to rollback :(");
-        }
-    }
-}
-
-fn to_string<T: Display>(value: anyhow::Result<T>) -> String {
-    match value {
-        Ok(v) => v.to_string(),
-        Err(err) => {
-            format!("{:?}", err)
         }
     }
 }
