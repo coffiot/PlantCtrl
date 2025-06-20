@@ -32,7 +32,7 @@ pub(crate) fn create_initial_board(
         general_fault,
         config,
         esp,
-        battery: Box::new(NoBatteryMonitor{}),
+        battery: Box::new(NoBatteryMonitor {}),
     };
     Ok(Box::new(v))
 }

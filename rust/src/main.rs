@@ -12,6 +12,7 @@ use esp_idf_sys::{
     esp_ota_img_states_t_ESP_OTA_IMG_VALID, vTaskDelay,
 };
 use esp_ota::{mark_app_valid, rollback_and_reboot};
+use hal::battery::BatteryState;
 use log::{log, LogMessage};
 use once_cell::sync::Lazy;
 use serde::{Deserialize, Serialize};
@@ -421,7 +422,14 @@ fn safe_main() -> anyhow::Result<()> {
         .board_hal
         .get_battery_monitor()
         .state_charge_percent()
-        .unwrap_or(0);
+        .unwrap_or(0.);
+
+    /// try to load full battery state if failed the battery state is unknown
+    let battery_state = board
+        .board_hal
+        .get_battery_monitor()
+        .get_battery_state()
+        .unwrap_or(hal::battery::BatteryState::Unknown);
 
     let mut light_state = LightState {
         enabled: board.board_hal.get_config().night_lamp.enabled,
@@ -439,9 +447,23 @@ fn safe_main() -> anyhow::Result<()> {
             board.board_hal.get_config().night_lamp.night_lamp_hour_end,
         );
 
-        if state_of_charge < board.board_hal.get_config().night_lamp.low_soc_cutoff {
+        if state_of_charge
+            < board
+                .board_hal
+                .get_config()
+                .night_lamp
+                .low_soc_cutoff
+                .into()
+        {
             board.board_hal.get_esp().set_low_voltage_in_cycle();
-        } else if state_of_charge > board.board_hal.get_config().night_lamp.low_soc_restore {
+        } else if state_of_charge
+            > board
+                .board_hal
+                .get_config()
+                .night_lamp
+                .low_soc_restore
+                .into()
+        {
             board.board_hal.get_esp().clear_low_voltage_in_cycle();
         }
         light_state.battery_low = board.board_hal.get_esp().low_voltage_in_cycle();
@@ -487,25 +509,27 @@ fn safe_main() -> anyhow::Result<()> {
         }
     };
 
-    let deep_sleep_duration_minutes: u32 = if state_of_charge < 10 {
-        let _ = board
-            .board_hal
-            .get_esp()
-            .mqtt_publish("/deepsleep", "low Volt 12h".as_bytes());
-        12 * 60
-    } else if is_day {
-        let _ = board
-            .board_hal
-            .get_esp()
-            .mqtt_publish("/deepsleep", "normal 20m".as_bytes());
-        20
-    } else {
-        let _ = board
-            .board_hal
-            .get_esp()
-            .mqtt_publish("/deepsleep", "night 1h".as_bytes());
-        60
-    };
+    let deep_sleep_duration_minutes: u32 =
+        // if battery soc is unknown assume battery has enough change
+        if state_of_charge < 10.0 && !matches!(battery_state, BatteryState::Unknown) {
+            let _ = board
+                .board_hal
+                .get_esp()
+                .mqtt_publish("/deepsleep", "low Volt 12h".as_bytes());
+            12 * 60
+        } else if is_day {
+            let _ = board
+                .board_hal
+                .get_esp()
+                .mqtt_publish("/deepsleep", "normal 20m".as_bytes());
+            20
+        } else {
+            let _ = board
+                .board_hal
+                .get_esp()
+                .mqtt_publish("/deepsleep", "night 1h".as_bytes());
+            60
+        };
     let _ = board
         .board_hal
         .get_esp()
@@ -715,10 +739,13 @@ fn pump_info(
 
 fn publish_battery_state(board: &mut MutexGuard<'_, HAL<'_>>) {
     let state = board.board_hal.get_battery_monitor().get_battery_state();
-    let _ = board
-        .board_hal
-        .get_esp()
-        .mqtt_publish("/battery", state.as_bytes());
+    if let Ok(serialized_battery_state_bytes) = serde_json::to_string(&state).map(|s| s.into_bytes())
+    {
+        let _ = board
+            .board_hal
+            .get_esp()
+            .mqtt_publish("/battery", &serialized_battery_state_bytes);
+    }
 }
 
 fn wait_infinity(wait_type: WaitType, reboot_now: Arc<AtomicBool>) -> ! {

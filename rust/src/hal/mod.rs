@@ -281,34 +281,35 @@ impl PlantHal {
 
         let hal = match config {
             Result::Ok(config) => {
-                let battery_interaction: Box<dyn BatteryInteraction + Send> = match config.hardware.battery {
-                    BatteryBoardVersion::Disabled => Box::new(NoBatteryMonitor{}),
-                    BatteryBoardVersion::BQ34Z100G1 => {
-                        let mut battery_driver = Bq34z100g1Driver {
-                            i2c: MutexDevice::new(&I2C_DRIVER),
-                            delay: Delay::new(0),
-                            flash_block_data: [0; 32],
-                        };
-                        let status = print_battery_bq34z100(&mut battery_driver);
-                        match status {
-                            OkStd(_) => {}
-                            Err(err) => {
-                                log(
-                                    LogMessage::BatteryCommunicationError,
-                                    0u32,
-                                    0,
-                                    "",
-                                    &format!("{err:?})"),
-                                );
+                let battery_interaction: Box<dyn BatteryInteraction + Send> =
+                    match config.hardware.battery {
+                        BatteryBoardVersion::Disabled => Box::new(NoBatteryMonitor {}),
+                        BatteryBoardVersion::BQ34Z100G1 => {
+                            let mut battery_driver = Bq34z100g1Driver {
+                                i2c: MutexDevice::new(&I2C_DRIVER),
+                                delay: Delay::new(0),
+                                flash_block_data: [0; 32],
+                            };
+                            let status = print_battery_bq34z100(&mut battery_driver);
+                            match status {
+                                OkStd(_) => {}
+                                Err(err) => {
+                                    log(
+                                        LogMessage::BatteryCommunicationError,
+                                        0u32,
+                                        0,
+                                        "",
+                                        &format!("{err:?})"),
+                                    );
+                                }
                             }
+                            Box::new(BQ34Z100G1 { battery_driver })
                         }
-                        Box::new(BQ34Z100G1 { battery_driver })
-                    }
-                    BatteryBoardVersion::WchI2cSlave => {
-                        // TODO use correct implementation once availible
-                        Box::new(NoBatteryMonitor{})
-                    },
-                };
+                        BatteryBoardVersion::WchI2cSlave => {
+                            // TODO use correct implementation once availible
+                            Box::new(NoBatteryMonitor {})
+                        }
+                    };
 
                 let board_hal: Box<dyn BoardInteraction + Send> = match config.hardware.board {
                     BoardVersion::INITIAL => {
