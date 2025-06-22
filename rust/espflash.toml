@@ -1,0 +1,6 @@
+partition_table="partitions.csv"
+[connection]
+serial = "/dev/ttyACM0"
+baudrate = 921600
+[flash]
+size = "16MB"
