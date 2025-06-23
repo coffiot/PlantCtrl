@@ -1102,6 +1102,15 @@
 					(hide yes)
 				)
 			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
 			(property "ki_keywords" "LED diode"
 				(at 0 0 0)
 				(effects
@@ -4742,6 +4751,16 @@
 		)
 		(uuid f1cb09e6-74b4-43c4-8247-c9f441069dc5)
 	)
+	(text "free"
+		(exclude_from_sim no)
+		(at 180.848 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "1556efd1-3aac-45ee-8113-03336077a83d")
+	)
 	(text "GPIO21 pulses high during flashing!\nGPIO19 is used for communication during flashing"
 		(exclude_from_sim no)
 		(at 202.692 102.362 0)
@@ -5030,6 +5049,10 @@
 	(no_connect
 		(at 31.75 200.66)
 		(uuid "133b7027-41a1-4e09-a1e6-24d8bb033b2a")
+	)
+	(no_connect
+		(at 184.15 72.39)
+		(uuid "5a1ba32e-b2ae-4014-aefc-1b75b4dc3c15")
 	)
 	(no_connect
 		(at 184.15 67.31)
@@ -6445,28 +6468,6 @@
 			)
 		)
 	)
-	(global_label "PUMP_ENABLE"
-		(shape input)
-		(at 184.15 72.39 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2e795b18-a106-4105-bbb4-8c45273e4987")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 168.5143 72.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "SDA"
 		(shape input)
 		(at 224.79 85.09 0)
@@ -6727,28 +6728,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 59.69 135.89 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "472614c1-a2b1-4366-9d8e-904ae5de7b8a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 65.8915 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -12086,7 +12065,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 142.24 115.57 0)
 			(effects
 				(font
@@ -12120,7 +12099,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "Sim.Pins" "1=K 2=A"
 			(at 142.24 115.57 0)
 			(effects
 				(font
@@ -12308,7 +12287,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 74.93 337.82 0)
 			(effects
 				(font
@@ -12342,7 +12321,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "Sim.Pins" "1=K 2=A"
 			(at 74.93 337.82 0)
 			(effects
 				(font
@@ -13641,7 +13620,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 113.03 107.95 0)
 			(effects
 				(font
@@ -13675,7 +13654,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "Sim.Pins" "1=K 2=A"
 			(at 113.03 107.95 0)
 			(effects
 				(font
@@ -14398,7 +14377,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 35.56 337.82 0)
 			(effects
 				(font
@@ -14432,7 +14411,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "Sim.Pins" "1=K 2=A"
 			(at 35.56 337.82 0)
 			(effects
 				(font
@@ -14949,7 +14928,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 281.94 101.6 0)
 			(effects
 				(font
@@ -14983,7 +14962,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "Sim.Pins" "1=K 2=A"
 			(at 281.94 101.6 0)
 			(effects
 				(font

@@ -738,7 +738,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "87f61a83-c9a2-45b6-a235-fe6e83f3dbe3")
+			(uuid "23d58535-2840-4798-8fe6-a41e5dd82cfc")
 		)
 		(fp_line
 			(start -45 24)
@@ -748,7 +748,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "f24175c8-21e2-4899-af70-89e48457e9ba")
+			(uuid "ed3c0755-343c-4d19-9481-c2c33348ef82")
 		)
 		(fp_line
 			(start -44 24)
@@ -758,7 +758,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "a884c661-0353-48a0-9bc6-995e02652e36")
+			(uuid "cd2e639b-4e20-40a4-8976-6223f2753aeb")
 		)
 		(fp_line
 			(start 41 -18)
@@ -768,7 +768,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "675d135e-52c1-4dd1-b434-983f40a2b544")
+			(uuid "f34b006e-828a-45d3-b0f5-daad16782ed8")
 		)
 		(fp_line
 			(start 41 24)
@@ -778,7 +778,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "fbfb2621-73ae-4c15-8403-abdec5cc45cd")
+			(uuid "03fcb85f-a42f-4eab-bf16-6ff7087e0441")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 2.5 0)
@@ -860,8 +860,8 @@
 		)
 		(pad "7" thru_hole rect
 			(at -0.5 -12)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -871,8 +871,8 @@
 		)
 		(pad "8" thru_hole rect
 			(at 39.5 -16)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -882,8 +882,8 @@
 		)
 		(pad "9" thru_hole rect
 			(at 39.5 22.5)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -893,8 +893,8 @@
 		)
 		(pad "10" thru_hole rect
 			(at -0.5 15)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
@@ -904,8 +904,8 @@
 		)
 		(pad "11" thru_hole rect
 			(at -43 22.5)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "GND")
