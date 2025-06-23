@@ -138,10 +138,10 @@ pub(crate) fn create_v4(
     config: PlantControllerConfig,
     battery_monitor: Box<dyn BatteryInteraction + Send>,
 ) -> anyhow::Result<Box<dyn BoardInteraction<'static> + Send + 'static>> {
-    let mut awake = PinDriver::output(peripherals.gpio15.downgrade())?;
+    let mut awake = PinDriver::output(peripherals.gpio21.downgrade())?;
     awake.set_high()?;
 
-    let mut general_fault = PinDriver::input_output(peripherals.gpio6.downgrade())?;
+    let mut general_fault = PinDriver::input_output(peripherals.gpio23.downgrade())?;
     general_fault.set_pull(Pull::Floating)?;
     general_fault.set_low()?;
 
@@ -155,6 +155,12 @@ pub(crate) fn create_v4(
             SlaveAddr::Alternative(true, true, true),
         )
     };
+
+    let mut extra1 = PinDriver::output(peripherals.gpio6.downgrade())?;
+    extra1.set_high()?;
+
+    let mut extra2 = PinDriver::output(peripherals.gpio15.downgrade())?;
+    extra1.set_high()?;
 
     let mut one_wire_pin = PinDriver::input_output_od(peripherals.gpio18.downgrade())?;
     one_wire_pin.set_pull(Pull::Floating)?;

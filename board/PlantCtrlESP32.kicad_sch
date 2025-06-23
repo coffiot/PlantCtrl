@@ -4742,6 +4742,16 @@
 		)
 		(uuid f1cb09e6-74b4-43c4-8247-c9f441069dc5)
 	)
+	(text "GPIO21 pulses high during flashing!\nGPIO19 is used for communication during flashing"
+		(exclude_from_sim no)
+		(at 202.692 102.362 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "2195adc7-ab0b-4ee3-aa2e-b2786571de43")
+	)
 	(text "To Allow Wakeup via interrupt"
 		(exclude_from_sim no)
 		(at 157.734 70.104 0)
@@ -6151,7 +6161,7 @@
 	)
 	(global_label "WORKING"
 		(shape input)
-		(at 224.79 72.39 0)
+		(at 224.79 87.63 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6161,7 +6171,7 @@
 		)
 		(uuid "0af53f6a-ea11-4d73-a8d1-f63ebcdc2e54")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 235.6482 72.39 0)
+			(at 235.6482 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6701,22 +6711,22 @@
 	)
 	(global_label "EXTRA_1"
 		(shape input)
-		(at 224.79 92.71 0)
+		(at 184.15 82.55 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "4635eda0-e395-42c7-9764-c7b7fc3019ec")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.9828 92.71 0)
+			(at 173.9572 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -7075,22 +7085,22 @@
 	)
 	(global_label "WARN_LED"
 		(shape input)
-		(at 184.15 82.55 180)
+		(at 224.79 92.71 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "63850aa5-2eca-4827-9a2f-c5aed597072f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 172.2638 82.55 0)
+			(at 236.6762 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -7339,7 +7349,7 @@
 	)
 	(global_label "EXTRA_2"
 		(shape input)
-		(at 224.79 87.63 0)
+		(at 224.79 72.39 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7349,7 +7359,7 @@
 		)
 		(uuid "79c7218b-c7f0-4a6c-8b1d-8ae92200b937")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.9828 87.63 0)
+			(at 234.9828 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
