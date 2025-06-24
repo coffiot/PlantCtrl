@@ -1,6 +1,7 @@
+use crate::hal::rtc::RTCModuleInteraction;
 use crate::hal::{
-    deep_sleep, BackupHeader, BoardInteraction, FreePeripherals, Sensor, I2C_DRIVER, PLANT_COUNT,
-    REPEAT_MOIST_MEASURE, TANK_MULTI_SAMPLE, X25,
+    deep_sleep, BoardInteraction, FreePeripherals, Sensor, PLANT_COUNT, REPEAT_MOIST_MEASURE,
+    TANK_MULTI_SAMPLE,
 };
 use crate::log::{log, LogMessage};
 use crate::{
@@ -8,21 +9,15 @@ use crate::{
     hal::{battery::BatteryInteraction, esp::Esp},
 };
 use anyhow::{anyhow, bail, Ok, Result};
-use chrono::{DateTime, Utc};
 use ds18b20::Ds18b20;
-use ds323x::{DateTimeAccess, Ds323x};
-use eeprom24x::{Eeprom24x, Eeprom24xTrait, SlaveAddr};
 use embedded_hal::digital::OutputPin;
-use embedded_hal_bus::i2c::MutexDevice;
 use esp_idf_hal::{
     adc::{
         attenuation,
         oneshot::{config::AdcChannelConfig, AdcChannelDriver, AdcDriver},
         Resolution,
     },
-    delay::Delay,
     gpio::{AnyInputPin, Gpio5, IOPin, InputOutput, PinDriver, Pull},
-    i2c::I2cDriver,
     pcnt::{PcntChannel, PcntChannelConfig, PcntControlMode, PcntCountMode, PcntDriver, PinIndex},
 };
 use esp_idf_sys::{gpio_hold_dis, gpio_hold_en, vTaskDelay, EspError};
@@ -79,6 +74,7 @@ const FAULT_2: usize = 23;
 pub struct V3<'a> {
     config: PlantControllerConfig,
     battery_monitor: Box<dyn BatteryInteraction + Send>,
+    rtc_module: Box<dyn RTCModuleInteraction + Send>,
     esp: Esp<'a>,
     shift_register: ShiftRegister40<
         PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
@@ -95,14 +91,6 @@ pub struct V3<'a> {
     general_fault: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
     signal_counter: PcntDriver<'a>,
     one_wire_bus: OneWire<PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>>,
-    rtc:
-        Ds323x<ds323x::interface::I2cInterface<MutexDevice<'a, I2cDriver<'a>>>, ds323x::ic::DS3231>,
-    eeprom: Eeprom24x<
-        MutexDevice<'a, I2cDriver<'a>>,
-        eeprom24x::page_size::B32,
-        eeprom24x::addr_size::TwoBytes,
-        eeprom24x::unique_serial::No,
-    >,
 }
 
 pub(crate) fn create_v3(
@@ -110,6 +98,7 @@ pub(crate) fn create_v3(
     esp: Esp<'static>,
     config: PlantControllerConfig,
     battery_monitor: Box<dyn BatteryInteraction + Send>,
+    rtc_module: Box<dyn RTCModuleInteraction + Send>,
 ) -> Result<Box<dyn BoardInteraction<'static> + Send>> {
     let mut clock = PinDriver::input_output(peripherals.gpio15.downgrade())?;
     clock.set_pull(Pull::Floating)?;
@@ -141,39 +130,8 @@ pub(crate) fn create_v3(
     let ms4 = &mut shift_register.decompose()[MS_4];
     ms4.set_high()?;
 
-    println!("Init battery driver");
-
-    println!("Init rtc driver");
-    let mut rtc = Ds323x::new_ds3231(MutexDevice::new(&I2C_DRIVER));
-
-    println!("Init rtc eeprom driver");
-    let mut eeprom = {
-        Eeprom24x::new_24x32(
-            MutexDevice::new(&I2C_DRIVER),
-            SlaveAddr::Alternative(true, true, true),
-        )
-    };
-
     let mut one_wire_pin = PinDriver::input_output_od(peripherals.gpio18.downgrade())?;
     one_wire_pin.set_pull(Pull::Floating)?;
-
-    let rtc_time = rtc.datetime();
-    match rtc_time {
-        OkStd(tt) => {
-            println!("Rtc Module reports time at UTC {}", tt);
-        }
-        Err(err) => {
-            println!("Rtc Module could not be read {:?}", err);
-        }
-    }
-    match eeprom.read_byte(0) {
-        OkStd(byte) => {
-            println!("Read first byte with status {}", byte);
-        }
-        Err(err) => {
-            println!("Eeprom could not read first byte {:?}", err);
-        }
-    }
 
     let mut signal_counter = PcntDriver::new(
         peripherals.pcnt0,
@@ -233,6 +191,7 @@ pub(crate) fn create_v3(
     Ok(Box::new(V3 {
         config,
         battery_monitor,
+        rtc_module,
         esp,
         shift_register,
         _shift_register_enable_invert: shift_register_enable_invert,
@@ -244,32 +203,10 @@ pub(crate) fn create_v3(
         general_fault,
         signal_counter,
         one_wire_bus,
-        rtc,
-        eeprom,
     }))
 }
 
 impl<'a> BoardInteraction<'a> for V3<'a> {
-    fn set_charge_indicator(&mut self, charging: bool) -> Result<()> {
-        Ok(self.shift_register.decompose()[CHARGING].set_state(charging.into())?)
-    }
-
-    fn is_day(&self) -> bool {
-        self.solar_is_day.get_level().into()
-    }
-
-    fn get_mptt_voltage(&mut self) -> Result<Voltage> {
-        //if working this is the hardware set mppt voltage
-        if self.is_day() {
-            Ok(Voltage::from_volts(15_f64))
-        } else {
-            Ok(Voltage::from_volts(0_f64))
-        }
-    }
-
-    fn get_mptt_current(&mut self) -> Result<Current> {
-        bail!("Board does not have current sensor")
-    }
     fn get_esp(&mut self) -> &mut Esp<'a> {
         &mut self.esp
     }
@@ -282,105 +219,20 @@ impl<'a> BoardInteraction<'a> for V3<'a> {
         &mut self.battery_monitor
     }
 
+    fn get_rtc_module(&mut self) -> &mut Box<dyn RTCModuleInteraction + Send> {
+        &mut self.rtc_module
+    }
+    fn set_charge_indicator(&mut self, charging: bool) -> Result<()> {
+        Ok(self.shift_register.decompose()[CHARGING].set_state(charging.into())?)
+    }
+
     fn deep_sleep(&mut self, duration_in_ms: u64) -> ! {
         let _ = self.shift_register.decompose()[AWAKE].set_low();
         deep_sleep(duration_in_ms)
     }
 
-    fn get_backup_info(&mut self) -> Result<BackupHeader> {
-        let store = bincode::serialize(&BackupHeader::default())?.len();
-        let mut header_page_buffer = vec![0_u8; store];
-
-        self.eeprom
-            .read_data(0, &mut header_page_buffer)
-            .map_err(|err| anyhow!("Error reading eeprom header {:?}", err))?;
-
-        println!("Raw header is {:?} with size {}", header_page_buffer, store);
-        let header: BackupHeader = bincode::deserialize(&header_page_buffer)?;
-        Ok(header)
-    }
-
-    fn get_backup_config(&mut self) -> Result<Vec<u8>> {
-        let store = bincode::serialize(&BackupHeader::default())?.len();
-        let mut header_page_buffer = vec![0_u8; store];
-
-        self.eeprom
-            .read_data(0, &mut header_page_buffer)
-            .map_err(|err| anyhow!("Error reading eeprom header {:?}", err))?;
-
-        let header: BackupHeader = bincode::deserialize(&header_page_buffer)?;
-
-        //skip page 0, used by the header
-        let data_start_address = self.eeprom.page_size() as u32;
-        let mut data_buffer = vec![0_u8; header.size];
-        self.eeprom
-            .read_data(data_start_address, &mut data_buffer)
-            .map_err(|err| anyhow!("Error reading eeprom data {:?}", err))?;
-
-        let checksum = X25.checksum(&data_buffer);
-        if checksum != header.crc16 {
-            bail!(
-                "Invalid checksum, got {} but expected {}",
-                checksum,
-                header.crc16
-            );
-        }
-
-        Ok(data_buffer)
-    }
-
-    fn backup_config(&mut self, bytes: &[u8]) -> Result<()> {
-        let time = self.get_rtc_time()?.timestamp_millis();
-
-        let delay = Delay::new_default();
-
-        let checksum = X25.checksum(bytes);
-        let page_size = self.eeprom.page_size();
-
-        let header = BackupHeader {
-            crc16: checksum,
-            timestamp: time,
-            size: bytes.len(),
-        };
-
-        let encoded = bincode::serialize(&header)?;
-        if encoded.len() > page_size {
-            bail!(
-                "Size limit reached header is {}, but firest page is only {}",
-                encoded.len(),
-                page_size
-            )
-        }
-        let as_u8: &[u8] = &encoded;
-
-        match self.eeprom.write_page(0, as_u8) {
-            OkStd(_) => {}
-            Err(err) => bail!("Error writing eeprom {:?}", err),
-        };
-        delay.delay_ms(5);
-
-        let to_write = bytes.chunks(page_size);
-
-        let mut lastiter = 0;
-        let mut current_page = 1;
-        for chunk in to_write {
-            let address = current_page * page_size as u32;
-            self.eeprom
-                .write_page(address, chunk)
-                .map_err(|err| anyhow!("Error writing eeprom {:?}", err))?;
-            current_page += 1;
-
-            let iter = (current_page % 8) as usize;
-            if iter != lastiter {
-                for i in 0..PLANT_COUNT {
-                    let _ = self.fault(i, iter == i);
-                }
-                lastiter = iter;
-            }
-
-            delay.delay_ms(5);
-        }
-        Ok(())
+    fn is_day(&self) -> bool {
+        self.solar_is_day.get_level().into()
     }
 
     fn water_temperature_c(&mut self) -> Result<f32> {
@@ -427,13 +279,13 @@ impl<'a> BoardInteraction<'a> for V3<'a> {
         let median_mv = store[6] as f32 / 1000_f32;
         Ok(median_mv)
     }
+
     fn light(&mut self, enable: bool) -> Result<()> {
         unsafe { gpio_hold_dis(self.light.pin()) };
         self.light.set_state(enable.into())?;
         unsafe { gpio_hold_en(self.light.pin()) };
         Ok(())
     }
-
     fn pump(&mut self, plant: usize, enable: bool) -> Result<()> {
         if enable {
             self.main_pump.set_high()?;
@@ -450,7 +302,6 @@ impl<'a> BoardInteraction<'a> for V3<'a> {
             7 => PUMP8_BIT,
             _ => bail!("Invalid pump {plant}",),
         };
-        //currently infallible error, keep for future as result anyway
         self.shift_register.decompose()[index].set_state(enable.into())?;
 
         if !enable {
@@ -537,8 +388,8 @@ impl<'a> BoardInteraction<'a> for V3<'a> {
             self.shift_register.decompose()[MS_4].set_low()?;
             self.shift_register.decompose()[SENSOR_ON].set_high()?;
 
-            let measurement = 100; // TODO what is this scaling factor? what is its purpose?
-            let factor = 1000f32 / measurement as f32;
+            let measurement = 100; //how long to measure and then extrapolate to hz
+            let factor = 1000f32 / measurement as f32; //scale raw cound by this number to get hz
 
             //give some time to stabilize
             self.esp.delay.delay_ms(10);
@@ -570,34 +421,6 @@ impl<'a> BoardInteraction<'a> for V3<'a> {
         unsafe { gpio_hold_dis(self.general_fault.pin()) };
         self.general_fault.set_state(enable.into()).unwrap();
         unsafe { gpio_hold_en(self.general_fault.pin()) };
-    }
-
-    fn factory_reset(&mut self) -> Result<()> {
-        println!("factory resetting");
-        self.esp.delete_config()?;
-        //destroy backup header
-        let dummy: [u8; 0] = [];
-        self.backup_config(&dummy)?;
-        Ok(())
-    }
-
-    fn get_rtc_time(&mut self) -> Result<DateTime<Utc>> {
-        match self.rtc.datetime() {
-            OkStd(rtc_time) => Ok(rtc_time.and_utc()),
-            Err(err) => {
-                bail!("Error getting rtc time {:?}", err)
-            }
-        }
-    }
-
-    fn set_rtc_time(&mut self, time: &DateTime<Utc>) -> Result<()> {
-        let naive_time = time.naive_utc();
-        match self.rtc.set_datetime(&naive_time) {
-            OkStd(_) => Ok(()),
-            Err(err) => {
-                bail!("Error getting rtc time {:?}", err)
-            }
-        }
     }
 
     fn test_pump(&mut self, plant: usize) -> Result<()> {
@@ -645,9 +468,22 @@ impl<'a> BoardInteraction<'a> for V3<'a> {
         Ok(())
     }
 
-    fn set_config(&mut self, config: PlantControllerConfig) -> anyhow::Result<()> {
+    fn set_config(&mut self, config: PlantControllerConfig) -> Result<()> {
         self.config = config;
         self.esp.save_config(&self.config)?;
         anyhow::Ok(())
+    }
+
+    fn get_mptt_voltage(&mut self) -> Result<Voltage> {
+        //assuming module to work, these are the hardware set values
+        if self.is_day() {
+            Ok(Voltage::from_volts(15_f64))
+        } else {
+            Ok(Voltage::from_volts(0_f64))
+        }
+    }
+
+    fn get_mptt_current(&mut self) -> Result<Current> {
+        bail!("Board does not have current sensor")
     }
 }

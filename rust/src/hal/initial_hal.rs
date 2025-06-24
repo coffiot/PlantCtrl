@@ -1,5 +1,6 @@
 use crate::hal::esp::Esp;
-use crate::hal::{deep_sleep, BackupHeader, BoardInteraction, FreePeripherals, Sensor};
+use crate::hal::rtc::{BackupHeader, RTCModuleInteraction};
+use crate::hal::{deep_sleep, BoardInteraction, FreePeripherals, Sensor};
 use crate::{
     config::PlantControllerConfig,
     hal::battery::{BatteryInteraction, NoBatteryMonitor},
@@ -16,6 +17,31 @@ pub struct Initial<'a> {
     pub(crate) esp: Esp<'a>,
     pub(crate) config: PlantControllerConfig,
     pub(crate) battery: Box<dyn BatteryInteraction + Send>,
+    pub rtc: Box<dyn RTCModuleInteraction + Send>,
+}
+
+struct NoRTC {}
+
+impl RTCModuleInteraction for NoRTC {
+    fn get_backup_info(&mut self) -> Result<BackupHeader> {
+        bail!("Please configure board revision")
+    }
+
+    fn get_backup_config(&mut self) -> Result<Vec<u8>> {
+        bail!("Please configure board revision")
+    }
+
+    fn backup_config(&mut self, _bytes: &[u8]) -> Result<()> {
+        bail!("Please configure board revision")
+    }
+
+    fn get_rtc_time(&mut self) -> Result<DateTime<Utc>> {
+        bail!("Please configure board revision")
+    }
+
+    fn set_rtc_time(&mut self, _time: &DateTime<Utc>) -> Result<()> {
+        bail!("Please configure board revision")
+    }
 }
 
 pub(crate) fn create_initial_board(
@@ -36,6 +62,7 @@ pub(crate) fn create_initial_board(
         config,
         esp,
         battery: Box::new(NoBatteryMonitor {}),
+        rtc: Box::new(NoRTC {}),
     };
     Ok(Box::new(v))
 }
@@ -53,6 +80,10 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
         &mut self.battery
     }
 
+    fn get_rtc_module(&mut self) -> &mut Box<dyn RTCModuleInteraction + Send> {
+        &mut self.rtc
+    }
+
     fn set_charge_indicator(&mut self, _charging: bool) -> Result<()> {
         bail!("Please configure board revision")
     }
@@ -61,22 +92,9 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
         deep_sleep(duration_in_ms)
     }
 
-    fn get_backup_info(&mut self) -> Result<BackupHeader> {
-        bail!("Please configure board revision")
-    }
-
-    fn get_backup_config(&mut self) -> Result<Vec<u8>> {
-        bail!("Please configure board revision")
-    }
-
-    fn backup_config(&mut self, _bytes: &[u8]) -> Result<()> {
-        bail!("Please configure board revision")
-    }
-
     fn is_day(&self) -> bool {
         false
     }
-
     fn water_temperature_c(&mut self) -> Result<f32> {
         bail!("Please configure board revision")
     }
@@ -87,13 +105,14 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
     fn light(&mut self, _enable: bool) -> Result<()> {
         bail!("Please configure board revision")
     }
-
     fn pump(&mut self, _plant: usize, _enable: bool) -> Result<()> {
         bail!("Please configure board revision")
     }
+
     fn fault(&mut self, _plant: usize, _enable: bool) -> Result<()> {
         bail!("Please configure board revision")
     }
+
     fn measure_moisture_hz(&mut self, _plant: usize, _sensor: Sensor) -> Result<f32> {
         bail!("Please configure board revision")
     }
@@ -102,17 +121,6 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
         let _ = self.general_fault.set_state(enable.into());
     }
 
-    fn factory_reset(&mut self) -> Result<()> {
-        bail!("Please configure board revision")
-    }
-
-    fn get_rtc_time(&mut self) -> Result<DateTime<Utc>> {
-        bail!("Please configure board revision")
-    }
-
-    fn set_rtc_time(&mut self, _time: &DateTime<Utc>) -> Result<()> {
-        bail!("Please configure board revision")
-    }
     fn test_pump(&mut self, _plant: usize) -> Result<()> {
         bail!("Please configure board revision")
     }

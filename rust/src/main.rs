@@ -33,8 +33,6 @@ mod webserver;
 pub static BOARD_ACCESS: Lazy<Mutex<HAL>> = Lazy::new(|| PlantHal::create().unwrap());
 pub static STAY_ALIVE: Lazy<AtomicBool> = Lazy::new(|| AtomicBool::new(false));
 
-
-
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 enum WaitType {
     MissingConfig,
@@ -156,6 +154,7 @@ fn safe_main() -> anyhow::Result<()> {
 
     let cur = board
         .board_hal
+        .get_rtc_module()
         .get_rtc_time()
         .or_else(|err| {
             println!("rtc module error: {:?}", err);
@@ -680,7 +679,7 @@ fn try_connect_wifi_sntp_mqtt(board: &mut MutexGuard<HAL>) -> NetworkMode {
             let sntp_mode: SntpMode = match board.board_hal.get_esp().sntp(1000 * 10) {
                 Ok(new_time) => {
                     println!("Using time from sntp");
-                    let _ = board.board_hal.set_rtc_time(&new_time);
+                    let _ = board.board_hal.get_rtc_module().set_rtc_time(&new_time);
                     SntpMode::SYNC { current: new_time }
                 }
                 Err(err) => {

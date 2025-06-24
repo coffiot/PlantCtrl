@@ -10,7 +10,7 @@ resolver = "2"
 # Explicitly disable LTO which the Xtensa codegen backend has issues
 lto = false
 strip = false
-debug = true 
+debug = true
 overflow-checks = true
 panic = "abort"
 incremental = true
@@ -54,7 +54,7 @@ esp-idf-sys = { version = "0.36.1", features = ["binstart", "native"] }
 esp-idf-svc = { version = "0.51.0", default-features = false }
 embedded-hal = "1.0.0"
 heapless = { version = "0.8", features = ["serde"] }
-embedded-hal-bus = { version = "0.2.0", features = ["std"] }
+embedded-hal-bus = { version = "0.3.0", features = ["std"] }
 
 #Hardware additional driver
 ds18b20 = "0.1.1"
@@ -69,16 +69,16 @@ strum = { version = "0.27.0", features = ["derive"] }
 measurements = "0.11.0"
 
 #json
-serde = { version = "1.0.192",  features = ["derive"] }
+serde = { version = "1.0.192", features = ["derive"] }
 serde_json = "1.0.108"
 
 #timezone
-chrono = { version = "0.4.23", default-features = false , features = ["iana-time-zone" , "alloc", "serde"] }
-chrono-tz = {version="0.8.0", default-features = false , features = [ "filter-by-regex" ]}
+chrono = { version = "0.4.23", default-features = false, features = ["iana-time-zone", "alloc", "serde"] }
+chrono-tz = { version = "0.10.3", default-features = false, features = ["filter-by-regex"] }
 eeprom24x = "0.7.2"
 url = "2.5.3"
 crc = "3.2.1"
-bincode = "1.3.3"
+bincode = "2.0.1"
 ringbuffer = "0.15.0"
 text-template = "0.1.0"
 strum_macros = "0.27.0"
@@ -98,5 +98,5 @@ ina219 = { version = "0.2.0", features = ["std"] }
 
 [build-dependencies]
 cc = "=1.1.30"
-embuild =  { version= "0.32.0", features = ["espidf"]}
+embuild = { version = "0.32.0", features = ["espidf"] }
 vergen = { version = "8.2.6", features = ["build", "git", "gitcl"] }
