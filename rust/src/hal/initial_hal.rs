@@ -1,5 +1,6 @@
 use crate::hal::esp::Esp;
 use crate::hal::rtc::{BackupHeader, RTCModuleInteraction};
+use crate::hal::water::TankSensor;
 use crate::hal::{deep_sleep, BoardInteraction, FreePeripherals, Sensor};
 use crate::{
     config::PlantControllerConfig,
@@ -68,6 +69,10 @@ pub(crate) fn create_initial_board(
 }
 
 impl<'a> BoardInteraction<'a> for Initial<'a> {
+    fn get_tank_sensor(&mut self) -> Option<&mut TankSensor<'a>> {
+        None
+    }
+
     fn get_esp(&mut self) -> &mut Esp<'a> {
         &mut self.esp
     }
@@ -91,20 +96,13 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
     fn deep_sleep(&mut self, duration_in_ms: u64) -> ! {
         deep_sleep(duration_in_ms)
     }
-
     fn is_day(&self) -> bool {
         false
-    }
-    fn water_temperature_c(&mut self) -> Result<f32> {
-        bail!("Please configure board revision")
-    }
-
-    fn tank_sensor_voltage(&mut self) -> Result<f32> {
-        bail!("Please configure board revision")
     }
     fn light(&mut self, _enable: bool) -> Result<()> {
         bail!("Please configure board revision")
     }
+
     fn pump(&mut self, _plant: usize, _enable: bool) -> Result<()> {
         bail!("Please configure board revision")
     }

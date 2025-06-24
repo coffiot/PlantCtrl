@@ -1,28 +1,21 @@
 use crate::hal::rtc::RTCModuleInteraction;
+use crate::hal::water::TankSensor;
 use crate::hal::{
     deep_sleep, BoardInteraction, FreePeripherals, Sensor, PLANT_COUNT, REPEAT_MOIST_MEASURE,
-    TANK_MULTI_SAMPLE,
 };
 use crate::log::{log, LogMessage};
 use crate::{
     config::PlantControllerConfig,
     hal::{battery::BatteryInteraction, esp::Esp},
 };
-use anyhow::{anyhow, bail, Ok, Result};
-use ds18b20::Ds18b20;
+use anyhow::{bail, Ok, Result};
 use embedded_hal::digital::OutputPin;
 use esp_idf_hal::{
-    adc::{
-        attenuation,
-        oneshot::{config::AdcChannelConfig, AdcChannelDriver, AdcDriver},
-        Resolution,
-    },
-    gpio::{AnyInputPin, Gpio5, IOPin, InputOutput, PinDriver, Pull},
+    gpio::{AnyInputPin, IOPin, InputOutput, PinDriver, Pull},
     pcnt::{PcntChannel, PcntChannelConfig, PcntControlMode, PcntCountMode, PcntDriver, PinIndex},
 };
-use esp_idf_sys::{gpio_hold_dis, gpio_hold_en, vTaskDelay, EspError};
+use esp_idf_sys::{gpio_hold_dis, gpio_hold_en, vTaskDelay};
 use measurements::{Current, Voltage};
-use one_wire_bus::OneWire;
 use plant_ctrl2::sipo::ShiftRegister40;
 use std::result::Result::Ok as OkStd;
 
@@ -83,14 +76,12 @@ pub struct V3<'a> {
     >,
     _shift_register_enable_invert:
         PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, esp_idf_hal::gpio::Output>,
-    tank_channel: AdcChannelDriver<'a, Gpio5, AdcDriver<'a, esp_idf_hal::adc::ADC1>>,
+    tank_sensor: TankSensor<'a>,
     solar_is_day: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, esp_idf_hal::gpio::Input>,
     light: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
     main_pump: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
-    tank_power: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
     general_fault: PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>,
     signal_counter: PcntDriver<'a>,
-    one_wire_bus: OneWire<PinDriver<'a, esp_idf_hal::gpio::AnyIOPin, InputOutput>>,
 }
 
 pub(crate) fn create_v3(
@@ -130,8 +121,15 @@ pub(crate) fn create_v3(
     let ms4 = &mut shift_register.decompose()[MS_4];
     ms4.set_high()?;
 
-    let mut one_wire_pin = PinDriver::input_output_od(peripherals.gpio18.downgrade())?;
-    one_wire_pin.set_pull(Pull::Floating)?;
+    let one_wire_pin = peripherals.gpio18.downgrade();
+    let tank_power_pin = peripherals.gpio11.downgrade();
+
+    let tank_sensor = TankSensor::create(
+        one_wire_pin,
+        peripherals.adc1,
+        peripherals.gpio5,
+        tank_power_pin,
+    );
 
     let mut signal_counter = PcntDriver::new(
         peripherals.pcnt0,
@@ -155,15 +153,6 @@ pub(crate) fn create_v3(
         },
     )?;
 
-    let adc_config = AdcChannelConfig {
-        attenuation: attenuation::DB_11,
-        resolution: Resolution::Resolution12Bit,
-        calibration: esp_idf_hal::adc::oneshot::config::Calibration::Curve,
-    };
-    let tank_driver = AdcDriver::new(peripherals.adc1)?;
-    let tank_channel: AdcChannelDriver<Gpio5, AdcDriver<esp_idf_hal::adc::ADC1>> =
-        AdcChannelDriver::new(tank_driver, peripherals.gpio5, &adc_config)?;
-
     let mut solar_is_day = PinDriver::input(peripherals.gpio7.downgrade())?;
     solar_is_day.set_pull(Pull::Floating)?;
 
@@ -173,14 +162,10 @@ pub(crate) fn create_v3(
     let mut main_pump = PinDriver::input_output(peripherals.gpio2.downgrade())?;
     main_pump.set_pull(Pull::Floating)?;
     main_pump.set_low()?;
-    let mut tank_power = PinDriver::input_output(peripherals.gpio11.downgrade())?;
-    tank_power.set_pull(Pull::Floating)?;
+
     let mut general_fault = PinDriver::input_output(peripherals.gpio6.downgrade())?;
     general_fault.set_pull(Pull::Floating)?;
     general_fault.set_low()?;
-
-    let one_wire_bus = OneWire::new(one_wire_pin)
-        .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
 
     let mut shift_register_enable_invert = PinDriver::output(peripherals.gpio21.downgrade())?;
 
@@ -195,18 +180,20 @@ pub(crate) fn create_v3(
         esp,
         shift_register,
         _shift_register_enable_invert: shift_register_enable_invert,
-        tank_channel,
+        tank_sensor,
         solar_is_day,
         light,
         main_pump,
-        tank_power,
         general_fault,
         signal_counter,
-        one_wire_bus,
     }))
 }
 
 impl<'a> BoardInteraction<'a> for V3<'a> {
+    fn get_tank_sensor(&mut self) -> Option<&mut TankSensor<'a>> {
+        Some(&mut self.tank_sensor)
+    }
+
     fn get_esp(&mut self) -> &mut Esp<'a> {
         &mut self.esp
     }
@@ -233,51 +220,6 @@ impl<'a> BoardInteraction<'a> for V3<'a> {
 
     fn is_day(&self) -> bool {
         self.solar_is_day.get_level().into()
-    }
-
-    fn water_temperature_c(&mut self) -> Result<f32> {
-        self.one_wire_bus
-            .reset(&mut self.esp.delay)
-            .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
-        let first = self.one_wire_bus.devices(false, &mut self.esp.delay).next();
-        if first.is_none() {
-            bail!("Not found any one wire  Ds18b20");
-        }
-        let device_address = first
-            .unwrap()
-            .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
-
-        let water_temp_sensor = Ds18b20::new::<EspError>(device_address)
-            .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
-
-        water_temp_sensor
-            .start_temp_measurement(&mut self.one_wire_bus, &mut self.esp.delay)
-            .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
-        ds18b20::Resolution::Bits12.delay_for_measurement_time(&mut self.esp.delay);
-        let sensor_data = water_temp_sensor
-            .read_data(&mut self.one_wire_bus, &mut self.esp.delay)
-            .map_err(|err| -> anyhow::Error { anyhow!("Missing attribute: {:?}", err) })?;
-        if sensor_data.temperature == 85_f32 {
-            bail!("Ds18b20 dummy temperature returned");
-        }
-        Ok(sensor_data.temperature / 10_f32)
-    }
-
-    fn tank_sensor_voltage(&mut self) -> Result<f32> {
-        self.tank_power.set_high()?;
-        //let stabilize
-        self.esp.delay.delay_ms(100);
-
-        let mut store = [0_u16; TANK_MULTI_SAMPLE];
-        for multisample in 0..TANK_MULTI_SAMPLE {
-            let value = self.tank_channel.read()?;
-            store[multisample] = value;
-        }
-        self.tank_power.set_low()?;
-
-        store.sort();
-        let median_mv = store[6] as f32 / 1000_f32;
-        Ok(median_mv)
     }
 
     fn light(&mut self, enable: bool) -> Result<()> {
