@@ -2,7 +2,7 @@
 
 use crate::{
     config::PlantControllerConfig,
-    determine_tank_state, get_version,
+    determine_tank_state, do_secure_pump, get_version,
     hal::PLANT_COUNT,
     log::LogMessage,
     plant_state::{MoistureSensorState, PlantState},
@@ -222,7 +222,7 @@ fn backup_info(
 fn set_config(
     request: &mut Request<&mut EspHttpConnection>,
 ) -> Result<Option<std::string::String>, anyhow::Error> {
-    let all = read_up_to_bytes_from_request(request, Some(3072))?;
+    let all = read_up_to_bytes_from_request(request, Some(4096))?;
     let config: PlantControllerConfig = serde_json::from_slice(&all)?;
 
     let mut board = BOARD_ACCESS.lock().expect("board access");
@@ -275,8 +275,11 @@ fn pump_test(
     let actual_data = read_up_to_bytes_from_request(request, None)?;
     let pump_test: TestPump = serde_json::from_slice(&actual_data)?;
     let mut board = BOARD_ACCESS.lock().unwrap();
-    board.board_hal.test_pump(pump_test.pump)?;
-    anyhow::Ok(None)
+
+    let config = &board.board_hal.get_config().plants[pump_test.pump].clone();
+    let pump_result = do_secure_pump(&mut board, pump_test.pump, config, false)?;
+    board.board_hal.pump(pump_test.pump, false)?;
+    anyhow::Ok(Some(serde_json::to_string(&pump_result)?))
 }
 
 fn tank_info(

@@ -107,6 +107,10 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
         bail!("Please configure board revision")
     }
 
+    fn pump_current(&mut self, _plant: usize) -> Result<Current> {
+        bail!("Please configure board revision")
+    }
+
     fn fault(&mut self, _plant: usize, _enable: bool) -> Result<()> {
         bail!("Please configure board revision")
     }
@@ -117,10 +121,6 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
 
     fn general_fault(&mut self, enable: bool) {
         let _ = self.general_fault.set_state(enable.into());
-    }
-
-    fn test_pump(&mut self, _plant: usize) -> Result<()> {
-        bail!("Please configure board revision")
     }
 
     fn test(&mut self) -> Result<()> {

@@ -1,27 +1,30 @@
 <style>
-  .plantsensorkey{
-    min-width: 100px;
-  }
-  .plantsensorvalue{
-    flex-grow: 1;
-  }
+    .plantsensorkey {
+        min-width: 100px;
+    }
 
-  .plantkey{
-    min-width: 175px;
-  }
-  .plantvalue{
-    flex-grow: 1;
-  }
-  .plantcheckbox{
-    min-width: 20px;
-    margin: 0;
-  }
+    .plantsensorvalue {
+        flex-grow: 1;
+    }
+
+    .plantkey {
+        min-width: 175px;
+    }
+
+    .plantvalue {
+        flex-grow: 1;
+    }
+
+    .plantcheckbox {
+        min-width: 20px;
+        margin: 0;
+    }
 </style>
 
 
 <div>
     <div class="subtitle"
-        id="plant_${plantId}_header">
+         id="plant_${plantId}_header">
         Plant ${plantId}
     </div>
 
@@ -47,7 +50,8 @@
 
     <div class="flexcontainer">
         <div class="plantkey">Pump Cooldown (m):</div>
-        <input class="plantvalue" id="plant_${plantId}_pump_cooldown_min" type="number" min="0" max="600" placeholder="30">
+        <input class="plantvalue" id="plant_${plantId}_pump_cooldown_min" type="number" min="0" max="600"
+               placeholder="30">
     </div>
     <div class="flexcontainer">
         <div class="plantkey">"Pump Hour Start":</div>
@@ -59,8 +63,8 @@
     </div>
     <div class="flexcontainer">
         <div class="plantkey">Warn Pump Count:</div>
-        <input class="plantvalue" id="plant_${plantId}_max_consecutive_pump_count" type="number" min="1"  max="50" 
-            placeholder="10">
+        <input class="plantvalue" id="plant_${plantId}_max_consecutive_pump_count" type="number" min="1" max="50"
+               placeholder="10">
     </div>
     <div class="flexcontainer">
         <div class="plantkey">Min Frequency Override</div>
@@ -68,7 +72,7 @@
     </div>
     <div class="flexcontainer">
         <div class="plantkey">Max Frequency Override</div>
-        <input class="plantvalue" id="plant_${plantId}_max_frequency" type="number" min="1000" max="25000" >
+        <input class="plantvalue" id="plant_${plantId}_max_frequency" type="number" min="1000" max="25000">
     </div>
 
     <div class="flexcontainer">
@@ -79,6 +83,22 @@
         <div class="plantkey">Sensor B installed:</div>
         <input class="plantcheckbox" id="plant_${plantId}_sensor_b" type="checkbox">
     </div>
+    <div class="flexcontainer">
+        <h2 class="plantkey">Current config:</h2>
+    </div>
+    <div class="flexcontainer">
+        <div class="plantkey">Min current</div>
+        <input class="plantvalue" id="plant_${plantId}_min_pump_current_ma" type="number" min="0" max="4500">
+    </div>
+    <div class="flexcontainer">
+        <div class="plantkey">Max current</div>
+        <input class="plantvalue" id="plant_${plantId}_max_pump_current_ma" type="number" min="0" max="4500">
+    </div>
+    <div class="flexcontainer">
+        <div class="plantkey">Ignore current sensor error</div>
+        <input class="plantcheckbox" id="plant_${plantId}_ignore_current_error" type="checkbox">
+    </div>
+
 
     <div class="flexcontainer">
         <button class="subtitle" id="plant_${plantId}_test">Test Pump</button>
@@ -89,11 +109,15 @@
     </div>
     <div class="flexcontainer">
         <span class="plantsensorkey">Sensor A:</span>
-        <span class="plantsensorvalue" id="plant_${plantId}_moisture_a">loading</span>
+        <span class="plantsensorvalue" id="plant_${plantId}_moisture_a">not measured</span>
     </div>
     <div class="flexcontainer">
         <div class="plantsensorkey">Sensor B:</div>
-        <span class="plantsensorvalue" id="plant_${plantId}_moisture_b">loading</span>
+        <span class="plantsensorvalue" id="plant_${plantId}_moisture_b">not measured</span>
+    </div>
+    <div class="flexcontainer">
+        <div class="plantsensorkey">Test Current</div>
+        <span class="plantsensorvalue" id="plant_${plantId}_pump_current_result">not_tested</span>
     </div>
 
 
