@@ -33,8 +33,8 @@ export class SolarView{
             this.solar_current_milli_ampere.innerText = "N/A"
             this.solar_is_day.innerText = "N/A"
         } else {
-            this.solar_voltage_milli_volt.innerText = solarState.mppt_voltage.toFixed(2)
-            this.solar_current_milli_ampere.innerText = String(+solarState.mppt_current)
+            this.solar_voltage_milli_volt.innerText = solarState.mppt_voltage.toFixed(0)
+            this.solar_current_milli_ampere.innerText = solarState.mppt_current.toFixed(0)
             this.solar_is_day.innerText = solarState.is_day?"🌞":"🌙"
         }
 
