@@ -8,6 +8,7 @@ export class TankConfigView {
     private readonly tank_warn_percent: HTMLInputElement;
     private readonly tank_sensor_enabled: HTMLInputElement;
     private readonly tank_allow_pumping_if_sensor_error: HTMLInputElement;
+    private readonly ml_per_pulse: HTMLInputElement;
     private readonly tank_measure_error: HTMLLabelElement;
     private readonly tank_measure_ml: HTMLLabelElement;
     private readonly tank_measure_percent: HTMLLabelElement;
@@ -54,6 +55,8 @@ export class TankConfigView {
       this.tank_sensor_enabled.onchange = controller.configChanged
       this.tank_allow_pumping_if_sensor_error = document.getElementById("tank_allow_pumping_if_sensor_error") as HTMLInputElement;
       this.tank_allow_pumping_if_sensor_error.onchange = controller.configChanged
+      this.ml_per_pulse = document.getElementById("ml_per_pulse") as HTMLInputElement;
+      this.ml_per_pulse.onchange = controller.configChanged
 
       let tank_update = document.getElementById("tank_update") as HTMLInputElement;
       tank_update.onclick = () => {
@@ -141,6 +144,7 @@ export class TankConfigView {
       this.tank_full_percent.value = String(tank.tank_full_percent)
       this.tank_sensor_enabled.checked = tank.tank_sensor_enabled
       this.tank_useable_ml.value = String(tank.tank_useable_ml)
+      this.ml_per_pulse.value = String(tank.ml_per_pulse)
     }
     getConfig(): TankConfig {
       return {
@@ -149,7 +153,8 @@ export class TankConfigView {
         tank_full_percent: this.tank_full_percent.valueAsNumber,
         tank_sensor_enabled: this.tank_sensor_enabled.checked,
         tank_useable_ml: this.tank_useable_ml.valueAsNumber,
-        tank_warn_percent: this.tank_warn_percent.valueAsNumber
+        tank_warn_percent: this.tank_warn_percent.valueAsNumber,
+        ml_per_pulse: this.ml_per_pulse.valueAsNumber
       }
     }
   }

@@ -71,6 +71,7 @@ export interface TankConfig {
     tank_warn_percent: number,
     tank_empty_percent: number,
     tank_full_percent: number,
+    ml_per_pulse: number
 }
 
 
@@ -122,6 +123,9 @@ export interface PumpTestResult {
     median_current_ma: number,
     max_current_ma: number,
     min_current_ma: number,
+    flow_value_ml: number,
+    flow_value_count: number,
+    pump_time_s: number,
     error: boolean,
 }
 

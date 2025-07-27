@@ -152,13 +152,16 @@ pub(crate) fn create_v4(
 
     let one_wire_pin = peripherals.gpio18.downgrade();
     let tank_power_pin = peripherals.gpio11.downgrade();
+    let flow_sensor_pin = peripherals.gpio4.downgrade();
 
     let tank_sensor = TankSensor::create(
         one_wire_pin,
         peripherals.adc1,
         peripherals.gpio5,
         tank_power_pin,
-    );
+        flow_sensor_pin,
+        peripherals.pcnt1
+    )?;
 
     let mut signal_counter = PcntDriver::new(
         peripherals.pcnt0,

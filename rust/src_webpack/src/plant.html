@@ -20,16 +20,16 @@
         margin: 0;
     }
 
-    .plantTargetEnabledOnly_${plantId}{
+    .plantTargetEnabledOnly_ ${plantId} {
     }
 
-    .plantPumpEnabledOnly_${plantId}{
+    .plantPumpEnabledOnly_ ${plantId} {
     }
 
-    .plantSensorEnabledOnly_${plantId}{
+    .plantSensorEnabledOnly_ ${plantId} {
     }
 
-    .plantHidden_${plantId} {
+    .plantHidden_ ${plantId} {
         display: none;
     }
 </style>
@@ -129,8 +129,28 @@
         <span class="plantsensorvalue" id="plant_${plantId}_moisture_b">not measured</span>
     </div>
     <div class="flexcontainer plantPumpEnabledOnly_${plantId}">
-        <div class="plantsensorkey">Test Current</div>
-        <span class="plantsensorvalue" id="plant_${plantId}_pump_current_result">not_tested</span>
+        <div class="plantsensorkey">Max Current</div>
+        <span class="plantsensorvalue" id="plant_${plantId}_pump_test_current_max">not_tested</span>
+    </div>
+    <div class="flexcontainer plantPumpEnabledOnly_${plantId}">
+        <div class="plantsensorkey">Min Current</div>
+        <span class="plantsensorvalue" id="plant_${plantId}_pump_test_current_min">not_tested</span>
+    </div>
+    <div class="flexcontainer plantPumpEnabledOnly_${plantId}">
+        <div class="plantsensorkey">Average</div>
+        <span class="plantsensorvalue" id="plant_${plantId}_pump_test_current_average">not_tested</span>
+    </div>
+    <div class="flexcontainer plantPumpEnabledOnly_${plantId}">
+        <div class="plantsensorkey">Pump Time</div>
+        <span class="plantsensorvalue" id="plant_${plantId}_pump_test_pump_time">not_tested</span>
+    </div>
+    <div class="flexcontainer plantPumpEnabledOnly_${plantId}">
+        <div class="plantsensorkey">Flow ml</div>
+        <span class="plantsensorvalue" id="plant_${plantId}_pump_test_flow_ml">not_tested</span>
+    </div>
+    <div class="flexcontainer plantPumpEnabledOnly_${plantId}">
+        <div class="plantsensorkey">Flow raw</div>
+        <span class="plantsensorvalue" id="plant_${plantId}_pump_test_flow_raw">not_tested</span>
     </div>
 
 
