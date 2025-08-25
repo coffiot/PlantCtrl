@@ -18281,7 +18281,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "45f4b7ae-d94d-46a8-b133-6c94ff08cebe")
+			(uuid "8f2e3343-7116-4222-96d1-499b037987be")
 		)
 		(fp_line
 			(start -45 24)
@@ -18291,7 +18291,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "3f1ebb3a-e120-48a5-a2b3-0f3991ad318a")
+			(uuid "7489b13e-5da9-4523-bc2a-3a1ad2df161b")
 		)
 		(fp_line
 			(start -44 24)
@@ -18301,7 +18301,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "49c6ddd0-2438-484d-bdc7-b184dd56e005")
+			(uuid "439d930d-0e01-47c0-af2d-b20c62721628")
 		)
 		(fp_line
 			(start 41 -18)
@@ -18311,7 +18311,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "3e55468a-fc5a-4912-8104-b18b5f9c809e")
+			(uuid "0547dba4-b6fc-4f82-945c-757ac7fe080a")
 		)
 		(fp_line
 			(start 41 24)
@@ -18321,7 +18321,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "8ed77c24-2a0f-4e95-9927-23a96ccc1224")
+			(uuid "68186df5-7ea3-4562-a430-befab9581145")
 		)
 		(fp_text user "${REFERENCE}"
 			(at -43 -16 90)
@@ -18424,8 +18424,8 @@
 		)
 		(pad "9" thru_hole rect
 			(at 39.5 22.5)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 48 "GND")
@@ -18435,8 +18435,8 @@
 		)
 		(pad "10" thru_hole rect
 			(at -0.5 15)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 48 "GND")
@@ -18446,8 +18446,8 @@
 		)
 		(pad "11" thru_hole rect
 			(at -43 22.5)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 48 "GND")
@@ -18457,8 +18457,8 @@
 		)
 		(pad "12" thru_hole rect
 			(at -0.5 -12)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 48 "GND")
@@ -18468,8 +18468,8 @@
 		)
 		(pad "13" thru_hole rect
 			(at 39.5 -16)
-			(size 0.85 0.85)
-			(drill 0.5)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 48 "GND")
