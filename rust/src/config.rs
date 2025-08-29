@@ -58,7 +58,7 @@ pub struct TankConfig {
     pub tank_warn_percent: u8,
     pub tank_empty_percent: u8,
     pub tank_full_percent: u8,
-    pub ml_per_pulse: f32
+    pub ml_per_pulse: f32,
 }
 impl Default for TankConfig {
     fn default() -> Self {
@@ -111,6 +111,7 @@ pub struct PlantControllerConfig {
 pub struct PlantConfig {
     pub mode: PlantWateringMode,
     pub target_moisture: f32,
+    pub min_moisture: f32,
     pub pump_time_s: u16,
     pub pump_limit_ml: u16,
     pub pump_cooldown_min: u16,
@@ -131,6 +132,7 @@ impl Default for PlantConfig {
         Self {
             mode: PlantWateringMode::OFF,
             target_moisture: 40.,
+            min_moisture: 30.,
             pump_time_s: 30,
             pump_limit_ml: 5000,
             pump_cooldown_min: 60,

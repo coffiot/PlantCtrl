@@ -6,7 +6,9 @@ use esp_idf_hal::adc::oneshot::{AdcChannelDriver, AdcDriver};
 use esp_idf_hal::adc::{attenuation, Resolution, ADC1};
 use esp_idf_hal::delay::Delay;
 use esp_idf_hal::gpio::{AnyIOPin, AnyInputPin, Gpio5, InputOutput, PinDriver, Pull};
-use esp_idf_hal::pcnt::{PcntChannel, PcntChannelConfig, PcntControlMode, PcntCountMode, PcntDriver, PinIndex, PCNT1};
+use esp_idf_hal::pcnt::{
+    PcntChannel, PcntChannelConfig, PcntControlMode, PcntCountMode, PcntDriver, PinIndex, PCNT1,
+};
 use esp_idf_sys::EspError;
 use one_wire_bus::OneWire;
 
@@ -25,7 +27,7 @@ impl<'a> TankSensor<'a> {
         gpio5: Gpio5,
         tank_power_pin: AnyIOPin,
         flow_sensor_pin: AnyIOPin,
-        pcnt1: PCNT1
+        pcnt1: PCNT1,
     ) -> anyhow::Result<TankSensor<'a>> {
         let mut one_wire_pin =
             PinDriver::input_output_od(one_wire_pin).expect("Failed to configure pin");
@@ -72,7 +74,6 @@ impl<'a> TankSensor<'a> {
                 counter_l_lim: 0,
             },
         )?;
-
 
         Ok(TankSensor {
             one_wire_bus,

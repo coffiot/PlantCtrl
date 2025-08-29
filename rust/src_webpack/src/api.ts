@@ -105,6 +105,7 @@ export interface PlantControllerConfig {
 export interface PlantConfig {
     mode: string,
     target_moisture: number,
+    min_moisture: number,
     pump_time_s: number,
     pump_cooldown_min: number,
     pump_hour_start: number,

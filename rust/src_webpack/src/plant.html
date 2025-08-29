@@ -55,6 +55,7 @@
         <select class="plantvalue" id="plant_${plantId}_mode">
             <option value="OFF">Off</option>
             <option value="TargetMoisture">Target</option>
+            <option value="MinMoisture">Min Moisture</option>
             <option value="TimerOnly">Timer</option>
         </select>
 
@@ -62,6 +63,10 @@
     <div class="flexcontainer plantTargetEnabledOnly_${plantId}">
         <div class="plantkey">Target Moisture:</div>
         <input class="plantvalue" id="plant_${plantId}_target_moisture" type="number" min="0" max="100" placeholder="0">
+    </div>
+    <div class="flexcontainer plantMinEnabledOnly_${plantId}">
+        <div class="plantkey">Minimum Moisture:</div>
+        <input class="plantvalue" id="plant_${plantId}_min_moisture" type="number" min="0" max="100" placeholder="0">
     </div>
     <div class="flexcontainer plantPumpEnabledOnly_${plantId}">
         <div class="plantkey">Pump Time (s):</div>
