@@ -24623,6 +24623,18 @@
 		(layer "Edge.Cuts")
 		(uuid "cd80f150-3b94-43f9-b21f-3c1636daec3c")
 	)
+	(gr_text "GND Can+ Can- Prb  SCL SDA  VBat 3V3"
+		(at 185.08 95.67 90)
+		(layer "F.SilkS")
+		(uuid "01f6cf85-f52a-4d4b-9dba-782fa63caa6e")
+		(effects
+			(font
+				(size 0.9 0.6)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
 	(gr_text "3V3 S GND"
 		(at 171.38 93.67 90)
 		(layer "F.SilkS")
@@ -24734,7 +24746,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "PlantCtrl V4.0\nBackplane V1.2"
+	(gr_text "PlantCtrl V4.0\nBackplane V1.3"
 		(at 224.18 89.87 0)
 		(layer "F.SilkS")
 		(uuid "5ed408bf-a427-4794-bcf8-6f61a0d34323")
