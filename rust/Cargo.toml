@@ -72,7 +72,6 @@ esp-backtrace = { version = "0.17.0", features = [
 ] }
 esp-println = { version = "0.15.0", features = ["esp32c6", "log-04"] }
 # for more networking protocol support see https://crates.io/crates/edge-net
-critical-section = "1.2.0"
 embassy-executor = { version = "0.7.0", features = [
   "log",
   "task-arena-size-20480",
@@ -106,7 +105,7 @@ heapless = { version = "0.8", features = ["serde"] }
 embedded-hal-bus = { version = "0.3.0" }
 
 #Hardware additional driver
-ds18b20 = "0.1.1"
+#ds18b20 = "0.1.1"
 #bq34z100 = { version = "0.3.0", default-features = false }
 one-wire-bus = "0.1.1"
 ds323x = "0.6.0"
@@ -139,6 +138,9 @@ ina219 = { version = "0.2.0" }
 embedded-storage = "=0.3.1"
 ekv = "1.0.0"
 embedded-can = "0.4.1"
+critical-section = "1.2.0"
+portable-atomic = "1.11.1"
+embassy-sync = { version = "0.7.2", features = ["log"] }
 
 
 [patch.crates-io]

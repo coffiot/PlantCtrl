@@ -266,10 +266,10 @@ impl PlantHal {
 
         let config = esp.load_config();
 
-        println!("Init rtc driver");
+        log::info!("Init rtc driver");
         let mut rtc = Ds323x::new_ds3231(MutexDevice::new(&I2C_DRIVER));
 
-        println!("Init rtc eeprom driver");
+        log::info!("Init rtc eeprom driver");
         let eeprom = {
             Eeprom24x::new_24x32(
                 MutexDevice::new(&I2C_DRIVER),
@@ -279,10 +279,10 @@ impl PlantHal {
         let rtc_time = rtc.datetime();
         match rtc_time {
             OkStd(tt) => {
-                println!("Rtc Module reports time at UTC {}", tt);
+                log::info!("Rtc Module reports time at UTC {}", tt);
             }
             Err(err) => {
-                println!("Rtc Module could not be read {:?}", err);
+                log::info!("Rtc Module could not be read {:?}", err);
             }
         }
 

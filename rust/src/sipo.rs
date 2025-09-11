@@ -2,7 +2,9 @@
 
 use core::cell::RefCell;
 use core::mem::{self, MaybeUninit};
-use std::convert::Infallible;
+use core::convert::Infallible;
+use core::result::{Result, Result::Ok};
+use core::iter::Iterator;
 
 use hal::digital::OutputPin;
 
