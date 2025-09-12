@@ -4,6 +4,7 @@ rustflags = [
   # NOTE: May negatively impact performance of produced code
   "-C", "force-frame-pointers",
   "-Z", "stack-protector=all",
+  "-C", "link-arg=-Tlinkall.x",
 ]
 
 target = "riscv32imac-unknown-none-elf"

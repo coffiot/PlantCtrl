@@ -1,31 +1,8 @@
 [package]
-name = "plant-ctrl2"
-version = "0.1.0"
-authors = ["Empire Phoenix"]
 edition = "2021"
-resolver = "2"
-#rust-version = "1.71"
-
-[profile.dev]
-# Explicitly disable LTO which the Xtensa codegen backend has issues
-lto = false
-strip = false
-debug = true
-overflow-checks = true
-panic = "abort"
-incremental = true
-opt-level = 2
-
-
-[profile.release]
-# Explicitly disable LTO which the Xtensa codegen backend has issues
-lto = false
-strip = true
-debug = false
-overflow-checks = false
-panic = "abort"
-incremental = true
-opt-level = "z"
+name = "plant-ctrl2"
+rust-version = "1.86"
+version = "0.1.0"
 
 [package.metadata.cargo_runner]
 # The string `$TARGET_FILE` will be replaced with the path from cargo.
@@ -39,6 +16,26 @@ command = [
     "--partition-table",
     "partitions.csv"
 ]
+
+[profile.dev]
+lto = true
+strip = false
+debug = false
+overflow-checks = true
+panic = "abort"
+incremental = true
+opt-level = "z"
+
+
+[profile.release]
+# Explicitly disable LTO which the Xtensa codegen backend has issues
+lto = true
+strip = true
+debug = false
+overflow-checks = true
+panic = "abort"
+incremental = true
+opt-level = "z"
 
 
 [package.metadata.espflash]
@@ -78,28 +75,28 @@ embassy-executor = { version = "0.7.0", features = [
 ] }
 embassy-time = { version = "0.4.0", features = ["log"] }
 esp-hal-embassy = { version = "0.9.0", features = ["esp32c6", "log-04"] }
-esp-wifi = { version = "0.15.0", features = [
-    "builtin-scheduler",
-    "esp-alloc",
-    "esp32c6",
-    "log-04",
-    "smoltcp",
-    "wifi",
-] }
-smoltcp = { version = "0.12.0", default-features = false, features = [
-    "log",
-    "medium-ethernet",
-    "multicast",
-    "proto-dhcpv4",
-    "proto-dns",
-    "proto-ipv4",
-    "socket-dns",
-    "socket-icmp",
-    "socket-raw",
-    "socket-tcp",
-    "socket-udp",
-] }
-static_cell = "2.1.1"
+#esp-wifi = { version = "0.15.0", features = [
+#    "builtin-scheduler",
+#    "esp-alloc",
+#    "esp32c6",
+#    "log-04",
+#    "smoltcp",
+#    "wifi",
+#] }
+#smoltcp = { version = "0.12.0", default-features = false, features = [
+#    "log",
+#    "medium-ethernet",
+#    "multicast",
+#    "proto-dhcpv4",
+#    "proto-dns",
+#    "proto-ipv4",
+#    "socket-dns",
+#    "socket-icmp",
+#    "socket-raw",
+#    "socket-tcp",
+#    "socket-udp",
+#] }
+#static_cell = "2.1.1"
 embedded-hal = "1.0.0"
 heapless = { version = "0.8", features = ["serde"] }
 embedded-hal-bus = { version = "0.3.0" }
@@ -122,8 +119,8 @@ serde_json = { version = "1.0.143", default-features = false, features = ["alloc
 
 #timezone
 
-chrono = { version = "0.4.23", default-features = false, features = ["iana-time-zone", "alloc", "serde"] }
-chrono-tz = { version = "0.10.3", default-features = false, features = ["filter-by-regex"] }
+chrono = { version = "0.4.42", default-features = false, features = ["iana-time-zone", "alloc", "serde"] }
+chrono-tz = { version = "0.10.4", default-features = false, features = ["filter-by-regex"] }
 eeprom24x = "0.7.2"
 #url = "2.5.3"
 crc = "3.2.1"
@@ -138,18 +135,13 @@ ina219 = { version = "0.2.0" }
 embedded-storage = "=0.3.1"
 ekv = "1.0.0"
 embedded-can = "0.4.1"
-critical-section = "1.2.0"
 portable-atomic = "1.11.1"
 embassy-sync = { version = "0.7.2", features = ["log"] }
 async-trait = "0.1.89"
+bq34z100 = { version = "0.4.0", default-features = false }
 
 
 [patch.crates-io]
-#esp-idf-hal = { git = "https://github.com/esp-rs/esp-idf-hal.git" }
-#esp-idf-hal = { git = "https://github.com/empirephoenix/esp-idf-hal.git" }
-#esp-idf-sys = { git = "https://github.com/empirephoenix/esp-idf-sys.git" }
-#esp-idf-sys = { git = "https://github.com/esp-rs/esp-idf-sys.git" }
-#esp-idf-svc = { git = "https://github.com/esp-rs/esp-idf-svc.git" }
 #bq34z100 = { path = "../../bq34z100_rust" }
 
 [build-dependencies]

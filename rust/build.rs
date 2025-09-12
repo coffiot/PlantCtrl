@@ -50,6 +50,12 @@ fn linker_be_nice() {
 }
 
 fn main() {
+    //webpack();
+    //linker_be_nice();
+    let _ = EmitBuilder::builder().all_git().all_build().emit();
+}
+
+fn webpack() {
     println!("cargo:rerun-if-changed=./src/src_webpack");
     Command::new("rm")
         .arg("./src/webserver/bundle.js")
@@ -112,6 +118,4 @@ fn main() {
                 .unwrap();
         }
     }
-    linker_be_nice();
-    let _ = EmitBuilder::builder().all_git().all_build().emit();
 }
