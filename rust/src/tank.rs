@@ -1,6 +1,5 @@
-use crate::{config::TankConfig, hal::HAL};
-use anyhow::Context;
 use crate::alloc::string::{String, ToString};
+use crate::config::TankConfig;
 use serde::Serialize;
 
 const OPEN_TANK_VOLTAGE: f32 = 3.0;
