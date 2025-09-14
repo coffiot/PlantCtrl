@@ -1,6 +1,7 @@
 use crate::hal::Box;
 use alloc::string::String;
 use async_trait::async_trait;
+use core::error::Error;
 use serde::Serialize;
 
 #[async_trait]
@@ -15,6 +16,12 @@ pub trait BatteryInteraction {
     async fn state_health_percent(&mut self) -> Result<u16, BatteryError>;
     async fn bat_temperature(&mut self) -> Result<u16, BatteryError>;
     async fn get_battery_state(&mut self) -> Result<BatteryState, BatteryError>;
+}
+
+impl From<BatteryError> for anyhow::Error {
+    fn from(err: BatteryError) -> Self {
+        anyhow::anyhow!(err)
+    }
 }
 
 #[derive(Debug, Serialize)]
