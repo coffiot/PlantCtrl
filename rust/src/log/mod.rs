@@ -5,6 +5,7 @@ use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::lazy_lock::LazyLock;
 use embassy_sync::mutex::Mutex;
 use embassy_time::Instant;
+use esp_println::println;
 use log::info;
 use serde::Serialize;
 use strum_macros::IntoStaticStr;
