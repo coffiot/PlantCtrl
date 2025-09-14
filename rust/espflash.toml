@@ -1,5 +1,6 @@
-partition_table = "partitions.csv"
-[connection]
-serial = "/dev/ttyACM0"
+format = "EspIdf"
+
+[idf_format_args]
+
 [flash]
 size = "16MB"

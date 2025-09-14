@@ -1,12 +1,11 @@
 //! Serial-in parallel-out shift register
 
 use core::cell::RefCell;
-use core::mem::{self, MaybeUninit};
 use core::convert::Infallible;
-use core::result::{Result, Result::Ok};
 use core::iter::Iterator;
-
-use hal::digital::OutputPin;
+use core::mem::{self, MaybeUninit};
+use core::result::{Result, Result::Ok};
+use embedded_hal::digital::OutputPin;
 
 trait ShiftRegisterInternal {
     fn update(&self, index: usize, command: bool) -> Result<(), ()>;
