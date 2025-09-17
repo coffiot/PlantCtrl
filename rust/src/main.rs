@@ -232,8 +232,10 @@ async fn safe_main(spawner: Spawner) -> anyhow::Result<()> {
         info!("no mode override");
     }
 
-    if board.board_hal.get_config().hardware.board == INITIAL
-        && board.board_hal.get_config().network.ssid.is_none()
+    //TODO hack
+    if true
+        || (board.board_hal.get_config().hardware.board == INITIAL
+            && board.board_hal.get_config().network.ssid.is_none())
     {
         info!("No wifi configured, starting initial config mode");
 

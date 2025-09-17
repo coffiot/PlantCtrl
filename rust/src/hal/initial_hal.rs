@@ -125,11 +125,8 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
         bail!("Please configure board revision")
     }
 
-    async fn set_config(&mut self, config: PlantControllerConfig) -> anyhow::Result<()> {
+    fn set_config(&mut self, config: PlantControllerConfig) {
         self.config = config;
-        //TODO
-        //        self.esp.save_config(&self.config)?;
-        anyhow::Ok(())
     }
 
     async fn get_mptt_voltage(&mut self) -> Result<Voltage> {
