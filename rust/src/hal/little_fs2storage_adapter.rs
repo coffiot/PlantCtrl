@@ -1,8 +1,8 @@
 use embedded_storage::{ReadStorage, Storage};
 use esp_bootloader_esp_idf::partitions::FlashRegion;
 use esp_storage::FlashStorage;
-use littlefs2::consts::U1 as lfs2Array1;
-use littlefs2::consts::U512 as lfs2Array512;
+use littlefs2::consts::U512 as lfsCache;
+use littlefs2::consts::U512 as lfsLookahead;
 use littlefs2::driver::Storage as lfs2Storage;
 use littlefs2::fs::Filesystem as lfs2Filesystem;
 use littlefs2::io::Error as lfs2Error;
@@ -14,20 +14,15 @@ pub struct LittleFs2Filesystem {
 }
 
 impl lfs2Storage for LittleFs2Filesystem {
-    const READ_SIZE: usize = 512;
+    const READ_SIZE: usize = 256;
     const WRITE_SIZE: usize = 512;
-    const BLOCK_SIZE: usize = 1024; //usually optimal for flash access
-    const BLOCK_COUNT: usize = 8 * 1024 * 1024 / 1024; //8mb in 32kb blocks
+    const BLOCK_SIZE: usize = 512; //usually optimal for flash access
+    const BLOCK_COUNT: usize = 8 * 1024 * 1024 / 512; //8mb in 32kb blocks
     const BLOCK_CYCLES: isize = 100;
-    type CACHE_SIZE = lfs2Array512;
-    type LOOKAHEAD_SIZE = lfs2Array1;
+    type CACHE_SIZE = lfsCache;
+    type LOOKAHEAD_SIZE = lfsLookahead;
 
     fn read(&mut self, off: usize, buf: &mut [u8]) -> lfs2Result<usize> {
-        info!(
-            "Littlefs2Filesystem read at offset {} with len {}",
-            off,
-            buf.len()
-        );
         let read_size: usize = Self::READ_SIZE;
         assert_eq!(off % read_size, 0);
         assert_eq!(buf.len() % read_size, 0);
