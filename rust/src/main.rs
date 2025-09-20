@@ -1,6 +1,7 @@
 #![no_std]
 #![no_main]
 #![feature(never_type)]
+#![feature(string_from_utf8_lossy_owned)]
 #![deny(
     clippy::mem_forget,
     reason = "mem::forget is generally not safe to do with esp_hal types, especially those \
@@ -35,9 +36,11 @@ use esp_hal::rom::ets_delay_us;
 use esp_hal::system::software_reset;
 use esp_println::{logger, println};
 use hal::battery::BatteryState;
-use log::{log, LogMessage};
+use log::{ LogMessage};
 use plant_state::PlantState;
 use serde::{Deserialize, Serialize};
+use crate::hal::esp_time;
+use crate::log::LOG_ACCESS;
 
 #[no_mangle]
 extern "C" fn custom_halt() -> ! {
@@ -180,6 +183,7 @@ async fn safe_main(spawner: Spawner) -> anyhow::Result<()> {
     let _ota_state_string = "unknown";
 
     board.board_hal.general_fault(false).await;
+    let time = esp_time().await;
     let cur = board
         .board_hal
         .get_rtc_module()
@@ -188,19 +192,19 @@ async fn safe_main(spawner: Spawner) -> anyhow::Result<()> {
         .or_else(|err| {
             info!("rtc module error: {:?}", err);
             board.board_hal.general_fault(true);
-            anyhow::Ok(board.board_hal.get_esp().time())
+            anyhow::Ok(time)
         })?;
     //check if we know the time current > 2020 (plausibility checks, this code is newer than 2020)
     if cur.year() < 2020 {
         to_config = true;
-        log(LogMessage::YearInplausibleForceConfig, 0, 0, "", "").await;
+        LOG_ACCESS.lock().await.log(LogMessage::YearInplausibleForceConfig, 0, 0, "", "").await;
     }
 
     info!("cur is {}", cur);
     update_charge_indicator(&mut board).await;
     println!("faul led3");
     if board.board_hal.get_esp().get_restart_to_conf() {
-        log(LogMessage::ConfigModeSoftwareOverride, 0, 0, "", "").await;
+        LOG_ACCESS.lock().await.log(LogMessage::ConfigModeSoftwareOverride, 0, 0, "", "").await;
         for _i in 0..2 {
             board.board_hal.general_fault(true).await;
             Timer::after_millis(100).await;
@@ -212,7 +216,7 @@ async fn safe_main(spawner: Spawner) -> anyhow::Result<()> {
         board.board_hal.get_esp().set_restart_to_conf(false);
     } else if board.board_hal.get_esp().mode_override_pressed() {
         board.board_hal.general_fault(true).await;
-        log(LogMessage::ConfigModeButtonOverride, 0, 0, "", "").await;
+        LOG_ACCESS.lock().await.log(LogMessage::ConfigModeButtonOverride, 0, 0, "", "").await;
         for _i in 0..5 {
             board.board_hal.general_fault(true).await;
             Timer::after_millis(100).await;
@@ -293,7 +297,7 @@ async fn safe_main(spawner: Spawner) -> anyhow::Result<()> {
         let _ = publish_mppt_state(&mut board).await;
     }
 
-    log(
+    LOG_ACCESS.lock().await.log(
         LogMessage::StartupInfo,
         matches!(network_mode, NetworkMode::WIFI { .. }) as u32,
         matches!(
@@ -307,8 +311,8 @@ async fn safe_main(spawner: Spawner) -> anyhow::Result<()> {
             .to_string()
             .as_str(),
         "",
-    )
-    .await;
+    ).await
+    ;
 
     if to_config {
         //check if client or ap mode and init Wi-Fi
@@ -319,7 +323,7 @@ async fn safe_main(spawner: Spawner) -> anyhow::Result<()> {
         let board = BOARD_ACCESS.get().await.lock().await;
         wait_infinity(board, WaitType::ConfigButton, reboot_now.clone()).await;
     } else {
-        log(LogMessage::NormalRun, 0, 0, "", "").await;
+        LOG_ACCESS.lock().await.log(LogMessage::NormalRun, 0, 0, "", "").await;
     }
 
     let _dry_run = false;
@@ -658,14 +662,14 @@ pub async fn do_secure_pump(
                     let high_current = current_ma > plant_config.max_pump_current_ma;
                     if high_current {
                         if first_error {
-                            log(
+                            LOG_ACCESS.lock().await.log(
                                 LogMessage::PumpOverCurrent,
                                 plant_id as u32 + 1,
                                 current_ma as u32,
                                 plant_config.max_pump_current_ma.to_string().as_str(),
                                 step.to_string().as_str(),
-                            )
-                            .await;
+                            ).await
+                            ;
                             board.board_hal.general_fault(true).await;
                             board.board_hal.fault(plant_id, true).await?;
                             if !plant_config.ignore_current_error {
@@ -678,14 +682,14 @@ pub async fn do_secure_pump(
                     let low_current = current_ma < plant_config.min_pump_current_ma;
                     if low_current {
                         if first_error {
-                            log(
+                            LOG_ACCESS.lock().await.log(
                                 LogMessage::PumpOpenLoopCurrent,
                                 plant_id as u32 + 1,
                                 current_ma as u32,
                                 plant_config.min_pump_current_ma.to_string().as_str(),
                                 step.to_string().as_str(),
-                            )
-                            .await;
+                            ).await
+                            ;
                             board.board_hal.general_fault(true).await;
                             board.board_hal.fault(plant_id, true).await?;
                             if !plant_config.ignore_current_error {
@@ -699,14 +703,14 @@ pub async fn do_secure_pump(
                 Err(err) => {
                     if !plant_config.ignore_current_error {
                         info!("Error getting pump current: {}", err);
-                        log(
+                        LOG_ACCESS.lock().await.log(
                             LogMessage::PumpMissingSensorCurrent,
                             plant_id as u32,
                             0,
                             "",
                             "",
-                        )
-                        .await;
+                        ).await
+                        ;
                         error = true;
                         break;
                     } else {
@@ -1058,7 +1062,7 @@ async fn wait_infinity(
                 .lock()
                 .await
                 .board_hal
-                .deep_sleep(1);
+                .deep_sleep(0).await;
         }
     }
 }
