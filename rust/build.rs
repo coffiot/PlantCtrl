@@ -58,7 +58,7 @@ fn main() {
 fn webpack() {
     //println!("cargo:rerun-if-changed=./src/src_webpack");
     Command::new("rm")
-        .arg("./src/webserver/bundle.js")
+        .arg("./src/webserver/bundle.js.gz")
         .output()
         .unwrap();
 
@@ -81,14 +81,14 @@ fn webpack() {
             let _ = Command::new("cmd")
                 .arg("/K")
                 .arg("move")
-                .arg("./src_webpack/bundle.js")
+                .arg("./src_webpack/bundle.js.gz")
                 .arg("./src/webserver")
                 .output()
                 .unwrap();
             let _ = Command::new("cmd")
                 .arg("/K")
                 .arg("move")
-                .arg("./src_webpack/index.html")
+                .arg("./src_webpack/index.html.gz")
                 .arg("./src/webserver")
                 .output()
                 .unwrap();
@@ -107,12 +107,12 @@ fn webpack() {
 
             // move webpack results to rust webserver src
             let _ = Command::new("mv")
-                .arg("./src_webpack/bundle.js")
+                .arg("./src_webpack/bundle.js.gz")
                 .arg("./src/webserver")
                 .output()
                 .unwrap();
             let _ = Command::new("mv")
-                .arg("./src_webpack/index.html")
+                .arg("./src_webpack/index.html.gz")
                 .arg("./src/webserver")
                 .output()
                 .unwrap();

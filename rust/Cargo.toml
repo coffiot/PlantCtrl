@@ -26,25 +26,14 @@ command = [
     "partitions.csv"
 ]
 
-[profile.dev]
-lto = true
-strip = false
-debug = false
-overflow-checks = true
-panic = "abort"
-incremental = true
-opt-level = 3
 
-
-[profile.release]
-# Explicitly disable LTO which the Xtensa codegen backend has issues
-lto = true
+lto = "fat"
 strip = true
 debug = false
 overflow-checks = true
 panic = "abort"
 incremental = true
-opt-level = 3
+opt-level = "z"
 
 
 [package.metadata.espflash]
@@ -61,7 +50,7 @@ esp-hal = { version = "=1.0.0-rc.0", features = [
 ] }
 log = "0.4.27"
 
-embassy-net = { version = "0.7.0", features = [
+embassy-net = { version = "0.7.1", default-features = false, features = [
     "dhcpv4",
     "log",
     "medium-ethernet",
@@ -83,9 +72,9 @@ esp-println = { version = "0.15.0", features = ["esp32c6", "log-04"] }
 # for more networking protocol support see https://crates.io/crates/edge-net
 embassy-executor = { version = "0.7.0", features = [
     "log",
-    "task-arena-size-131072"
+    "task-arena-size-98304"
 ] }
-embassy-time = { version = "0.5.0", features = ["log"] }
+embassy-time = { version = "0.5.0", features = ["log"], default-features = false }
 esp-hal-embassy = { version = "0.9.0", features = ["esp32c6", "log-04"] }
 esp-storage = { version = "0.7.0", features = ["esp32c6"] }
 
@@ -117,14 +106,9 @@ heapless = { version = "0.8", features = ["serde"] }
 embedded-hal-bus = { version = "0.3.0" }
 
 #Hardware additional driver
-#ds18b20 = "0.1.1"
-#bq34z100 = { version = "0.3.0", default-features = false }
-one-wire-bus = "0.1.1"
-ds323x = "0.6.0"
 
-#pure code dependencies
-#once_cell = "1.19.0"
-anyhow = { version = "1.0.75", default-features = false }
+#bq34z100 = { version = "0.3.0", default-features = false }
+onewire = "0.4.0"
 #strum = { version = "0.27.0", default-feature = false, features = ["derive"] }
 measurements = "0.11.0"
 
@@ -156,7 +140,7 @@ edge-http = { version = "0.6.1", features = ["log"] }
 littlefs2 = { version = "0.6.1", features = ["c-stubs", "alloc"] }
 littlefs2-core = "0.1.1"
 bytemuck = { version = "1.23.2", features = ["derive", "min_const_generics", "pod_saturating", "extern_crate_alloc"] }
-
+deranged = "0.5.3"
 
 [patch.crates-io]
 #bq34z100 = { path = "../../bq34z100_rust" }
