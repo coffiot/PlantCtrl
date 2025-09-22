@@ -10,6 +10,7 @@ use esp_hal::i2c::master::ConfigError;
 use esp_wifi::wifi::WifiError;
 use littlefs2_core::PathError;
 use onewire::Error;
+use pca9535::ExpanderError;
 
 //All error superconstruct
 #[derive(Debug)]
@@ -54,6 +55,9 @@ pub enum FatError {
     Eeprom24x {
         error: String,
     },
+    ExpanderError {
+        error: String,
+    },
 }
 
 pub type FatResult<T> = Result<T, FatError>;
@@ -81,6 +85,7 @@ impl fmt::Display for FatError {
             FatError::I2CConfigError { error } => write!(f, "I2CConfigError {:?}", error),
             FatError::DS323 { error } => write!(f, "DS323 {:?}", error),
             FatError::Eeprom24x { error } => write!(f, "Eeprom24x {:?}", error),
+            FatError::ExpanderError { error } => write!(f, "ExpanderError {:?}", error),
         }
     }
 }
@@ -178,7 +183,7 @@ impl From<Utf8Error> for FatError {
 impl<E: core::fmt::Debug> From<edge_http::io::Error<E>> for FatError {
     fn from(value: edge_http::io::Error<E>) -> Self {
         FatError::String {
-            error: format!("HttpIoError {:?}", value),
+            error: format!("{:?}", value),
         }
     }
 }
@@ -186,7 +191,7 @@ impl<E: core::fmt::Debug> From<edge_http::io::Error<E>> for FatError {
 impl<E: core::fmt::Debug> From<ds323x::Error<E>> for FatError {
     fn from(value: ds323x::Error<E>) -> Self {
         FatError::DS323 {
-            error: format!("Ds323xError {:?}", value),
+            error: format!("{:?}", value),
         }
     }
 }
@@ -194,7 +199,15 @@ impl<E: core::fmt::Debug> From<ds323x::Error<E>> for FatError {
 impl<E: core::fmt::Debug> From<eeprom24x::Error<E>> for FatError {
     fn from(value: eeprom24x::Error<E>) -> Self {
         FatError::Eeprom24x {
-            error: format!("Eeprom24xError {:?}", value),
+            error: format!("{:?}", value),
+        }
+    }
+}
+
+impl<E: core::fmt::Debug> From<ExpanderError<I2cDeviceError<E>>> for FatError {
+    fn from(value: ExpanderError<I2cDeviceError<E>>) -> Self {
+        FatError::ExpanderError {
+            error: format!("{:?}", value),
         }
     }
 }
@@ -202,7 +215,7 @@ impl<E: core::fmt::Debug> From<eeprom24x::Error<E>> for FatError {
 impl From<bincode::error::DecodeError> for FatError {
     fn from(value: bincode::error::DecodeError) -> Self {
         FatError::Eeprom24x {
-            error: format!("Eeprom24xError {:?}", value),
+            error: format!("{:?}", value),
         }
     }
 }
@@ -210,7 +223,7 @@ impl From<bincode::error::DecodeError> for FatError {
 impl From<bincode::error::EncodeError> for FatError {
     fn from(value: bincode::error::EncodeError) -> Self {
         FatError::Eeprom24x {
-            error: format!("Eeprom24xError {:?}", value),
+            error: format!("{:?}", value),
         }
     }
 }
