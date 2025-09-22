@@ -111,6 +111,7 @@ embedded-hal-bus = { version = "0.3.0" }
 onewire = "0.4.0"
 #strum = { version = "0.27.0", default-feature = false, features = ["derive"] }
 measurements = "0.11.0"
+ds323x = "0.6.0"
 
 #json
 serde = { version = "1.0.219", features = ["derive", "alloc"], default-features = false }
@@ -141,6 +142,8 @@ littlefs2 = { version = "0.6.1", features = ["c-stubs", "alloc"] }
 littlefs2-core = "0.1.1"
 bytemuck = { version = "1.23.2", features = ["derive", "min_const_generics", "pod_saturating", "extern_crate_alloc"] }
 deranged = "0.5.3"
+embassy-embedded-hal = "0.5.0"
+bincode = { version = "2.0.1", default-features = false, features = ["derive"] }
 
 [patch.crates-io]
 #bq34z100 = { path = "../../bq34z100_rust" }

@@ -1,3 +1,4 @@
+use crate::hal::Box;
 use crate::FatError::{FatError, FatResult};
 use alloc::string::String;
 use async_trait::async_trait;
