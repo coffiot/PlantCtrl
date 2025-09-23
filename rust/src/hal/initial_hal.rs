@@ -1,8 +1,6 @@
+use crate::alloc::boxed::Box;
 use crate::hal::esp::Esp;
 use crate::hal::rtc::{BackupHeader, RTCModuleInteraction};
-use alloc::vec::Vec;
-//use crate::hal::water::TankSensor;
-use crate::alloc::boxed::Box;
 use crate::hal::water::TankSensor;
 use crate::hal::{BoardInteraction, FreePeripherals, Sensor};
 use crate::FatError::{FatError, FatResult};
@@ -32,15 +30,15 @@ impl RTCModuleInteraction for NoRTC {
         bail!("Please configure board revision")
     }
 
-    async fn get_backup_config(&mut self, chunk: usize) -> FatResult<([u8; 32], usize, u16)> {
+    async fn get_backup_config(&mut self, _chunk: usize) -> FatResult<([u8; 32], usize, u16)> {
         bail!("Please configure board revision")
     }
 
-    async fn backup_config(&mut self, offset: usize, bytes: &[u8]) -> FatResult<()> {
+    async fn backup_config(&mut self, _offset: usize, _bytes: &[u8]) -> FatResult<()> {
         bail!("Please configure board revision")
     }
 
-    async fn backup_config_finalize(&mut self, crc: u16, length: usize) -> FatResult<()> {
+    async fn backup_config_finalize(&mut self, _crc: u16, _length: usize) -> FatResult<()> {
         bail!("Please configure board revision")
     }
 

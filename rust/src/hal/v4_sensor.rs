@@ -7,11 +7,10 @@ use alloc::string::ToString;
 use async_trait::async_trait;
 use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
-use embassy_time::{Delay, Timer};
+use embassy_time::Timer;
 use esp_hal::i2c::master::I2c;
 use esp_hal::twai::Twai;
-use esp_hal::{Blocking, DriverMode};
-use log::log;
+use esp_hal::Blocking;
 use pca9535::{GPIOBank, Pca9535Immediate, StandardExpanderInterface};
 
 const REPEAT_MOIST_MEASURE: usize = 10;
