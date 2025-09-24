@@ -94,10 +94,10 @@ impl fmt::Display for FatError {
 #[macro_export]
 macro_rules! bail {
     ($msg:literal $(,)?) => {
-        return $crate::FatError::fat_bail($msg)
+        return $crate::fat_error::fat_bail($msg)
     };
     ($fmt:literal, $($arg:tt)*) => {
-        return $crate::FatError::fat_bail(&alloc::format!($fmt, $($arg)*))
+        return $crate::fat_error::fat_bail(&alloc::format!($fmt, $($arg)*))
     };
 }
 

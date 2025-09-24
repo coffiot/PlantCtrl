@@ -1,5 +1,5 @@
 use crate::hal::Box;
-use crate::FatError::{FatError, FatResult};
+use crate::fat_error::{FatError, FatResult};
 use alloc::string::String;
 use async_trait::async_trait;
 use bq34z100::{Bq34z100g1, Bq34z100g1Driver, Flags};

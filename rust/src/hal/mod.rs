@@ -84,7 +84,7 @@ use crate::hal::battery::{print_battery_bq34z100, BQ34Z100G1};
 use crate::hal::little_fs2storage_adapter::LittleFs2Filesystem;
 use crate::hal::water::TankSensor;
 use crate::log::LOG_ACCESS;
-use crate::FatError::FatError;
+use crate::fat_error::FatError;
 use embassy_sync::mutex::Mutex;
 use embassy_sync::once_lock::OnceLock;
 use esp_alloc as _;
@@ -140,7 +140,7 @@ pub trait BoardInteraction<'a> {
 
     fn is_day(&self) -> bool;
     //should be multsampled
-    fn light(&mut self, enable: bool) -> Result<(), FatError>;
+    async fn light(&mut self, enable: bool) -> Result<(), FatError>;
     async fn pump(&mut self, plant: usize, enable: bool) -> Result<(), FatError>;
     async fn pump_current(&mut self, plant: usize) -> Result<Current, FatError>;
     async fn fault(&mut self, plant: usize, enable: bool) -> Result<(), FatError>;

@@ -1,6 +1,6 @@
 use crate::bail;
 use crate::hal::{ADC1, TANK_MULTI_SAMPLE};
-use crate::FatError::FatError;
+use crate::fat_error::FatError;
 use embassy_time::Timer;
 use esp_hal::analog::adc::{Adc, AdcConfig, AdcPin, Attenuation};
 use esp_hal::delay::Delay;

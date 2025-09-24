@@ -1,7 +1,7 @@
 use crate::hal::Box;
 use crate::hal::Sensor;
 use crate::log::{LogMessage, LOG_ACCESS};
-use crate::FatError::FatResult;
+use crate::fat_error::{FatError, FatResult};
 use alloc::format;
 use alloc::string::ToString;
 use async_trait::async_trait;
@@ -121,8 +121,8 @@ impl SensorInteraction for SensorImpl {
                 let median = results[mid];
                 Ok(median)
             }
-            SensorImpl::CanBus { .. } => {
-                todo!()
+            SensorImpl::CanBus { twai } => {
+                Err(FatError::String {error: "Not yet implemented".to_string()})
             }
         }
     }

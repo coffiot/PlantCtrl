@@ -255,11 +255,12 @@ export class Controller {
             method: "POST",
             body: json,
         })
-            .then(response => response.text())
-            .then(text => statusCallback(text))
-        controller.progressview.removeProgress("set_config")
-        //load from remote to be clean
-        controller.downloadConfig()
+          .then(response => response.text())
+          .then(text => statusCallback(text))
+          .then( _ => {
+            controller.progressview.removeProgress("set_config");
+            setTimeout(() => { controller.downloadConfig() }, 250)
+          })
     }
 
     async backupConfig(json: string): Promise<string> {

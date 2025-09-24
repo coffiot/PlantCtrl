@@ -1,5 +1,5 @@
 use crate::hal::Box;
-use crate::FatError::FatResult;
+use crate::fat_error::FatResult;
 use async_trait::async_trait;
 use bincode::config::Configuration;
 use bincode::{config, Decode, Encode};
