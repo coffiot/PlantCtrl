@@ -56,6 +56,8 @@ embassy-net = { version = "0.7.1", default-features = false, features = [
     "medium-ethernet",
     "tcp",
     "udp",
+    "proto-ipv4",
+    "dns"
 ] }
 embedded-io = "0.6.1"
 embedded-io-async = "0.6.1"
@@ -93,6 +95,7 @@ smoltcp = { version = "0.12.0", default-features = false, features = [
     "medium-ethernet",
     "multicast",
     "proto-dhcpv4",
+    "proto-ipv6",
     "proto-dns",
     "proto-ipv4",
     "socket-dns",
@@ -118,7 +121,6 @@ ds323x = "0.6.0"
 serde = { version = "1.0.219", features = ["derive", "alloc"], default-features = false }
 serde_json = { version = "1.0.143", default-features = false, features = ["alloc"] }
 
-#timezone
 chrono = { version = "0.4.42", default-features = false, features = ["iana-time-zone", "alloc", "serde"] }
 chrono-tz = { version = "0.10.4", default-features = false, features = ["filter-by-regex"] }
 eeprom24x = "0.7.2"
@@ -128,8 +130,6 @@ unit-enum = "1.4.1"
 pca9535 = { version = "2.0.0" }
 ina219 = { version = "0.2.0" }
 embedded-storage = "=0.3.1"
-ekv = "1.0.0"
-embedded-can = "0.4.1"
 portable-atomic = "1.11.1"
 embassy-sync = { version = "0.7.2", features = ["log"] }
 async-trait = "0.1.89"
@@ -145,6 +145,7 @@ bytemuck = { version = "1.23.2", features = ["derive", "min_const_generics", "po
 deranged = "0.5.3"
 embassy-embedded-hal = "0.5.0"
 bincode = { version = "2.0.1", default-features = false, features = ["derive"] }
+sntpc = { version = "0.6.0", default-features = false, features = ["log", "embassy-socket", "embassy-socket-ipv6"] }
 
 [patch.crates-io]
 #bq34z100 = { path = "../../bq34z100_rust" }
