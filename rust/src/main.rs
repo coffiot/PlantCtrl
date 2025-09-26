@@ -166,10 +166,10 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
     board.board_hal.general_fault(false).await;
     let cur = match board.board_hal.get_rtc_module().get_rtc_time().await {
         Ok(value) => {
-            TIME_ACCESS
-                .get()
-                .await
-                .set_current_time_us(value.timestamp_micros() as u64);
+            {
+                let mut guard = TIME_ACCESS.get().await.lock().await;
+                guard.set_current_time_us(value.timestamp_micros() as u64);
+            }
             value
         }
         Err(err) => {
@@ -396,10 +396,10 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
             _water_frozen = true;
         }
     }
+    info!("Water temp is {}", water_temp.unwrap_or(0.));
 
     //publish_tank_state(&tank_state, &water_temp).await;
 
-    board = BOARD_ACCESS.get().await.lock().await;
     let _plantstate: [PlantState; PLANT_COUNT] = [
         PlantState::read_hardware_state(0, &mut board).await,
         PlantState::read_hardware_state(1, &mut board).await,
@@ -410,6 +410,8 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         PlantState::read_hardware_state(6, &mut board).await,
         PlantState::read_hardware_state(7, &mut board).await,
     ];
+
+
     //publish_plant_states(&timezone_time.clone(), &plantstate).await;
 
     // let pump_required = plantstate
@@ -481,6 +483,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
     //     }
     // }
 
+    info!("state of charg");
     let is_day = board.board_hal.is_day();
     let state_of_charge = board
         .board_hal
@@ -497,10 +500,12 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         .await
         .unwrap_or(BatteryState::Unknown);
 
+    info!("Battery state is {:?}", battery_state);
     let mut light_state = LightState {
         enabled: board.board_hal.get_config().night_lamp.enabled,
         ..Default::default()
     };
+    info!("Light state is {:?}", light_state);
     if light_state.enabled {
         light_state.is_day = is_day;
         light_state.out_of_work_hour = !in_time_range(
@@ -603,6 +608,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         .mqtt_publish("/state", "sleep".as_bytes())
         .await;
 
+    info!("Go to sleep for {} minutes", deep_sleep_duration_minutes);
     //determine next event
     //is light out of work trigger soon?
     //is battery low ??
