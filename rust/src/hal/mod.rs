@@ -422,7 +422,9 @@ impl PlantHal {
                 SocResetReason::CoreEfuseCrc => "core efuse crc",
                 SocResetReason::CoreUsbUart => {
                     //TODO still required? or via button ignore? to_config_mode = true;
+                    to_config_mode = true;
                     "core usb uart"
+
                 }
                 SocResetReason::CoreUsbJtag => "core usb jtag",
                 SocResetReason::Cpu0JtagCpu => "cpu0 jtag cpu",

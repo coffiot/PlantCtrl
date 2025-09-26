@@ -62,7 +62,8 @@ pub struct NoBatteryMonitor {}
 #[async_trait]
 impl BatteryInteraction for NoBatteryMonitor {
     async fn state_charge_percent(&mut self) -> FatResult<f32> {
-        Err(FatError::NoBatteryMonitor)
+        // No monitor configured: assume full battery for lightstate logic
+        Ok(100.0)
     }
 
     async fn remaining_milli_ampere_hour(&mut self) -> FatResult<u16> {
