@@ -119,7 +119,7 @@ where
     let mut offset = 0_usize;
     let mut buf = [0_u8; 32];
 
-    let mut checksum = crate::hal::rtc::X25.digest();
+    let mut checksum = X25.digest();
 
     let mut counter = 0;
     loop {

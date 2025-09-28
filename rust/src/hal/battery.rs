@@ -1,5 +1,5 @@
-use crate::hal::Box;
 use crate::fat_error::{FatError, FatResult};
+use crate::hal::Box;
 use alloc::string::String;
 use async_trait::async_trait;
 use bq34z100::{Bq34z100g1, Bq34z100g1Driver, Flags};
@@ -42,14 +42,6 @@ pub enum BatteryError {
     NoBatteryMonitor,
     CommunicationError(String),
 }
-
-// impl From<Bq34Z100Error<esp_idf_hal::i2c::I2cError>> for BatteryError {
-//     fn from(err: Bq34Z100Error<esp_idf_hal::i2c::I2cError>) -> Self {
-//         BatteryError::CommunicationError(
-//             anyhow!("failed to communicate with battery monitor: {:?}", err).to_string(),
-//         )
-//     }
-// }
 
 #[derive(Debug, Serialize)]
 pub enum BatteryState {

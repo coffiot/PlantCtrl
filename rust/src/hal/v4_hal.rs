@@ -10,7 +10,6 @@ use async_trait::async_trait;
 use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_time::Timer;
-use esp_hal::analog::adc::{Adc, AdcConfig, Attenuation};
 use esp_hal::{twai, Blocking};
 //use embedded_hal_bus::i2c::MutexDevice;
 use crate::bail;
@@ -135,10 +134,6 @@ pub struct V4<'a> {
     sensor: SensorImpl,
     extra1: Output<'a>,
     extra2: Output<'a>,
-}
-
-struct InputOutput<'a> {
-    pin: Flex<'a>,
 }
 
 pub(crate) async fn create_v4(
@@ -346,7 +341,7 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
 
     async fn deep_sleep(&mut self, duration_in_ms: u64) -> ! {
         self.awake.set_low();
-        //self.charger.power_save();
+        self.charger.power_save();
         let rtc = TIME_ACCESS.get().await.lock().await;
         self.esp.deep_sleep(duration_in_ms, rtc);
     }

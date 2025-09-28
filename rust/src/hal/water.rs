@@ -1,6 +1,6 @@
 use crate::bail;
-use crate::hal::{ADC1, TANK_MULTI_SAMPLE};
 use crate::fat_error::FatError;
+use crate::hal::{ADC1, TANK_MULTI_SAMPLE};
 use embassy_time::Timer;
 use esp_hal::analog::adc::{Adc, AdcConfig, AdcPin, Attenuation};
 use esp_hal::delay::Delay;
@@ -9,7 +9,6 @@ use esp_hal::pcnt::unit::Unit;
 use esp_hal::peripherals::GPIO5;
 use esp_hal::Blocking;
 use esp_println::println;
-use littlefs2::object_safe::DynStorage;
 use onewire::{ds18b20, Device, DeviceSearch, OneWire, DS18B20};
 
 pub struct TankSensor<'a> {
@@ -34,7 +33,7 @@ impl<'a> TankSensor<'a> {
 
         let mut adc1_config = AdcConfig::new();
         let tank_pin = adc1_config.enable_pin(gpio5, Attenuation::_11dB);
-        let mut tank_channel = Adc::new(adc1, adc1_config);
+        let tank_channel = Adc::new(adc1, adc1_config);
 
         let one_wire_bus = OneWire::new(one_wire_pin, false);
 
@@ -154,9 +153,7 @@ impl<'a> TankSensor<'a> {
 
         let mut store = [0_u16; TANK_MULTI_SAMPLE];
         for multisample in 0..TANK_MULTI_SAMPLE {
-            let mut asy = (&mut self.tank_channel);
-
-            let value = asy.read_oneshot(&mut self.tank_pin);
+            let value = self.tank_channel.read_oneshot(&mut self.tank_pin);
             //force yield
             Timer::after_millis(10).await;
             store[multisample] = value.unwrap();

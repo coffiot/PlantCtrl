@@ -1,6 +1,6 @@
 use crate::fat_error::{FatError, FatResult};
 use crate::hal::{esp_time, PLANT_COUNT};
-use crate::log::{LogMessage, LOG_ACCESS};
+use crate::log::LogMessage;
 use crate::plant_state::{MoistureSensorState, PlantState};
 use crate::tank::determine_tank_state;
 use crate::{get_version, BOARD_ACCESS};
@@ -11,7 +11,6 @@ use chrono_tz::Tz;
 use core::str::FromStr;
 use edge_http::io::server::Connection;
 use embedded_io_async::{Read, Write};
-use log::info;
 use serde::Serialize;
 
 #[derive(Serialize, Debug)]

@@ -1,5 +1,5 @@
 //! Serial-in parallel-out shift register
-
+#![allow(warnings)]
 use core::cell::RefCell;
 use core::convert::Infallible;
 use core::iter::Iterator;
