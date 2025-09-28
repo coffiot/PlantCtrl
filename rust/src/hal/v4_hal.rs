@@ -1,6 +1,6 @@
 use crate::config::PlantControllerConfig;
 use crate::hal::battery::BatteryInteraction;
-use crate::hal::esp::Esp;
+use crate::hal::esp::{hold_disable, hold_enable, Esp};
 use crate::hal::rtc::RTCModuleInteraction;
 use crate::hal::water::TankSensor;
 use crate::hal::{BoardInteraction, FreePeripherals, Sensor, I2C_DRIVER, PLANT_COUNT, TIME_ACCESS};
@@ -14,8 +14,9 @@ use esp_hal::analog::adc::{Adc, AdcConfig, Attenuation};
 use esp_hal::{twai, Blocking};
 //use embedded_hal_bus::i2c::MutexDevice;
 use crate::bail;
-use crate::hal::v4_sensor::{SensorImpl, SensorInteraction};
 use crate::fat_error::{FatError, FatResult};
+use crate::hal::v4_sensor::{SensorImpl, SensorInteraction};
+use crate::log::{LogMessage, LOG_ACCESS};
 use esp_hal::gpio::{Flex, Input, InputConfig, Level, Output, OutputConfig, Pull};
 use esp_hal::i2c::master::I2c;
 use esp_hal::pcnt::Pcnt;
@@ -28,23 +29,6 @@ use ina219::SyncIna219;
 use measurements::Resistance;
 use measurements::{Current, Voltage};
 use pca9535::{GPIOBank, Pca9535Immediate, StandardExpanderInterface};
-use crate::log::{LogMessage, LOG_ACCESS};
-
-// Minimal esp-idf equivalent for gpio_hold on esp32c6 via ROM functions
-extern "C" {
-    fn gpio_pad_hold(gpio_num: u32);
-    fn gpio_pad_unhold(gpio_num: u32);
-}
-
-#[inline(always)]
-fn hold_enable(gpio_num: u8) {
-    unsafe { gpio_pad_hold(gpio_num as u32) }
-}
-
-#[inline(always)]
-fn hold_disable(gpio_num: u8) {
-    unsafe { gpio_pad_unhold(gpio_num as u32) }
-}
 
 const MPPT_CURRENT_SHUNT_OHMS: f64 = 0.05_f64;
 const TWAI_BAUDRATE: twai::BaudRate = twai::BaudRate::B125K;
@@ -356,7 +340,7 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
         &mut self.rtc_module
     }
 
-    fn set_charge_indicator(&mut self, charging: bool) -> Result<(), FatError> {
+    async fn set_charge_indicator(&mut self, charging: bool) -> Result<(), FatError> {
         self.charger.set_charge_indicator(charging)
     }
 
@@ -435,11 +419,11 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
     }
 
     async fn test(&mut self) -> Result<(), FatError> {
-         self.general_fault(true).await;
+        self.general_fault(true).await;
         Timer::after_millis(100).await;
-         self.general_fault(false).await;
+        self.general_fault(false).await;
         Timer::after_millis(500).await;
-         self.light(true).await?;
+        self.light(true).await?;
         Timer::after_millis(500).await;
         self.light(false).await?;
         Timer::after_millis(500).await;
@@ -449,25 +433,29 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
             self.fault(i, false).await?;
             Timer::after_millis(500).await;
         }
-         for i in 0..PLANT_COUNT {
-             self.pump(i, true).await?;
-             Timer::after_millis(100).await;
-             self.pump(i, false).await?;
-             Timer::after_millis(100).await;
-         }
-         for plant in 0..PLANT_COUNT {
-             let a = self.measure_moisture_hz(plant, Sensor::A).await;
-             let b = self.measure_moisture_hz(plant, Sensor::B).await;
-             let aa = match a {
-                 Ok(a) => a as u32,
-                 Err(_) => u32::MAX,
-             };
-             let bb = match b {
-                 Ok(b) => b as u32,
-                 Err(_) => u32::MAX,
-             };
-             LOG_ACCESS.lock().await.log(LogMessage::TestSensor, aa, bb, &plant.to_string(), "").await;
-         }
+        for i in 0..PLANT_COUNT {
+            self.pump(i, true).await?;
+            Timer::after_millis(100).await;
+            self.pump(i, false).await?;
+            Timer::after_millis(100).await;
+        }
+        for plant in 0..PLANT_COUNT {
+            let a = self.measure_moisture_hz(plant, Sensor::A).await;
+            let b = self.measure_moisture_hz(plant, Sensor::B).await;
+            let aa = match a {
+                Ok(a) => a as u32,
+                Err(_) => u32::MAX,
+            };
+            let bb = match b {
+                Ok(b) => b as u32,
+                Err(_) => u32::MAX,
+            };
+            LOG_ACCESS
+                .lock()
+                .await
+                .log(LogMessage::TestSensor, aa, bb, &plant.to_string(), "")
+                .await;
+        }
         Timer::after_millis(10).await;
         Ok(())
     }

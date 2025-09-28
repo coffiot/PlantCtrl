@@ -28,7 +28,10 @@ use esp_bootloader_esp_idf::ota::{Ota, OtaImageState};
 use esp_bootloader_esp_idf::partitions::FlashRegion;
 use esp_hal::gpio::{Input, InputConfig, Pull, RtcPinWithResistors};
 use esp_hal::rng::Rng;
-use esp_hal::rtc_cntl::{sleep::{TimerWakeupSource, WakeupLevel}, Rtc};
+use esp_hal::rtc_cntl::{
+    sleep::{TimerWakeupSource, WakeupLevel},
+    Rtc,
+};
 use esp_hal::system::software_reset;
 use esp_println::println;
 use esp_storage::FlashStorage;
@@ -78,12 +81,28 @@ pub struct FileSystemSizeInfo {
 pub struct MqttClient<'a> {
     dummy: PhantomData<&'a ()>,
     //mqtt_client: EspMqttClient<'a>,
-    base_topic: heapless::String<64>,
+    base_topic: String,
 }
 
 #[derive(Copy, Clone, Default)]
 struct Timestamp {
     stamp: DateTime<Utc>,
+}
+
+// Minimal esp-idf equivalent for gpio_hold on esp32c6 via ROM functions
+extern "C" {
+    fn gpio_pad_hold(gpio_num: u32);
+    fn gpio_pad_unhold(gpio_num: u32);
+}
+
+#[inline(always)]
+pub fn hold_enable(gpio_num: u8) {
+    unsafe { gpio_pad_hold(gpio_num as u32) }
+}
+
+#[inline(always)]
+pub fn hold_disable(gpio_num: u8) {
+    unsafe { gpio_pad_unhold(gpio_num as u32) }
 }
 
 impl NtpTimestampGenerator for Timestamp {
@@ -495,12 +514,19 @@ impl Esp<'_> {
                 }
                 _ => {}
             }
-            if { let guard = TIME_ACCESS.get().await.lock().await; guard.current_time_us() } > timeout {
+            if {
+                let guard = TIME_ACCESS.get().await.lock().await;
+                guard.current_time_us()
+            } > timeout
+            {
                 bail!("Timeout waiting for wifi sta ready")
             }
             Timer::after(Duration::from_millis(500)).await;
         }
-        let timeout = { let guard = TIME_ACCESS.get().await.lock().await; guard.current_time_us() } + max_wait as u64 * 1000;
+        let timeout = {
+            let guard = TIME_ACCESS.get().await.lock().await;
+            guard.current_time_us()
+        } + max_wait as u64 * 1000;
         loop {
             let state = esp_wifi::wifi::sta_state();
             match state {
@@ -509,21 +535,39 @@ impl Esp<'_> {
                 }
                 _ => {}
             }
-            if { let guard = TIME_ACCESS.get().await.lock().await; guard.current_time_us() } > timeout {
+            if {
+                let guard = TIME_ACCESS.get().await.lock().await;
+                guard.current_time_us()
+            } > timeout
+            {
                 bail!("Timeout waiting for wifi sta connected")
             }
             Timer::after(Duration::from_millis(500)).await;
         }
-        let timeout = { let guard = TIME_ACCESS.get().await.lock().await; guard.current_time_us() } + max_wait as u64 * 1000;
+        let timeout = {
+            let guard = TIME_ACCESS.get().await.lock().await;
+            guard.current_time_us()
+        } + max_wait as u64 * 1000;
         while !stack.is_link_up() {
-            if { let guard = TIME_ACCESS.get().await.lock().await; guard.current_time_us() } > timeout {
+            if {
+                let guard = TIME_ACCESS.get().await.lock().await;
+                guard.current_time_us()
+            } > timeout
+            {
                 bail!("Timeout waiting for wifi link up")
             }
             Timer::after(Duration::from_millis(500)).await;
         }
-        let timeout = { let guard = TIME_ACCESS.get().await.lock().await; guard.current_time_us() } + max_wait as u64 * 1000;
+        let timeout = {
+            let guard = TIME_ACCESS.get().await.lock().await;
+            guard.current_time_us()
+        } + max_wait as u64 * 1000;
         while !stack.is_config_up() {
-            if { let guard = TIME_ACCESS.get().await.lock().await; guard.current_time_us() } > timeout {
+            if {
+                let guard = TIME_ACCESS.get().await.lock().await;
+                guard.current_time_us()
+            } > timeout
+            {
                 bail!("Timeout waiting for wifi config up")
             }
             Timer::after(Duration::from_millis(100)).await
@@ -531,7 +575,11 @@ impl Esp<'_> {
         Ok(stack.clone())
     }
 
-    pub fn deep_sleep(&mut self, duration_in_ms: u64, mut rtc: MutexGuard<CriticalSectionRawMutex, Rtc>) -> ! {
+    pub fn deep_sleep(
+        &mut self,
+        duration_in_ms: u64,
+        mut rtc: MutexGuard<CriticalSectionRawMutex, Rtc>,
+    ) -> ! {
         // Configure and enter deep sleep using esp-hal. Also keep prior behavior where
         // duration_in_ms == 0 triggers an immediate reset.
 
@@ -549,7 +597,8 @@ impl Esp<'_> {
         } else {
             ///let timer = TimerWakeupSource::new(core::time::Duration::from_millis(duration_in_ms));
             let timer = TimerWakeupSource::new(core::time::Duration::from_millis(5000));
-            let mut wake_pins: [(&mut dyn RtcPinWithResistors, WakeupLevel); 1] = [(&mut self.wake_gpio1, WakeupLevel::Low)];
+            let mut wake_pins: [(&mut dyn RtcPinWithResistors, WakeupLevel); 1] =
+                [(&mut self.wake_gpio1, WakeupLevel::Low)];
             let ext1 = esp_hal::rtc_cntl::sleep::Ext1WakeupSource::new(&mut wake_pins);
             rtc.sleep_deep(&[&timer, &ext1]);
         }

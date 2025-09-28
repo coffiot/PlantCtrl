@@ -1,11 +1,11 @@
 //offer ota and config mode
 
 use crate::config::PlantControllerConfig;
+use crate::fat_error::{FatError, FatResult};
 use crate::hal::rtc::X25;
 use crate::hal::{esp_set_time, esp_time};
 use crate::log::LOG_ACCESS;
 use crate::tank::determine_tank_state;
-use crate::fat_error::{FatError, FatResult};
 use crate::{bail, do_secure_pump, get_version, log::LogMessage, BOARD_ACCESS};
 use alloc::borrow::ToOwned;
 use alloc::format;
@@ -13,12 +13,12 @@ use alloc::string::{String, ToString};
 use alloc::sync::Arc;
 use alloc::vec::Vec;
 use chrono::DateTime;
+use chrono_tz::Tz;
 use core::fmt::{Debug, Display};
 use core::net::{IpAddr, Ipv4Addr, SocketAddr};
 use core::result::Result::Ok;
 use core::str::{from_utf8, FromStr};
 use core::sync::atomic::{AtomicBool, Ordering};
-use chrono_tz::Tz;
 use edge_http::io::server::{Connection, Handler, Server};
 use edge_http::Method;
 use edge_nal::TcpBind;
@@ -409,7 +409,7 @@ impl Handler for HttpHandler {
 
 async fn get_timezones<T, const N: usize>(
     request: &mut Connection<'_, T, N>,
-) ->  FatResult<Option<String>>
+) -> FatResult<Option<String>>
 where
     T: Read + Write,
 {
@@ -421,18 +421,18 @@ where
 
 async fn board_test<T, const N: usize>(
     request: &mut Connection<'_, T, N>,
-) ->  FatResult<Option<String>>
+) -> FatResult<Option<String>>
 where
     T: Read + Write,
- {
-     let mut board = BOARD_ACCESS.get().await.lock().await;
-     board.board_hal.test().await?;
-     Ok(None)
- }
+{
+    let mut board = BOARD_ACCESS.get().await.lock().await;
+    board.board_hal.test().await?;
+    Ok(None)
+}
 
 async fn pump_test<T, const N: usize>(
     request: &mut Connection<'_, T, N>,
-) ->  FatResult<Option<String>>
+) -> FatResult<Option<String>>
 where
     T: Read + Write,
 {
@@ -454,11 +454,11 @@ async fn night_lamp_test<T, const N: usize>(
 where
     T: Read + Write,
 {
-         let actual_data = read_up_to_bytes_from_request(request, None).await?;
-         let light_command: NightLampCommand = serde_json::from_slice(&actual_data)?;
-         let mut board = BOARD_ACCESS.get().await.lock().await;
-         board.board_hal.light(light_command.active).await?;
-         Ok(None)
+    let actual_data = read_up_to_bytes_from_request(request, None).await?;
+    let light_command: NightLampCommand = serde_json::from_slice(&actual_data)?;
+    let mut board = BOARD_ACCESS.get().await.lock().await;
+    board.board_hal.light(light_command.active).await?;
+    Ok(None)
 }
 
 async fn get_backup_config<T, const N: usize>(
@@ -645,7 +645,7 @@ where
     let actual_data = read_up_to_bytes_from_request(request, None).await?;
     let time: SetTime = serde_json::from_slice(&actual_data)?;
     let parsed = DateTime::parse_from_rfc3339(time.time).unwrap();
-    esp_set_time(parsed).await;
+    esp_set_time(parsed).await?;
     Ok(None)
 }
 

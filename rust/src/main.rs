@@ -44,7 +44,6 @@ use log::LogMessage;
 use option_lock::OptionLock;
 use plant_state::PlantState;
 use serde::{Deserialize, Serialize};
-use smoltcp::socket::udp::PacketMetadata;
 
 #[no_mangle]
 extern "C" fn custom_halt() -> ! {
@@ -248,7 +247,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         try_connect_wifi_sntp_mqtt(&mut board, &mut stack).await
     } else {
         info!("No wifi configured");
-        //the current sensors require this amount to stabilize, in case of wifi this is already handles for sure;
+        //the current sensors require this amount to stabilize, in case of wifi this is already handled due to connect timings;
         Timer::after_millis(100).await;
         NetworkMode::OFFLINE
     };
@@ -411,7 +410,6 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         PlantState::read_hardware_state(7, &mut board).await,
     ];
 
-
     //publish_plant_states(&timezone_time.clone(), &plantstate).await;
 
     // let pump_required = plantstate
@@ -499,7 +497,6 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         .get_battery_state()
         .await
         .unwrap_or(BatteryState::Unknown);
-
 
     info!("Battery state is {:?}", battery_state);
     let mut light_state = LightState {
