@@ -160,6 +160,8 @@ option-lock = { version = "0.3.1", default-features = false }
 #stay in sync with mcutie version here!
 heapless = { version = "0.7.17", features = ["serde"] }
 mcutie = { version = "0.3.0", default-features = false, features = ["log", "homeassistant"] }
+nb = "1.1.0"
+embedded-can = "0.4.1"
 
 
 

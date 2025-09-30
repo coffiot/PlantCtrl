@@ -77,6 +77,20 @@ impl From<LogEntryInner> for LogEntry {
     }
 }
 
+pub async fn log(
+    message_key: LogMessage,
+    number_a: u32,
+    number_b: u32,
+    txt_short: &str,
+    txt_long: &str,
+) {
+    LOG_ACCESS
+        .lock()
+        .await
+        .log(message_key, number_a, number_b, txt_short, txt_long)
+        .await
+}
+
 impl LogArray {
     pub fn get(&mut self) -> Vec<LogEntry> {
         let head: RangedU8<0, MAX_LOG_ARRAY_INDEX> =

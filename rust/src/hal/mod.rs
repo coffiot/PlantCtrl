@@ -1,4 +1,5 @@
 pub(crate) mod battery;
+mod can_api;
 pub mod esp;
 mod initial_hal;
 mod little_fs2storage_adapter;
@@ -13,7 +14,6 @@ use crate::alloc::string::ToString;
 use crate::hal::rtc::{DS3231Module, RTCModuleInteraction};
 use esp_hal::peripherals::Peripherals;
 use esp_hal::peripherals::ADC1;
-use esp_hal::peripherals::APB_SARADC;
 use esp_hal::peripherals::GPIO0;
 use esp_hal::peripherals::GPIO10;
 use esp_hal::peripherals::GPIO11;
@@ -41,7 +41,6 @@ use esp_hal::peripherals::GPIO5;
 use esp_hal::peripherals::GPIO6;
 use esp_hal::peripherals::GPIO7;
 use esp_hal::peripherals::GPIO8;
-use esp_hal::peripherals::PCNT;
 use esp_hal::peripherals::TWAI0;
 
 use crate::{

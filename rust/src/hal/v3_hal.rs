@@ -20,7 +20,6 @@ use embassy_time::Timer;
 use embedded_hal::digital::OutputPin as _;
 use esp_hal::gpio::{Flex, Input, InputConfig, Level, Output, OutputConfig, Pull};
 use esp_hal::pcnt::channel::CtrlMode::Keep;
-use esp_hal::pcnt::channel::EdgeMode;
 use esp_hal::pcnt::channel::EdgeMode::{Hold, Increment};
 use esp_hal::pcnt::unit::Unit;
 use measurements::{Current, Voltage};
@@ -146,7 +145,6 @@ pub(crate) fn create_v3(
 
     let signal_counter = peripherals.pcnt0;
 
-    signal_counter.set_low_limit(Some(0))?;
     signal_counter.set_high_limit(Some(i16::MAX))?;
 
     let ch0 = &signal_counter.channel0;
