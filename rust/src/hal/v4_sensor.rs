@@ -1,7 +1,7 @@
+use crate::fat_error::{FatError, FatResult};
 use crate::hal::Box;
 use crate::hal::Sensor;
 use crate::log::{LogMessage, LOG_ACCESS};
-use crate::fat_error::{FatError, FatResult};
 use alloc::format;
 use alloc::string::ToString;
 use async_trait::async_trait;
@@ -9,6 +9,7 @@ use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_time::Timer;
 use esp_hal::i2c::master::I2c;
+use esp_hal::pcnt::unit::Unit;
 use esp_hal::twai::Twai;
 use esp_hal::Blocking;
 use pca9535::{GPIOBank, Pca9535Immediate, StandardExpanderInterface};
@@ -29,7 +30,7 @@ const SENSOR_ON: u8 = 5_u8;
 
 pub enum SensorImpl {
     PulseCounter {
-        //signal_counter: PcntDriver<'a>,
+        signal_counter: Unit<'static, 0>,
         sensor_expander:
             Pca9535Immediate<I2cDevice<'static, CriticalSectionRawMutex, I2c<'static, Blocking>>>,
     },
@@ -43,14 +44,14 @@ impl SensorInteraction for SensorImpl {
     async fn measure_moisture_hz(&mut self, plant: usize, sensor: Sensor) -> FatResult<f32> {
         match self {
             SensorImpl::PulseCounter {
-                //signal_counter,
+                signal_counter,
                 sensor_expander,
                 ..
             } => {
                 let mut results = [0_f32; REPEAT_MOIST_MEASURE];
                 for repeat in 0..REPEAT_MOIST_MEASURE {
-                    //signal_counter.counter_pause()?;
-                    //signal_counter.counter_clear()?;
+                    signal_counter.pause();
+                    signal_counter.clear();
 
                     //Disable all
                     sensor_expander.pin_set_high(GPIOBank::Bank0, MS4)?;
@@ -90,9 +91,9 @@ impl SensorInteraction for SensorImpl {
 
                     //give some time to stabilize
                     Timer::after_millis(10).await;
-                    //signal_counter.counter_resume()?;
+                    signal_counter.resume();
                     Timer::after_millis(measurement).await;
-                    //signal_counter.counter_pause()?;
+                    signal_counter.pause();
                     sensor_expander.pin_set_high(GPIOBank::Bank0, MS4)?;
                     sensor_expander.pin_set_low(GPIOBank::Bank0, SENSOR_ON)?;
                     sensor_expander.pin_set_low(GPIOBank::Bank0, MS0)?;
@@ -121,9 +122,9 @@ impl SensorInteraction for SensorImpl {
                 let median = results[mid];
                 Ok(median)
             }
-            SensorImpl::CanBus { twai } => {
-                Err(FatError::String {error: "Not yet implemented".to_string()})
-            }
+            SensorImpl::CanBus { twai } => Err(FatError::String {
+                error: "Not yet implemented".to_string(),
+            }),
         }
     }
 }

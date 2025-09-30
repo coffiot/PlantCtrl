@@ -763,60 +763,6 @@ async fn update_charge_indicator(
     board: &mut MutexGuard<'static, CriticalSectionRawMutex, HAL<'static>>,
 ) {
     //we have mppt controller, ask it for charging current
-    let tank_state = determine_tank_state(board).await;
-
-    if tank_state.is_enabled() {
-        if let Some(err) = tank_state.got_error(&board.board_hal.get_config().tank) {
-            match err {
-                TankError::SensorDisabled => { /* unreachable */ }
-                TankError::SensorMissing(raw_value_mv) => {
-                    LOG_ACCESS
-                        .lock()
-                        .await
-                        .log(
-                            LogMessage::TankSensorMissing,
-                            raw_value_mv as u32,
-                            0,
-                            "",
-                            "",
-                        )
-                        .await
-                }
-                TankError::SensorValueError { value, min, max } => {
-                    LOG_ACCESS
-                        .lock()
-                        .await
-                        .log(
-                            LogMessage::TankSensorValueRangeError,
-                            min as u32,
-                            max as u32,
-                            &format!("{}", value),
-                            "",
-                        )
-                        .await
-                }
-                TankError::BoardError(err) => {
-                    LOG_ACCESS
-                        .lock()
-                        .await
-                        .log(LogMessage::TankSensorBoardError, 0, 0, "", &err.to_string())
-                        .await
-                }
-            }
-            // disabled cannot trigger this because of wrapping if is_enabled
-            board.board_hal.general_fault(true).await;
-        } else if tank_state
-            .warn_level(&board.board_hal.get_config().tank)
-            .is_ok_and(|warn| warn)
-        {
-            LOG_ACCESS
-                .lock()
-                .await
-                .log(LogMessage::TankWaterLevelLow, 0, 0, "", "")
-                .await;
-            board.board_hal.general_fault(true).await;
-        }
-    }
     if let Ok(current) = board.board_hal.get_mptt_current().await {
         let _ = board
             .board_hal
