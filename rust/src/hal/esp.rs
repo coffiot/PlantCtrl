@@ -20,8 +20,9 @@ use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::mutex::{Mutex, MutexGuard};
 use embassy_sync::once_lock::OnceLock;
 use embassy_time::{Duration, Timer};
-use embedded_storage::nor_flash::ReadNorFlash;
+use embedded_storage::nor_flash::{NorFlash, ReadNorFlash};
 use esp_bootloader_esp_idf::ota::{Ota, OtaImageState};
+use esp_bootloader_esp_idf::ota::OtaImageState::Valid;
 use esp_bootloader_esp_idf::partitions::FlashRegion;
 use esp_hal::gpio::{Input, RtcPinWithResistors};
 use esp_hal::rng::Rng;
@@ -29,6 +30,7 @@ use esp_hal::rtc_cntl::{
     sleep::{TimerWakeupSource, WakeupLevel},
     Rtc,
 };
+use esp_hal::sha::Digest;
 use esp_hal::system::software_reset;
 use esp_println::println;
 use esp_storage::FlashStorage;
@@ -127,7 +129,7 @@ pub struct Esp<'a> {
     pub wake_gpio1: esp_hal::peripherals::GPIO1<'static>,
 
     pub ota: Ota<'static, FlashStorage>,
-    pub ota_next: &'static mut FlashRegion<'static, FlashStorage>,
+    pub ota_next: &'static mut FlashRegion<'static, FlashStorage>
 }
 
 // SAFETY: On this target we never move Esp across OS threads; the firmware runs single-core
@@ -232,6 +234,28 @@ impl Esp<'_> {
                 format!("{:?}", err)
             }
         }
+    }
+
+    pub(crate) async fn write_ota(
+        &mut self,
+        offset: u32,
+        buf: &[u8],
+    ) -> Result<(), FatError> {
+        self.ota_next.write(offset, buf)?;
+        Ok(())
+    }
+
+    pub(crate) async fn finalize_ota(
+        &mut self,
+    ) -> Result<(), FatError> {
+        let current_state = self.ota.current_ota_state()?;
+        let current_slot = self.ota.current_slot()?;
+        if current_state == OtaImageState::PendingVerify {
+            self.ota.set_current_ota_state(Valid)?;
+        }
+        self.ota.set_current_slot(current_slot.next())?;
+        self.set_restart_to_conf(true);
+        Ok(())
     }
 
     // let current = ota.current_slot()?;

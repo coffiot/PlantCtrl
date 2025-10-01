@@ -70,14 +70,12 @@ use eeprom24x::{Eeprom24x, SlaveAddr, Storage};
 use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::blocking_mutex::CriticalSectionMutex;
-use esp_bootloader_esp_idf::partitions::{
-    AppPartitionSubType, DataPartitionSubType, FlashRegion, PartitionEntry,
-};
+use esp_bootloader_esp_idf::partitions::{AppPartitionSubType, DataPartitionSubType, Error, FlashRegion, PartitionEntry};
 use esp_hal::clock::CpuClock;
 use esp_hal::gpio::{Input, InputConfig, Pull};
 use measurements::{Current, Voltage};
 
-use crate::fat_error::{FatError, FatResult};
+use crate::fat_error::{ContextExt, FatError, FatResult};
 use crate::hal::battery::{print_battery_bq34z100, BQ34Z100G1};
 use crate::hal::little_fs2storage_adapter::LittleFs2Filesystem;
 use crate::hal::water::TankSensor;
@@ -87,6 +85,7 @@ use embassy_sync::once_lock::OnceLock;
 use esp_alloc as _;
 use esp_backtrace as _;
 use esp_bootloader_esp_idf::ota::Slot;
+use esp_bootloader_esp_idf::ota::Slot::{Slot0, Slot1};
 use esp_hal::delay::Delay;
 use esp_hal::i2c::master::{BusTimeout, Config, I2c};
 use esp_hal::pcnt::unit::Unit;
@@ -323,23 +322,23 @@ impl PlantHal {
 
         let mut ota = esp_bootloader_esp_idf::ota::Ota::new(ota_data)?;
 
-        let ota_partition = match ota.current_slot()? {
+        let next_slot = ota.current_slot()?.next();
+        let ota_next = match next_slot {
             Slot::None => {
                 panic!("No OTA slot active?");
             }
             Slot::Slot0 => pt
                 .find_partition(esp_bootloader_esp_idf::partitions::PartitionType::App(
                     AppPartitionSubType::Ota0,
-                ))?
-                .expect("No OTA slot0 found"),
+                ))?.context("Partition table invalid no ota0")?,
             Slot::Slot1 => pt
                 .find_partition(esp_bootloader_esp_idf::partitions::PartitionType::App(
                     AppPartitionSubType::Ota1,
-                ))?
-                .expect("No OTA slot1 found"),
+                ))?.context("Partition table invalid no ota1")?
+                ,
         };
 
-        let ota_next = mk_static!(PartitionEntry, ota_partition);
+        let ota_next = mk_static!(PartitionEntry, ota_next);
         let storage_ota = mk_static!(FlashStorage, FlashStorage::new());
         let ota_next = mk_static!(
             FlashRegion<FlashStorage>,
@@ -388,7 +387,7 @@ impl PlantHal {
             boot_button,
             wake_gpio1,
             ota,
-            ota_next,
+            ota_next
         };
 
         //init,reset rtc memory depending on cause

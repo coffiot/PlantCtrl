@@ -6,6 +6,7 @@ mod get_json;
 mod get_log;
 mod get_static;
 mod post_json;
+mod ota;
 
 use crate::fat_error::{FatError, FatResult};
 use crate::webserver::backup_manager::{backup_config, backup_info, get_backup_config};
@@ -36,7 +37,7 @@ use embassy_net::Stack;
 use embassy_time::Instant;
 use embedded_io_async::{Read, Write};
 use log::info;
-
+use crate::webserver::ota::ota_operations;
 // fn ota(
 //     request: &mut Request<&mut EspHttpConnection>,
 // ) -> Result<Option<std::string::String>, anyhow::Error> {
@@ -107,6 +108,8 @@ impl Handler for HTTPRequestRouter {
         let prefix = "/file?filename=";
         let status = if path.starts_with(prefix) {
             file_operations(conn, method, &path, &prefix).await?
+        } else if path == "/ota" {
+            ota_operations(conn,method).await?
         } else {
             match method {
                 Method::Get => match path {
