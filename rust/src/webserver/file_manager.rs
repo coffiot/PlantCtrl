@@ -118,7 +118,7 @@ where
             let mut offset = 0_usize;
             let mut chunk = 0;
             loop {
-                let mut buf = [0_u8; 1024];
+                let mut buf = [0_u8; 4096];
                 let to_write = conn.read(&mut buf).await?;
                 if to_write == 0 {
                     info!("file request for {} finished", filename);

@@ -44,7 +44,6 @@ use esp_hal::peripherals::GPIO8;
 use esp_hal::peripherals::TWAI0;
 
 use crate::{
-    bail,
     config::{BatteryBoardVersion, BoardVersion, PlantControllerConfig},
     hal::{
         battery::{BatteryInteraction, NoBatteryMonitor},
@@ -70,7 +69,7 @@ use eeprom24x::{Eeprom24x, SlaveAddr, Storage};
 use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::blocking_mutex::CriticalSectionMutex;
-use esp_bootloader_esp_idf::partitions::{AppPartitionSubType, DataPartitionSubType, Error, FlashRegion, PartitionEntry};
+use esp_bootloader_esp_idf::partitions::{AppPartitionSubType, DataPartitionSubType, FlashRegion, PartitionEntry};
 use esp_hal::clock::CpuClock;
 use esp_hal::gpio::{Input, InputConfig, Pull};
 use measurements::{Current, Voltage};
@@ -84,8 +83,7 @@ use embassy_sync::mutex::Mutex;
 use embassy_sync::once_lock::OnceLock;
 use esp_alloc as _;
 use esp_backtrace as _;
-use esp_bootloader_esp_idf::ota::Slot;
-use esp_bootloader_esp_idf::ota::Slot::{Slot0, Slot1};
+use esp_bootloader_esp_idf::ota::{Ota, OtaImageState, Slot};
 use esp_hal::delay::Delay;
 use esp_hal::i2c::master::{BusTimeout, Config, I2c};
 use esp_hal::pcnt::unit::Unit;
@@ -100,7 +98,7 @@ use esp_storage::FlashStorage;
 use esp_wifi::{init, EspWifiController};
 use littlefs2::fs::{Allocation, Filesystem as lfs2Filesystem};
 use littlefs2::object_safe::DynStorage;
-use log::{info, warn};
+use log::{error, info, warn};
 
 pub static TIME_ACCESS: OnceLock<Mutex<CriticalSectionRawMutex, Rtc>> = OnceLock::new();
 
@@ -322,7 +320,11 @@ impl PlantHal {
 
         let mut ota = esp_bootloader_esp_idf::ota::Ota::new(ota_data)?;
 
-        let next_slot = ota.current_slot()?.next();
+        let state = ota.current_ota_state().unwrap_or_default();
+        info!("Current OTA state: {:?}", state);
+
+
+        let next_slot = get_next_slot(&mut ota)?;
         let ota_next = match next_slot {
             Slot::None => {
                 panic!("No OTA slot active?");
@@ -367,7 +369,7 @@ impl PlantHal {
                     log::info!("Littlefs2 filesystem is formatted");
                 }
                 Err(err) => {
-                    bail!("Littlefs2 filesystem could not be formatted: {:?}", err);
+                    error!("Littlefs2 filesystem could not be formatted: {:?}", err);
                 }
             }
         }
@@ -567,6 +569,39 @@ impl PlantHal {
 
         Ok(Mutex::new(hal))
     }
+
+}
+
+
+fn get_next_slot(ota: &mut Ota<FlashStorage>) -> Result<Slot, FatError> {
+    let next_slot = {
+        let state = ota.current_ota_state().unwrap_or_default();
+        let current = ota.current_slot()?;
+        match state {
+            OtaImageState::New => {
+                current.next()
+            }
+            OtaImageState::PendingVerify => {
+                current.next()
+            }
+            OtaImageState::Valid => {
+                current.next()
+            }
+            OtaImageState::Invalid => {
+                //we actually booted other slot, than partition table assumes
+                current
+            }
+            OtaImageState::Aborted => {
+                //we actually booted other slot, than partition table assumes
+                current
+            }
+            OtaImageState::Undefined => {
+                //missing bootloader?
+                current.next()
+            }
+        }
+    };
+    Ok(next_slot)
 }
 
 pub async fn esp_time() -> DateTime<Utc> {

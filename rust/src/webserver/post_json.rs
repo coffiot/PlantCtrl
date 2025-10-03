@@ -108,5 +108,5 @@ where
     board.board_hal.get_esp().save_config(all).await?;
     info!("Wrote config config {:?} with size {}", config, length);
     board.board_hal.set_config(config);
-    Ok(Some("saved".to_string()))
+    Ok(Some("Ok".to_string()))
 }

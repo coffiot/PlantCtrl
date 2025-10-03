@@ -36,7 +36,7 @@ use edge_nal_embassy::{Tcp, TcpBuffers};
 use embassy_net::Stack;
 use embassy_time::Instant;
 use embedded_io_async::{Read, Write};
-use log::info;
+use log::{error, info};
 use crate::webserver::ota::ota_operations;
 // fn ota(
 //     request: &mut Request<&mut EspHttpConnection>,
@@ -109,7 +109,11 @@ impl Handler for HTTPRequestRouter {
         let status = if path.starts_with(prefix) {
             file_operations(conn, method, &path, &prefix).await?
         } else if path == "/ota" {
-            ota_operations(conn,method).await?
+            ota_operations(conn,method).await.map_err(|e| {
+                error!("Error handling ota: {}", e);
+                    e
+                }
+            )?
         } else {
             match method {
                 Method::Get => match path {

@@ -26,6 +26,15 @@ export class SubmitView {
         this.submit_status = document.getElementById("submit_status") as HTMLElement
         this.submitFormBtn.onclick = () => {
             controller.uploadConfig(this.json.textContent as string, (status: string) => {
+                if (status != "OK") {
+                    // Show error toast (click to dismiss only)
+                    const { toast } = require('./toast');
+                    toast.error(status);
+                } else {
+                    // Show info toast (auto hides after 5s, or click to dismiss sooner)
+                    const { toast } = require('./toast');
+                    toast.info('Config uploaded successfully');
+                }
                 this.submit_status.innerHTML = status;
             });
         }

@@ -6,6 +6,7 @@ use core::str::Utf8Error;
 use embassy_embedded_hal::shared_bus::I2cDeviceError;
 use embassy_executor::SpawnError;
 use embassy_sync::mutex::TryLockError;
+use embedded_storage::nor_flash::NorFlashErrorKind;
 use esp_hal::i2c::master::ConfigError;
 use esp_hal::pcnt::unit::{InvalidHighLimit, InvalidLowLimit};
 use esp_hal::twai::EspTwaiError;
@@ -294,6 +295,14 @@ impl From<nb::Error<EspTwaiError>> for FatError {
             nb::Error::WouldBlock => FatError::String {
                 error: "Would block".to_string(),
             },
+        }
+    }
+}
+
+impl From<NorFlashErrorKind> for FatError{
+    fn from(value: NorFlashErrorKind) -> Self {
+        FatError::String {
+            error: value.to_string()
         }
     }
 }

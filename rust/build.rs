@@ -50,7 +50,7 @@ fn linker_be_nice() {
 }
 
 fn main() {
-    webpack();
+    //webpack();
     linker_be_nice();
     let _ = EmitBuilder::builder().all_git().all_build().emit();
 }
