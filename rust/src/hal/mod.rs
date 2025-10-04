@@ -69,7 +69,9 @@ use eeprom24x::{Eeprom24x, SlaveAddr, Storage};
 use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::blocking_mutex::CriticalSectionMutex;
-use esp_bootloader_esp_idf::partitions::{AppPartitionSubType, DataPartitionSubType, FlashRegion, PartitionEntry};
+use esp_bootloader_esp_idf::partitions::{
+    AppPartitionSubType, DataPartitionSubType, FlashRegion, PartitionEntry,
+};
 use esp_hal::clock::CpuClock;
 use esp_hal::gpio::{Input, InputConfig, Pull};
 use measurements::{Current, Voltage};
@@ -318,13 +320,12 @@ impl PlantHal {
             ota_data.as_embedded_storage(storage_ota)
         );
 
-        let mut ota = esp_bootloader_esp_idf::ota::Ota::new(ota_data)?;
+        let mut ota = Ota::new(ota_data)?;
 
         let state = ota.current_ota_state().unwrap_or_default();
         info!("Current OTA state: {:?}", state);
-
-
         let next_slot = get_next_slot(&mut ota)?;
+        info!("Next OTA slot: {:?}", next_slot);
         let ota_next = match next_slot {
             Slot::None => {
                 panic!("No OTA slot active?");
@@ -332,12 +333,13 @@ impl PlantHal {
             Slot::Slot0 => pt
                 .find_partition(esp_bootloader_esp_idf::partitions::PartitionType::App(
                     AppPartitionSubType::Ota0,
-                ))?.context("Partition table invalid no ota0")?,
+                ))?
+                .context("Partition table invalid no ota0")?,
             Slot::Slot1 => pt
                 .find_partition(esp_bootloader_esp_idf::partitions::PartitionType::App(
                     AppPartitionSubType::Ota1,
-                ))?.context("Partition table invalid no ota1")?
-                ,
+                ))?
+                .context("Partition table invalid no ota1")?,
         };
 
         let ota_next = mk_static!(PartitionEntry, ota_next);
@@ -389,7 +391,7 @@ impl PlantHal {
             boot_button,
             wake_gpio1,
             ota,
-            ota_next
+            ota_next,
         };
 
         //init,reset rtc memory depending on cause
@@ -569,24 +571,16 @@ impl PlantHal {
 
         Ok(Mutex::new(hal))
     }
-
 }
-
 
 fn get_next_slot(ota: &mut Ota<FlashStorage>) -> Result<Slot, FatError> {
     let next_slot = {
         let state = ota.current_ota_state().unwrap_or_default();
         let current = ota.current_slot()?;
         match state {
-            OtaImageState::New => {
-                current.next()
-            }
-            OtaImageState::PendingVerify => {
-                current.next()
-            }
-            OtaImageState::Valid => {
-                current.next()
-            }
+            OtaImageState::New => current.next(),
+            OtaImageState::PendingVerify => current.next(),
+            OtaImageState::Valid => current.next(),
             OtaImageState::Invalid => {
                 //we actually booted other slot, than partition table assumes
                 current

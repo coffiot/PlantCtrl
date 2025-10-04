@@ -5,8 +5,8 @@ mod file_manager;
 mod get_json;
 mod get_log;
 mod get_static;
-mod post_json;
 mod ota;
+mod post_json;
 
 use crate::fat_error::{FatError, FatResult};
 use crate::webserver::backup_manager::{backup_config, backup_info, get_backup_config};
@@ -17,6 +17,7 @@ use crate::webserver::get_json::{
 };
 use crate::webserver::get_log::get_log;
 use crate::webserver::get_static::{serve_bundle, serve_favicon, serve_index};
+use crate::webserver::ota::ota_operations;
 use crate::webserver::post_json::{
     board_test, night_lamp_test, pump_test, set_config, wifi_scan, write_time,
 };
@@ -37,7 +38,6 @@ use embassy_net::Stack;
 use embassy_time::Instant;
 use embedded_io_async::{Read, Write};
 use log::{error, info};
-use crate::webserver::ota::ota_operations;
 // fn ota(
 //     request: &mut Request<&mut EspHttpConnection>,
 // ) -> Result<Option<std::string::String>, anyhow::Error> {
@@ -109,11 +109,10 @@ impl Handler for HTTPRequestRouter {
         let status = if path.starts_with(prefix) {
             file_operations(conn, method, &path, &prefix).await?
         } else if path == "/ota" {
-            ota_operations(conn,method).await.map_err(|e| {
+            ota_operations(conn, method).await.map_err(|e| {
                 error!("Error handling ota: {}", e);
-                    e
-                }
-            )?
+                e
+            })?
         } else {
             match method {
                 Method::Get => match path {
@@ -202,12 +201,18 @@ where
     let mut data_store = Vec::new();
     let mut total_read = 0;
     loop {
+        let left = max_read - total_read;
         let mut buf = [0_u8; 64];
-        let read = request.read(&mut buf).await?;
+        let s_buf = if buf.len() <= left {
+            &mut buf
+        } else {
+            &mut buf[0..left]
+        };
+        let read = request.read(s_buf).await?;
         if read == 0 {
             break;
         }
-        let actual_data = &buf[0..read];
+        let actual_data = &s_buf[0..read];
         total_read += read;
         if total_read > max_read {
             bail!("Request too large {total_read} > {max_read}");

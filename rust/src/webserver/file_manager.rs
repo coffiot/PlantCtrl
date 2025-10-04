@@ -1,4 +1,5 @@
 use crate::fat_error::{FatError, FatResult};
+use crate::webserver::read_up_to_bytes_from_request;
 use crate::BOARD_ACCESS;
 use alloc::borrow::ToOwned;
 use alloc::format;
@@ -118,9 +119,8 @@ where
             let mut offset = 0_usize;
             let mut chunk = 0;
             loop {
-                let mut buf = [0_u8; 4096];
-                let to_write = conn.read(&mut buf).await?;
-                if to_write == 0 {
+                let buf = read_up_to_bytes_from_request(conn, Some(4096)).await?;
+                if buf.len() == 0 {
                     info!("file request for {} finished", filename);
                     break;
                 } else {
@@ -129,10 +129,10 @@ where
                     board
                         .board_hal
                         .get_esp()
-                        .write_file(filename.to_owned(), offset as u32, &buf[0..to_write])
+                        .write_file(filename.to_owned(), offset as u32, &buf)
                         .await?;
                 }
-                offset = offset + to_write;
+                offset = offset + buf.len();
                 chunk = chunk + 1;
             }
             BOARD_ACCESS
