@@ -157,9 +157,9 @@ export interface Moistures {
 export interface VersionInfo {
     git_hash: string,
     build_time: string,
-    partition: string,
-    ota_state: string
-
+    current: string,
+    slot0_state: string,
+    slot1_state: string,
 }
 
 export interface BatteryState {

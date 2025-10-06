@@ -1,6 +1,6 @@
 use crate::bail;
 use crate::config::{NetworkConfig, PlantControllerConfig};
-use crate::hal::{get_next_slot, PLANT_COUNT, TIME_ACCESS};
+use crate::hal::{get_current_slot_and_fix_ota_data, PLANT_COUNT, TIME_ACCESS};
 use crate::log::{LogMessage, LOG_ACCESS};
 use chrono::{DateTime, Utc};
 use serde::Serialize;
@@ -19,10 +19,10 @@ use embassy_net::{DhcpConfig, Ipv4Cidr, Runner, Stack, StackResources, StaticCon
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::mutex::{Mutex, MutexGuard};
 use embassy_sync::once_lock::OnceLock;
-use embassy_time::{Duration, Timer};
+use embassy_time::{Duration, Timer, WithTimeout};
 use embedded_storage::nor_flash::{check_erase, NorFlash, ReadNorFlash};
 use esp_bootloader_esp_idf::ota::OtaImageState::Valid;
-use esp_bootloader_esp_idf::ota::{Ota, OtaImageState};
+use esp_bootloader_esp_idf::ota::{Ota, OtaImageState, Slot};
 use esp_bootloader_esp_idf::partitions::FlashRegion;
 use esp_hal::gpio::{Input, RtcPinWithResistors};
 use esp_hal::rng::Rng;
@@ -128,7 +128,10 @@ pub struct Esp<'a> {
     pub wake_gpio1: esp_hal::peripherals::GPIO1<'static>,
 
     pub ota: Ota<'static, FlashStorage>,
-    pub ota_next: &'static mut FlashRegion<'static, FlashStorage>,
+    pub ota_target: &'static mut FlashRegion<'static, FlashStorage>,
+    pub current: Slot,
+    pub slot0_state: OtaImageState,
+    pub slot1_state: OtaImageState,
 }
 
 // SAFETY: On this target we never move Esp across OS threads; the firmware runs single-core
@@ -213,43 +216,15 @@ impl Esp<'_> {
         Ok((buf, read))
     }
 
-    pub(crate) fn get_current_ota_slot(&mut self) -> String {
-        match get_next_slot(&mut self.ota) {
-            Ok(slot) => {
-                format!("{:?}", slot.next())
-            }
-            Err(err) => {
-                format!("{:?}", err)
-            }
-        }
-    }
-
-    pub(crate) fn get_ota_state(&mut self) -> String {
-        match self.ota.current_ota_state() {
-            Ok(state) => {
-                format!("{:?}", state)
-            }
-            Err(err) => {
-                format!("{:?}", err)
-            }
-        }
-    }
-
     pub(crate) async fn write_ota(&mut self, offset: u32, buf: &[u8]) -> Result<(), FatError> {
-        if self.ota.current_ota_state() == Ok(OtaImageState::Invalid) {
-            bail!("Invalid OTA state, refusing ota write")
-        }
-        if self.ota.current_ota_state() == Ok(OtaImageState::Undefined) {
-            bail!("Invalid OTA state, refusing ota write")
-        }
-        let _ = check_erase(self.ota_next, offset, offset + 4096);
-        self.ota_next.erase(offset, offset + 4096)?;
+        let _ = check_erase(self.ota_target, offset, offset + 4096);
+        self.ota_target.erase(offset, offset + 4096)?;
 
         let mut temp = vec![0; buf.len()];
         let read_back = temp.as_mut_slice();
         //change to nor flash, align writes!
-        self.ota_next.write(offset, buf)?;
-        self.ota_next.read(offset, read_back)?;
+        self.ota_target.write(offset, buf)?;
+        self.ota_target.read(offset, read_back)?;
         if buf != read_back {
             info!("Expected {:?} but got {:?}", buf, read_back);
             bail!(
@@ -261,23 +236,16 @@ impl Esp<'_> {
     }
 
     pub(crate) async fn finalize_ota(&mut self) -> Result<(), FatError> {
-        if self.ota.current_ota_state() == Ok(OtaImageState::Invalid) {
-            bail!("Invalid OTA state, refusing ota write")
-        }
-        if self.ota.current_ota_state() == Ok(OtaImageState::Undefined) {
-            bail!("Invalid OTA state, refusing ota write")
-        }
-
-        let current_state = self.ota.current_ota_state()?;
-        info!("current state {:?}", current_state);
-        let next_slot = get_next_slot(&mut self.ota)?;
-        info!("current slot {:?}", next_slot.next());
-        if current_state == OtaImageState::PendingVerify {
-            info!("verifying ota image from pending");
+        let current = self.ota.current_slot()?;
+        if self.ota.current_ota_state()? != OtaImageState::Valid {
+            info!(
+                "Validating current slot {:?} as it was able to ota",
+                current
+            );
             self.ota.set_current_ota_state(Valid)?;
         }
 
-        self.ota.set_current_slot(next_slot)?;
+        self.ota.set_current_slot(current.next())?;
         info!("switched slot");
         self.ota.set_current_ota_state(OtaImageState::New)?;
         info!("switched state for new partition");
@@ -327,16 +295,19 @@ impl Esp<'_> {
         let mut counter = 0;
         loop {
             let addr: IpAddr = ntp_addrs[0].into();
-            let result = get_time(SocketAddr::from((addr, 123)), &socket, context).await;
+            let timeout = get_time(SocketAddr::from((addr, 123)), &socket, context)
+                .with_timeout(Duration::from_millis((_max_wait_ms / 10) as u64))
+                .await;
 
-            match result {
-                Ok(time) => {
+            match timeout {
+                Ok(result) => {
+                    let time = result?;
                     info!("Time: {:?}", time);
                     return DateTime::from_timestamp(time.seconds as i64, 0)
                         .context("Could not convert Sntp result");
                 }
-                Err(e) => {
-                    warn!("Error: {:?}", e);
+                Err(err) => {
+                    warn!("sntp timeout, retry: {:?}", err);
                     counter += 1;
                     if counter > 10 {
                         bail!("Failed to get time from NTP server");
