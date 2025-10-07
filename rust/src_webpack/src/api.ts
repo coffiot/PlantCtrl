@@ -173,6 +173,15 @@ export interface BatteryState {
     state_of_health: string
 }
 
+export interface DetectionPlant {
+    a: boolean,
+    b: boolean
+}
+
+export interface DetectionResult {
+    plants: DetectionPlant[]
+}
+
 export interface TankInfo {
     /// is there enough water in the tank
     enough_water: boolean,

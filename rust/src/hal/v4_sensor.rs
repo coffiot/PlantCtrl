@@ -9,15 +9,17 @@ use alloc::string::ToString;
 use async_trait::async_trait;
 use bincode::config;
 use bincode::error::DecodeError;
-use can_api::RequestMoisture;
+use core::mem;
 use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
-use embassy_time::{Instant, Timer};
+use embassy_sync::mutex::Mutex;
+use embassy_time::{Instant, Timer, WithTimeout};
+use embedded_can::nb::Can;
 use embedded_can::Frame;
 use esp_hal::gpio::Output;
 use esp_hal::i2c::master::I2c;
 use esp_hal::pcnt::unit::Unit;
-use esp_hal::twai::{EspTwaiFrame, StandardId, Twai, TwaiConfiguration};
+use esp_hal::twai::{EspTwaiError, EspTwaiFrame, StandardId, Twai, TwaiConfiguration};
 use esp_hal::Blocking;
 use log::info;
 use pca9535::{GPIOBank, Pca9535Immediate, StandardExpanderInterface};
@@ -140,9 +142,22 @@ impl SensorInteraction for SensorImpl {
                 let config = twai_config.take().expect("twai config not set");
                 let mut twai = config.start();
 
+                loop {
+                    let rec = twai.receive();
+                    match rec {
+                        Ok(_) => {}
+                        Err(err) => {
+                            info!("Error receiving CAN message: {:?}", err);
+                            break;
+                        }
+                    }
+                }
+
                 Timer::after_millis(10).await;
                 let can = Self::inner_can(plant, sensor, &mut twai).await;
+
                 can_power.set_low();
+
                 let config = twai.stop();
                 twai_config.replace(config);
 
@@ -154,21 +169,104 @@ impl SensorInteraction for SensorImpl {
 }
 
 impl SensorImpl {
+    pub async fn autodetect(&mut self) -> FatResult<[(bool, bool); crate::hal::PLANT_COUNT]> {
+        match self {
+            SensorImpl::PulseCounter { .. } => {
+                bail!("Only CAN bus implementation supports autodetection")
+            }
+            SensorImpl::CanBus {
+                twai_config,
+                can_power,
+            } => {
+                // Power on CAN transceiver and start controller
+                can_power.set_high();
+                let config = twai_config.take().expect("twai config not set");
+                let mut twai = config.start();
+
+                // Give CAN some time to stabilize
+                Timer::after_millis(10).await;
+
+                // Send a few test messages per potential sensor node
+                for plant in 0..crate::hal::PLANT_COUNT {
+                    for sensor in [Sensor::A, Sensor::B] {
+                        // Reuse CAN addressing scheme from moisture request
+                        let can_buffer = [0_u8; 8];
+                        let cfg = config::standard();
+                        if let Some(address) =
+                            StandardId::new(can_api::SENSOR_BASE_ADDRESS + plant as u16)
+                        {
+                            if let Some(frame) = EspTwaiFrame::new(address, &can_buffer) {
+                                // Try a few times; we intentionally ignore rx here and rely on stub logic
+                                let resu = twai.transmit(&frame);
+                                match resu {
+                                    Ok(_) => {
+                                        info!(
+                                            "Sent test message to plant {} sensor {:?}",
+                                            plant, sensor
+                                        );
+                                    }
+                                    Err(err) => {
+                                        info!("Error sending test message to plant {} sensor {:?}: {:?}", plant, sensor, err);
+                                    }
+                                }
+                            } else {
+                                info!("Error building CAN frame");
+                            }
+                        } else {
+                            info!("Error creating address for sensor");
+                        }
+                    }
+                }
+                loop {
+                    let rec = twai
+                        .receive()
+                        .with_timeout(embassy_time::Duration::from_millis(100))
+                        .await;
+                    match rec {
+                        Ok(msg) => match msg {
+                            Ok(or) => {
+                                info!("Received CAN message: {:?}", or);
+                            }
+                            Err(err) => {
+                                info!("Error receiving CAN message: {:?}", err);
+                                break;
+                            }
+                        },
+                        Err(err) => {
+                            info!("Error receiving CAN message: {:?}", err);
+                            break;
+                        }
+                    }
+                }
+
+                // Wait for acknowledgements on the bus (stub: just wait 5 seconds)
+                Timer::after_millis(5_000).await;
+                // Stop CAN and power down
+                can_power.set_low();
+                twai_config.replace(config);
+
+                // Stub: return no detections yet
+                let mut result = [(false, false); crate::hal::PLANT_COUNT];
+                Ok(result)
+            }
+        }
+    }
+
     async fn inner_can(
         plant: usize,
         sensor: Sensor,
         twai: &mut Twai<'static, Blocking>,
     ) -> FatResult<f32> {
-        let can_sensor: can_api::Sensor = sensor.into();
-        let request = RequestMoisture { sensor: can_sensor };
-        let mut can_buffer = [0_u8; 8];
+        let can_sensor: Sensor = sensor.into();
+        //let request = RequestMoisture { sensor: can_sensor };
+        let can_buffer = [0_u8; 8];
         let config = config::standard();
-        let encoded = bincode::encode_into_slice(&request, &mut can_buffer, config)?;
+        //let encoded = bincode::encode_into_slice(&request, &mut can_buffer, config)?;
 
         let address = StandardId::new(can_api::SENSOR_BASE_ADDRESS + plant as u16)
             .context(">> Could not create address for sensor! (plant: {}) <<")?;
-        let request = EspTwaiFrame::new(address, &can_buffer[0..encoded])
-            .context("Error building CAN frame")?;
+        let request =
+            EspTwaiFrame::new(address, &can_buffer[0..8]).context("Error building CAN frame")?;
         twai.transmit(&request)?;
 
         let timeout = Instant::now()
@@ -211,15 +309,6 @@ impl SensorImpl {
                     }
                 },
             }
-        }
-    }
-}
-
-impl From<Sensor> for can_api::Sensor {
-    fn from(value: Sensor) -> Self {
-        match value {
-            Sensor::A => can_api::Sensor::A,
-            Sensor::B => can_api::Sensor::B,
         }
     }
 }

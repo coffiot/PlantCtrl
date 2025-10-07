@@ -50,6 +50,12 @@ pub(crate) async fn board_test() -> FatResult<Option<String>> {
     Ok(None)
 }
 
+pub(crate) async fn detect_sensors() -> FatResult<Option<String>> {
+    let mut board = BOARD_ACCESS.get().await.lock().await;
+    let json = board.board_hal.detect_sensors().await?;
+    Ok(Some(json))
+}
+
 pub(crate) async fn pump_test<T, const N: usize>(
     request: &mut Connection<'_, T, N>,
 ) -> FatResult<Option<String>>
