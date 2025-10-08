@@ -9,24 +9,21 @@ use alloc::string::ToString;
 use async_trait::async_trait;
 use bincode::config;
 use bincode::error::DecodeError;
-use core::mem;
 use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
-use embassy_sync::mutex::Mutex;
 use embassy_time::{Instant, Timer, WithTimeout};
-use embedded_can::nb::Can;
 use embedded_can::Frame;
 use esp_hal::gpio::Output;
 use esp_hal::i2c::master::I2c;
 use esp_hal::pcnt::unit::Unit;
-use esp_hal::twai::{EspTwaiError, EspTwaiFrame, StandardId, Twai, TwaiConfiguration};
-use esp_hal::Blocking;
+use esp_hal::twai::{EspTwaiFrame, StandardId, Twai, TwaiConfiguration};
+use esp_hal::{Async, Blocking};
 use log::info;
 use pca9535::{GPIOBank, Pca9535Immediate, StandardExpanderInterface};
 
 const REPEAT_MOIST_MEASURE: usize = 10;
 
-#[async_trait]
+#[async_trait(?Send)]
 pub trait SensorInteraction {
     async fn measure_moisture_hz(&mut self, plant: usize, sensor: Sensor) -> FatResult<f32>;
 }
@@ -50,7 +47,7 @@ pub enum SensorImpl {
     },
 }
 
-#[async_trait]
+#[async_trait(?Send)]
 impl SensorInteraction for SensorImpl {
     async fn measure_moisture_hz(&mut self, plant: usize, sensor: Sensor) -> FatResult<f32> {
         match self {
@@ -180,8 +177,10 @@ impl SensorImpl {
             } => {
                 // Power on CAN transceiver and start controller
                 can_power.set_high();
-                let config = twai_config.take().expect("twai config not set");
-                let mut twai = config.start();
+                let mut config = twai_config.take().expect("twai config not set");
+                let mut as_async = config.into_async().start();
+                Timer::after_millis(10).await;
+
 
                 // Give CAN some time to stabilize
                 Timer::after_millis(10).await;
@@ -197,7 +196,7 @@ impl SensorImpl {
                         {
                             if let Some(frame) = EspTwaiFrame::new(address, &can_buffer) {
                                 // Try a few times; we intentionally ignore rx here and rely on stub logic
-                                let resu = twai.transmit(&frame);
+                                let resu = as_async.transmit_async(&frame).await;
                                 match resu {
                                     Ok(_) => {
                                         info!(
@@ -217,22 +216,23 @@ impl SensorImpl {
                         }
                     }
                 }
+                // Poll for messages for ~100 ms
+                let detect_timeout = Instant::now()
+                    .checked_add(embassy_time::Duration::from_millis(100))
+                    .unwrap();
+
                 loop {
-                    let rec = twai
-                        .receive()
-                        .with_timeout(embassy_time::Duration::from_millis(100))
-                        .await;
-                    match rec {
-                        Ok(msg) => match msg {
-                            Ok(or) => {
-                                info!("Received CAN message: {:?}", or);
-                            }
-                            Err(err) => {
-                                info!("Error receiving CAN message: {:?}", err);
+                    match as_async.receive() {
+                        Ok(or) => {
+                            info!("Received CAN message: {:?}", or);
+                        }
+                        Err(nb::Error::WouldBlock) => {
+                            if Instant::now() > detect_timeout {
                                 break;
                             }
-                        },
-                        Err(err) => {
+                            Timer::after_millis(10).await;
+                        }
+                        Err(nb::Error::Other(err)) => {
                             info!("Error receiving CAN message: {:?}", err);
                             break;
                         }
@@ -242,6 +242,7 @@ impl SensorImpl {
                 // Wait for acknowledgements on the bus (stub: just wait 5 seconds)
                 Timer::after_millis(5_000).await;
                 // Stop CAN and power down
+                let config = as_async.stop().into_blocking();
                 can_power.set_low();
                 twai_config.replace(config);
 

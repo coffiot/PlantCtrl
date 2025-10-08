@@ -21,7 +21,7 @@ use serde::{Deserialize, Serialize};
 pub const X25: crc::Crc<u16> = crc::Crc::<u16>::new(&crc::CRC_16_IBM_SDLC);
 const CONFIG: Configuration = config::standard();
 //
-#[async_trait]
+#[async_trait(?Send)]
 pub trait RTCModuleInteraction {
     async fn get_backup_info(&mut self) -> FatResult<BackupHeader>;
     async fn get_backup_config(&mut self, chunk: usize) -> FatResult<([u8; 32], usize, u16)>;
@@ -55,7 +55,7 @@ pub struct DS3231Module {
     >,
 }
 
-#[async_trait]
+#[async_trait(?Send)]
 impl RTCModuleInteraction for DS3231Module {
     async fn get_backup_info(&mut self) -> FatResult<BackupHeader> {
         let mut header_page_buffer = [0_u8; BACKUP_HEADER_MAX_SIZE];

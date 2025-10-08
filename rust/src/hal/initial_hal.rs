@@ -24,7 +24,7 @@ pub struct Initial<'a> {
 
 pub(crate) struct NoRTC {}
 
-#[async_trait]
+#[async_trait(?Send)]
 impl RTCModuleInteraction for NoRTC {
     async fn get_backup_info(&mut self) -> Result<BackupHeader, FatError> {
         bail!("Please configure board revision")
@@ -68,7 +68,7 @@ pub(crate) fn create_initial_board(
     Ok(Box::new(v))
 }
 
-#[async_trait]
+#[async_trait(?Send)]
 impl<'a> BoardInteraction<'a> for Initial<'a> {
     fn get_tank_sensor(&mut self) -> Result<&mut TankSensor<'a>, FatError> {
         bail!("Please configure board revision")
