@@ -1,5 +1,5 @@
 pub(crate) mod battery;
-mod can_api;
+// mod can_api; // replaced by external canapi crate
 pub mod esp;
 mod initial_hal;
 mod little_fs2storage_adapter;
@@ -7,7 +7,7 @@ pub(crate) mod rtc;
 mod v3_hal;
 mod v3_shift_register;
 mod v4_hal;
-mod v4_sensor;
+pub(crate) mod v4_sensor;
 mod water;
 use crate::alloc::string::ToString;
 use crate::hal::rtc::{DS3231Module, RTCModuleInteraction};
@@ -60,6 +60,7 @@ use bincode::{Decode, Encode};
 use bq34z100::Bq34z100g1Driver;
 use chrono::{DateTime, FixedOffset, Utc};
 use core::cell::RefCell;
+use canapi::SensorSlot;
 use ds323x::ic::DS3231;
 use ds323x::interface::I2cInterface;
 use ds323x::{DateTimeAccess, Ds323x};
@@ -105,6 +106,8 @@ use littlefs2::fs::{Allocation, Filesystem as lfs2Filesystem};
 use littlefs2::object_safe::DynStorage;
 use log::{error, info, warn};
 use portable_atomic::AtomicBool;
+use serde::Serialize;
+
 
 pub static TIME_ACCESS: OnceLock<Mutex<CriticalSectionRawMutex, Rtc>> = OnceLock::new();
 
@@ -122,6 +125,15 @@ pub static I2C_DRIVER: OnceLock<
 pub enum Sensor {
     A,
     B,
+}
+
+impl Into<SensorSlot> for Sensor {
+    fn into(self) -> SensorSlot {
+        match self {
+            Sensor::A => SensorSlot::A,
+            Sensor::B => SensorSlot::B,
+        }
+    }
 }
 
 pub struct PlantHal {}
@@ -142,19 +154,19 @@ pub trait BoardInteraction<'a> {
 
     fn is_day(&self) -> bool;
     //should be multsampled
-    async fn light(&mut self, enable: bool) -> Result<(), FatError>;
-    async fn pump(&mut self, plant: usize, enable: bool) -> Result<(), FatError>;
-    async fn pump_current(&mut self, plant: usize) -> Result<Current, FatError>;
-    async fn fault(&mut self, plant: usize, enable: bool) -> Result<(), FatError>;
-    async fn measure_moisture_hz(&mut self, plant: usize, sensor: Sensor) -> Result<f32, FatError>;
+    async fn light(&mut self, enable: bool) -> FatResult<()>;
+    async fn pump(&mut self, plant: usize, enable: bool) -> FatResult<()>;
+    async fn pump_current(&mut self, plant: usize) -> FatResult<Current>;
+    async fn fault(&mut self, plant: usize, enable: bool) -> FatResult<()>;
+    async fn measure_moisture_hz(&mut self) -> Result<Moistures, FatError>;
     async fn general_fault(&mut self, enable: bool);
-    async fn test(&mut self) -> Result<(), FatError>;
+    async fn test(&mut self) -> FatResult<()>;
     fn set_config(&mut self, config: PlantControllerConfig);
-    async fn get_mptt_voltage(&mut self) -> Result<Voltage, FatError>;
-    async fn get_mptt_current(&mut self) -> Result<Current, FatError>;
+    async fn get_mptt_voltage(&mut self) -> FatResult<Voltage>;
+    async fn get_mptt_current(&mut self) -> FatResult<Current>;
 
     // Return JSON string with autodetected sensors per plant. Default: not supported.
-    async fn detect_sensors(&mut self) -> Result<alloc::string::String, FatError> {
+    async fn detect_sensors(&mut self) -> FatResult<DetectionResult> {
         bail!("Autodetection is only available on v4 HAL with CAN bus");
     }
 
@@ -684,4 +696,20 @@ pub async fn esp_set_time(time: DateTime<FixedOffset>) -> FatResult<()> {
         .get_rtc_module()
         .set_rtc_time(&time.to_utc())
         .await
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize)]
+pub struct Moistures{
+    pub sensor_a_hz: [f32; PLANT_COUNT],
+    pub sensor_b_hz: [f32; PLANT_COUNT],
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
+pub struct DetectionResult {
+    plant: [DetectionSensorResult; crate::hal::PLANT_COUNT]
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
+pub struct DetectionSensorResult{
+    sensor_a: bool,
+    sensor_b: bool,
 }

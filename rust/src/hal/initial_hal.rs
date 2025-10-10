@@ -3,7 +3,7 @@ use crate::fat_error::{FatError, FatResult};
 use crate::hal::esp::Esp;
 use crate::hal::rtc::{BackupHeader, RTCModuleInteraction};
 use crate::hal::water::TankSensor;
-use crate::hal::{BoardInteraction, FreePeripherals, Sensor, TIME_ACCESS};
+use crate::hal::{BoardInteraction, FreePeripherals, Moistures, TIME_ACCESS};
 use crate::{
     bail,
     config::PlantControllerConfig,
@@ -117,13 +117,10 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
         bail!("Please configure board revision")
     }
 
-    async fn measure_moisture_hz(
-        &mut self,
-        _plant: usize,
-        _sensor: Sensor,
-    ) -> Result<f32, FatError> {
+    async fn measure_moisture_hz(&mut self) -> Result<Moistures, FatError> {
         bail!("Please configure board revision")
     }
+
 
     async fn general_fault(&mut self, enable: bool) {
         self.general_fault.set_level(enable.into());

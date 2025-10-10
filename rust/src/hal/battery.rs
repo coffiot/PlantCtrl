@@ -1,6 +1,5 @@
 use crate::fat_error::{FatError, FatResult};
 use crate::hal::Box;
-use alloc::string::String;
 use async_trait::async_trait;
 use bq34z100::{Bq34z100g1, Bq34z100g1Driver, Flags};
 use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
@@ -35,12 +34,6 @@ pub struct BatteryInfo {
     pub state_of_charge: f32,
     pub state_of_health: u16,
     pub temperature: u16,
-}
-
-#[derive(Debug, Serialize)]
-pub enum BatteryError {
-    NoBatteryMonitor,
-    CommunicationError(String),
 }
 
 #[derive(Debug, Serialize)]

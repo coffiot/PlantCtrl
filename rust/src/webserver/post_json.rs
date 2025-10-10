@@ -52,7 +52,8 @@ pub(crate) async fn board_test() -> FatResult<Option<String>> {
 
 pub(crate) async fn detect_sensors() -> FatResult<Option<String>> {
     let mut board = BOARD_ACCESS.get().await.lock().await;
-    let json = board.board_hal.detect_sensors().await?;
+    let result = board.board_hal.detect_sensors().await?;
+    let json = serde_json::to_string(&result)?;
     Ok(Some(json))
 }
 

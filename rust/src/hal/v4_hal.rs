@@ -6,7 +6,7 @@ use crate::hal::esp::{hold_disable, hold_enable, Esp};
 use crate::hal::rtc::RTCModuleInteraction;
 use crate::hal::v4_sensor::{SensorImpl, SensorInteraction};
 use crate::hal::water::TankSensor;
-use crate::hal::{BoardInteraction, FreePeripherals, Sensor, I2C_DRIVER, PLANT_COUNT, TIME_ACCESS};
+use crate::hal::{BoardInteraction, DetectionResult, FreePeripherals, Moistures, I2C_DRIVER, PLANT_COUNT, TIME_ACCESS};
 use crate::log::{LogMessage, LOG_ACCESS};
 use alloc::boxed::Box;
 use alloc::string::ToString;
@@ -387,8 +387,8 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
         Ok(())
     }
 
-    async fn measure_moisture_hz(&mut self, plant: usize, sensor: Sensor) -> Result<f32, FatError> {
-        self.sensor.measure_moisture_hz(plant, sensor).await
+    async fn measure_moisture_hz(&mut self) -> Result<Moistures, FatError> {
+        self.sensor.measure_moisture_hz().await
     }
 
     async fn general_fault(&mut self, enable: bool) {
@@ -426,21 +426,14 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
             self.pump(i, false).await?;
             Timer::after_millis(100).await;
         }
+        let moisture = self.measure_moisture_hz().await?;
         for plant in 0..PLANT_COUNT {
-            let a = self.measure_moisture_hz(plant, Sensor::A).await;
-            let b = self.measure_moisture_hz(plant, Sensor::B).await;
-            let aa = match a {
-                Ok(a) => a as u32,
-                Err(_) => u32::MAX,
-            };
-            let bb = match b {
-                Ok(b) => b as u32,
-                Err(_) => u32::MAX,
-            };
+            let a = moisture.sensor_a_hz[plant] as u32;
+            let b = moisture.sensor_b_hz[plant] as u32;
             LOG_ACCESS
                 .lock()
                 .await
-                .log(LogMessage::TestSensor, aa, bb, &plant.to_string(), "")
+                .log(LogMessage::TestSensor, a, b, &plant.to_string(), "")
                 .await;
         }
         Timer::after_millis(10).await;
@@ -451,30 +444,15 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
         self.config = config;
     }
 
-    async fn get_mptt_voltage(&mut self) -> Result<Voltage, FatError> {
+    async fn get_mptt_voltage(&mut self) -> FatResult<Voltage> {
         self.charger.get_mptt_voltage()
     }
 
-    async fn get_mptt_current(&mut self) -> Result<Current, FatError> {
+    async fn get_mptt_current(&mut self) -> FatResult<Current> {
         self.charger.get_mppt_current()
     }
 
-    async fn detect_sensors(&mut self) -> Result<alloc::string::String, FatError> {
-        // Delegate to sensor autodetect and build JSON
-        let detected = self.sensor.autodetect().await?;
-        // Build JSON manually to avoid exposing internal types
-        let mut s = alloc::string::String::from("{\"plants\":[");
-        for (i, (a, b)) in detected.iter().enumerate() {
-            if i != 0 {
-                s.push(',');
-            }
-            s.push_str("{\"a\":");
-            s.push_str(if *a { "true" } else { "false" });
-            s.push_str(",\"b\":");
-            s.push_str(if *b { "true" } else { "false" });
-            s.push('}');
-        }
-        s.push_str("]}");
-        Ok(s)
+    async fn detect_sensors(&mut self) -> FatResult<DetectionResult> {
+        self.sensor.autodetect().await
     }
 }
