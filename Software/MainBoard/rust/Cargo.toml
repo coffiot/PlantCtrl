@@ -38,7 +38,7 @@ partition_table = "partitions.csv"
 
 [dependencies]
 # Shared CAN API
-canapi = { path = "canapi" }
+canapi = { path = "../../Shared/canapi" }
 #ESP stuff
 esp-bootloader-esp-idf = { version = "0.2.0", features = ["esp32c6"] }
 esp-hal = { version = "=1.0.0-rc.0", features = [

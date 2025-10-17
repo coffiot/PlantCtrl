@@ -11,13 +11,13 @@ use async_trait::async_trait;
 use bincode::config;
 use embassy_embedded_hal::shared_bus::blocking::i2c::I2cDevice;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
-use embassy_time::{Instant, Timer, WithTimeout};
+use embassy_time::{Duration, Instant, Timer, WithTimeout};
 use embedded_can::{Frame, Id};
 use esp_hal::gpio::Output;
 use esp_hal::i2c::master::I2c;
 use esp_hal::pcnt::unit::Unit;
 use esp_hal::twai::{EspTwaiFrame, StandardId, Twai, TwaiConfiguration};
-use esp_hal::{Blocking};
+use esp_hal::{Async, Blocking};
 use log::{error, info, warn};
 use pca9535::{GPIOBank, Pca9535Immediate, StandardExpanderInterface};
 
@@ -148,52 +148,8 @@ impl SensorImpl {
                 }
 
                 let mut result = DetectionResult::default();
-                loop {
-                    match as_async.receive_async().with_deadline(Instant::from_millis(100)).await {
-                        Ok(or) => {
-                            match or {
-                                Ok(can_frame) => {
-                                    match can_frame.id() {
-                                        Id::Standard(id) => {
-                                            let rawid = id.as_raw();
-                                            match classify(rawid) {
-                                                None => {}
-                                                Some(msg) => {
-                                                    if msg.0 == MessageKind::MoistureData {
-                                                        let plant = msg.1 as usize;
-                                                        let sensor = msg.2;
-                                                        match sensor {
-                                                            SensorSlot::A => {
-                                                                result.plant[plant].sensor_a = true;
-                                                            }
-                                                            SensorSlot::B => {
-                                                                result.plant[plant].sensor_b = true;
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        Id::Extended(ext) => {
-                                            warn!("Received extended ID: {:?}", ext);
-                                        }
-                                    }
-
-                                }
-                                Err(err ) => {
-                                    error!("Error receiving CAN message: {:?}", err);
-                                    break;
-                                }
-                            }
-                            info!("Received CAN message: {:?}", or);
-
-                        }
-                        Err(err) => {
-                            error!("Timeout receiving CAN message: {:?}", err);
-                            break;
-                        }
-                    }
-                }
+                // Wait for messages to arrive
+                let _ = Self::wait_for_can_measurements(&mut as_async, &mut result).with_timeout(Duration::from_millis(5000)).await;
 
                 let config = as_async.stop().into_blocking();
                 can_power.set_low();
@@ -201,6 +157,46 @@ impl SensorImpl {
 
                 info!("Autodetection result: {:?}", result);
                 Ok(result)
+            }
+        }
+    }
+
+    async fn wait_for_can_measurements(as_async: &mut Twai<'_, Async>, result: &mut DetectionResult) {
+        loop {
+            match as_async.receive_async().await {
+                Ok(can_frame) => {
+                    match can_frame.id() {
+                        Id::Standard(id) => {
+                            info!("Received CAN message: {:?}", id);
+                            let rawid = id.as_raw();
+                            match classify(rawid) {
+                                None => {}
+                                Some(msg) => {
+                                    info!("received message of kind {:?} (plant: {}, sensor: {:?})", msg.0, msg.1, msg.2);
+                                    if msg.0 == MessageKind::MoistureData {
+                                        let plant = msg.1 as usize;
+                                        let sensor = msg.2;
+                                        match sensor {
+                                            SensorSlot::A => {
+                                                result.plant[plant].sensor_a = true;
+                                            }
+                                            SensorSlot::B => {
+                                                result.plant[plant].sensor_b = true;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        Id::Extended(ext) => {
+                            warn!("Received extended ID: {:?}", ext);
+                        }
+                    }
+                }
+                Err(err) => {
+                    error!("Error receiving CAN message: {:?}", err);
+                    break;
+                }
             }
         }
     }
