@@ -12,7 +12,7 @@ export class HardwareConfigView {
 
       Object.keys(BoardVersion).forEach(version => {
         let option = document.createElement("option");
-        if (version == BoardVersion.INITIAL.toString()){
+        if (version == BoardVersion.Initial.toString()){
           option.selected = true
         }
         option.innerText = version.toString();

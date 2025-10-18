@@ -84,7 +84,7 @@ export enum BatteryBoardVersion {
 }
 
 export enum BoardVersion {
-    INITIAL = "INITIAL",
+    Initial = "Initial",
     V3 = "V3",
     V4 = "V4"
 }

@@ -171,10 +171,13 @@ pub(crate) fn create_v3(
 }
 
 impl V3<'_> {
-
-    async fn inner_measure_moisture_hz(&mut self, plant: usize, sensor: Sensor) -> Result<f32, FatError> {
+    async fn inner_measure_moisture_hz(
+        &mut self,
+        plant: usize,
+        sensor: Sensor,
+    ) -> Result<f32, FatError> {
         let mut results = [0_f32; REPEAT_MOIST_MEASURE];
-        for repeat in 0..REPEAT_MOIST_MEASURE {
+        for sample in results.iter_mut() {
             self.signal_counter.pause();
             self.signal_counter.clear();
             //Disable all
@@ -266,7 +269,7 @@ impl V3<'_> {
                     &format!("{sensor:?}"),
                 )
                 .await;
-            results[repeat] = hz;
+            *sample = hz;
         }
         results.sort_by(|a, b| a.partial_cmp(b).unwrap()); // floats don't seem to implement total_ord
 
@@ -386,19 +389,24 @@ impl<'a> BoardInteraction<'a> for V3<'a> {
         for plant in 0..PLANT_COUNT {
             let a = self.inner_measure_moisture_hz(plant, Sensor::A).await;
             let b = self.inner_measure_moisture_hz(plant, Sensor::B).await;
-            let aa = a.unwrap_or_else(|_| u32::MAX as f32);
-            let bb = b.unwrap_or_else(|_| u32::MAX as f32);
+            let aa = a.unwrap_or(u32::MAX as f32);
+            let bb = b.unwrap_or(u32::MAX as f32);
             LOG_ACCESS
                 .lock()
                 .await
-                .log(LogMessage::TestSensor, aa as u32, bb as u32, &plant.to_string(), "")
+                .log(
+                    LogMessage::TestSensor,
+                    aa as u32,
+                    bb as u32,
+                    &plant.to_string(),
+                    "",
+                )
                 .await;
             result.sensor_a_hz[plant] = aa;
             result.sensor_b_hz[plant] = bb;
         }
         Ok(result)
     }
-
 
     async fn general_fault(&mut self, enable: bool) {
         hold_disable(6);

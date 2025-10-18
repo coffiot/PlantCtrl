@@ -121,7 +121,6 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
         bail!("Please configure board revision")
     }
 
-
     async fn general_fault(&mut self, enable: bool) {
         self.general_fault.set_level(enable.into());
     }
