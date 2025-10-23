@@ -316,3 +316,4 @@ impl From<sntpc::Error> for FatError {
         FatError::SNTPError { error: value }
     }
 }
+

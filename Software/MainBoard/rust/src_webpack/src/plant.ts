@@ -213,7 +213,7 @@ export class PlantView {
 
         console.log("updateVisibility plantConfig: " + plantConfig.mode)
         let showSensor = plantConfig.sensor_a || plantConfig.sensor_b
-        let showPump = plantConfig.mode !== "OFF"
+        let showPump = plantConfig.mode !== "Off"
         let showTarget = plantConfig.mode === "TargetMoisture"
         let showMin = plantConfig.mode === "MinMoisture"
 
@@ -299,6 +299,7 @@ export class PlantView {
             target_moisture: this.targetMoisture.valueAsNumber,
             min_moisture: this.minMoisture.valueAsNumber,
             pump_time_s: this.pumpTimeS.valueAsNumber,
+            pump_limit_ml: 5000,
             pump_cooldown_min: this.pumpCooldown.valueAsNumber,
             pump_hour_start: +this.pumpHourStart.value,
             pump_hour_end: +this.pumpHourEnd.value,

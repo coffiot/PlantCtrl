@@ -2,6 +2,11 @@
 
 rm ./src/webserver/index.html.gz
 rm ./src/webserver/bundle.js.gz
+rm ./src_webpack/index.html.gz
+rm ./src_webpack/bundle.js.gz
+rm ./src_webpack/index.html
+rm ./src_webpack/bundle.js
+
 set -e
 
 pushd ./src_webpack/
