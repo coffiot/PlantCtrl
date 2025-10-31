@@ -6037,7 +6037,7 @@
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "D6"
-			(at 0 -2.4 180)
+			(at -1.9875 -2.25 180)
 			(layer "F.SilkS")
 			(uuid "ba224372-284d-4e83-bdee-3dcc26b3a1ec")
 			(effects
@@ -18704,7 +18704,7 @@
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "D1"
-			(at 0 -2.4 0)
+			(at 0 2.3 0)
 			(layer "F.SilkS")
 			(uuid "9750a299-8bf6-4149-9d59-b90e672d444d")
 			(effects
@@ -22662,7 +22662,7 @@
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "D4"
-			(at 0 -2.4 0)
+			(at 2.9875 -0.25 0)
 			(layer "F.SilkS")
 			(uuid "f9abdc1a-0e87-4699-bd29-df7c0baae9cd")
 			(effects
@@ -27517,7 +27517,7 @@
 		)
 	)
 	(gr_text "Extension Module"
-		(at 212.58 97.67 0)
+		(at 212.516642 96.15145 0)
 		(layer "F.SilkS")
 		(uuid "e56a58c6-c9a0-4ac6-ae66-550392612e86")
 		(effects
