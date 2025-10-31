@@ -40,14 +40,14 @@ partition_table = "partitions.csv"
 # Shared CAN API
 canapi = { path = "../../Shared/canapi" }
 #ESP stuff
-esp-bootloader-esp-idf = { version = "0.2.0", features = ["esp32c6"] }
-esp-hal = { version = "=1.0.0-rc.0", features = [
+esp-bootloader-esp-idf = { version = "0.4.0", features = ["esp32c6"] }
+esp-hal = { version = "1.0.0", features = [
     "esp32c6",
     "log-04",
     "unstable",
     "rt"
 ] }
-log = "0.4.27"
+log = "0.4.28"
 
 embassy-net = { version = "0.7.1", default-features = false, features = [
     "dhcpv4",
@@ -58,35 +58,32 @@ embassy-net = { version = "0.7.1", default-features = false, features = [
     "proto-ipv4",
     "dns"
 ] }
-embedded-io = "0.6.1"
-embedded-io-async = "0.6.1"
+embedded-io = "0.7.1"
+embedded-io-async = "0.7.0"
 esp-alloc = "0.8.0"
-esp-backtrace = { version = "0.17.0", features = [
+esp-backtrace = { version = "0.18.1", features = [
     "esp32c6",
-    "exception-handler",
     "panic-handler",
     "println",
     "colors",
     "custom-halt"
 ] }
-esp-println = { version = "0.15.0", features = ["esp32c6", "log-04"] }
+esp-println = { version = "0.16.1", features = ["esp32c6", "log-04"] }
 # for more networking protocol support see https://crates.io/crates/edge-net
-embassy-executor = { version = "0.7.0", features = [
+embassy-executor = { version = "0.9.1", features = [
     "log",
-    "task-arena-size-64",
     "nightly"
 ] }
 embassy-time = { version = "0.5.0", features = ["log"], default-features = false }
-esp-hal-embassy = { version = "0.9.0", features = ["esp32c6", "log-04"] }
-esp-storage = { version = "0.7.0", features = ["esp32c6"] }
+esp-storage = { version = "0.8.1", features = ["esp32c6"] }
 
-esp-wifi = { version = "0.15.0", features = [
-    "builtin-scheduler",
+esp-radio = { version = "0.17.0", features = [
     "esp-alloc",
     "esp32c6",
     "log-04",
     "smoltcp",
     "wifi",
+    "unstable"
 ] }
 smoltcp = { version = "0.12.0", default-features = false, features = [
     "alloc",
@@ -112,22 +109,22 @@ embedded-hal-bus = { version = "0.3.0" }
 #bq34z100 = { version = "0.3.0", default-features = false }
 onewire = "0.4.0"
 #strum = { version = "0.27.0", default-feature = false, features = ["derive"] }
-measurements = "0.11.0"
-ds323x = "0.6.0"
+measurements = "0.11.1"
+ds323x = "0.7.0"
 
 #json
-serde = { version = "1.0.219", features = ["derive", "alloc"], default-features = false }
-serde_json = { version = "1.0.143", default-features = false, features = ["alloc"] }
+serde = { version = "1.0.228", features = ["derive", "alloc"], default-features = false }
+serde_json = { version = "1.0.145", default-features = false, features = ["alloc"] }
 
 chrono = { version = "0.4.42", default-features = false, features = ["iana-time-zone", "alloc", "serde"] }
 chrono-tz = { version = "0.10.4", default-features = false, features = ["filter-by-regex"] }
 eeprom24x = "0.7.2"
-crc = "3.2.1"
-strum_macros = "0.27.0"
-unit-enum = "1.4.1"
+crc = "3.3.0"
+strum_macros = "0.27.2"
+unit-enum = "1.4.3"
 pca9535 = { version = "2.0.0" }
 ina219 = { version = "0.2.0" }
-embedded-storage = "=0.3.1"
+embedded-storage = "0.3.1"
 portable-atomic = "1.11.1"
 embassy-sync = { version = "0.7.2", features = ["log"] }
 async-trait = "0.1.89"
@@ -138,12 +135,12 @@ edge-nal-embassy = "0.6.0"
 static_cell = "2.1.1"
 edge-http = { version = "0.6.1", features = ["log"] }
 littlefs2 = { version = "0.6.1", features = ["c-stubs", "alloc"] }
-littlefs2-core = "0.1.1"
-bytemuck = { version = "1.23.2", features = ["derive", "min_const_generics", "pod_saturating", "extern_crate_alloc"] }
-deranged = "0.5.3"
+littlefs2-core = "0.1.2"
+bytemuck = { version = "1.24.0", features = ["derive", "min_const_generics", "pod_saturating", "extern_crate_alloc"] }
+deranged = "0.5.5"
 embassy-embedded-hal = "0.5.0"
 bincode = { version = "2.0.1", default-features = false, features = ["derive"] }
-sntpc = { version = "0.6.0", default-features = false, features = ["log", "embassy-socket", "embassy-socket-ipv6"] }
+sntpc = { version = "0.6.1", default-features = false, features = ["log", "embassy-socket", "embassy-socket-ipv6"] }
 option-lock = { version = "0.3.1", default-features = false }
 
 #stay in sync with mcutie version here!
@@ -151,9 +148,7 @@ heapless = { version = "0.7.17", features = ["serde"] }
 mcutie = { version = "0.3.0", default-features = false, features = ["log", "homeassistant"] }
 nb = "1.1.0"
 embedded-can = "0.4.1"
-no-panic = "0.1.35"
-dont_panic = "0.1.0"
-
+esp-rtos = { version = "0.2.0", features = ["esp32c6", "embassy"] }
 
 
 [patch.crates-io]
@@ -161,4 +156,4 @@ mcutie = { git = 'https://github.com/empirephoenix/mcutie.git' }
 #bq34z100 = { path = "../../bq34z100_rust" }
 
 [build-dependencies]
-vergen = { version = "8.2.6", features = ["build", "git", "gitcl"] }
+vergen = { version = "8.3.2", features = ["build", "git", "gitcl"] }
