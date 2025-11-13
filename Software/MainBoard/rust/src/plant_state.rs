@@ -120,8 +120,12 @@ impl PlantState {
             let raw = moistures.sensor_a_hz[plant_id];
             match map_range_moisture(
                 raw,
-                board.board_hal.get_config().plants[plant_id].moisture_sensor_min_frequency.map(|a| a as f32),
-                board.board_hal.get_config().plants[plant_id].moisture_sensor_max_frequency.map(|b| b as f32),
+                board.board_hal.get_config().plants[plant_id]
+                    .moisture_sensor_min_frequency
+                    .map(|a| a as f32),
+                board.board_hal.get_config().plants[plant_id]
+                    .moisture_sensor_max_frequency
+                    .map(|b| b as f32),
             ) {
                 Ok(moisture_percent) => MoistureSensorState::MoistureValue {
                     raw_hz: raw,
@@ -137,8 +141,12 @@ impl PlantState {
             let raw = moistures.sensor_b_hz[plant_id];
             match map_range_moisture(
                 raw,
-                board.board_hal.get_config().plants[plant_id].moisture_sensor_min_frequency.map(|a| a as f32),
-                board.board_hal.get_config().plants[plant_id].moisture_sensor_max_frequency.map(|b| b as f32)
+                board.board_hal.get_config().plants[plant_id]
+                    .moisture_sensor_min_frequency
+                    .map(|a| a as f32),
+                board.board_hal.get_config().plants[plant_id]
+                    .moisture_sensor_max_frequency
+                    .map(|b| b as f32),
             ) {
                 Ok(moisture_percent) => MoistureSensorState::MoistureValue {
                     raw_hz: raw,
@@ -196,8 +204,12 @@ impl PlantState {
             (Some(moisture_a), Some(moisture_b)) => {
                 (Some(((moisture_a + moisture_b) / 2.) as u8), (None, None))
             }
-            (Some(moisture_percent), _) => (Some(moisture_percent as u8), (None, self.sensor_b.is_err())),
-            (_, Some(moisture_percent)) => (Some(moisture_percent as u8), (self.sensor_a.is_err(), None)),
+            (Some(moisture_percent), _) => {
+                (Some(moisture_percent as u8), (None, self.sensor_b.is_err()))
+            }
+            (_, Some(moisture_percent)) => {
+                (Some(moisture_percent as u8), (self.sensor_a.is_err(), None))
+            }
             _ => (None, (self.sensor_a.is_err(), self.sensor_b.is_err())),
         }
     }
