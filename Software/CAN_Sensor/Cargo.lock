@@ -66,6 +66,7 @@ dependencies = [
  "embedded-can",
  "heapless",
  "log",
+ "nb 1.1.0",
  "panic-halt",
  "qingke",
  "qingke-rt",
