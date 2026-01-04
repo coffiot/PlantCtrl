@@ -83,7 +83,6 @@ impl Default for TankConfig {
 pub enum BatteryBoardVersion {
     #[default]
     Disabled,
-    BQ34Z100G1,
     WchI2cSlave,
 }
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]

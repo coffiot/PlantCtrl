@@ -492,22 +492,18 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
 
     info!("state of charg");
     let is_day = board.board_hal.is_day();
-    let state_of_charge = board
-        .board_hal
-        .get_battery_monitor()
-        .state_charge_percent()
-        .await
-        .unwrap_or(0.);
-
-    // try to load full battery state if failed the battery state is unknown
-    let battery_state = board
-        .board_hal
-        .get_battery_monitor()
-        .get_battery_state()
-        .await
-        .unwrap_or(BatteryState::Unknown);
-
+    let battery_state = board.board_hal.get_battery_monitor().get_state().await.unwrap_or(BatteryState::Unknown);
     info!("Battery state is {battery_state:?}");
+
+    let state_of_charge = match &battery_state {
+        BatteryState::Unknown => {
+            0
+        }
+        BatteryState::Info(data) => {
+            data.state_of_charge
+        }
+    };
+
     let mut light_state = LightState {
         enabled: board.board_hal.get_config().night_lamp.enabled,
         ..Default::default()
@@ -530,7 +526,6 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
                 .get_config()
                 .night_lamp
                 .low_soc_cutoff
-                .into()
         {
             board.board_hal.get_esp().set_low_voltage_in_cycle();
             info!("Set low voltage in cycle");
@@ -540,7 +535,6 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
                 .get_config()
                 .night_lamp
                 .low_soc_restore
-                .into()
         {
             board.board_hal.get_esp().clear_low_voltage_in_cycle();
             info!("Clear low voltage in cycle");
@@ -591,7 +585,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
 
     let deep_sleep_duration_minutes: u32 =
         // if battery soc is unknown assume battery has enough change
-        if state_of_charge < 10.0 && !matches!(battery_state, BatteryState::Unknown) {
+        if state_of_charge < 10 && !matches!(battery_state, BatteryState::Unknown) {
             let _ = board
                 .board_hal
                 .get_esp()
@@ -756,24 +750,19 @@ pub async fn do_secure_pump(
 async fn update_charge_indicator(
     board: &mut MutexGuard<'static, CriticalSectionRawMutex, HAL<'static>>,
 ) {
+    //FIXME add config and code to allow power supply mode, in this case this is a nop
     //we have mppt controller, ask it for charging current
     if let Ok(current) = board.board_hal.get_mptt_current().await {
         let _ = board
             .board_hal
             .set_charge_indicator(current.as_milliamperes() > 20_f64)
             .await;
-    }
-    //fallback to battery controller and ask it instead
-    else if let Ok(charging) = board
-        .board_hal
-        .get_battery_monitor()
-        .average_current_milli_ampere()
-        .await
-    {
-        let _ = board.board_hal.set_charge_indicator(charging > 20).await;
     } else {
         //who knows
+        board.board_hal.general_fault(true).await;
+        log(LogMessage::MPPTError, 0, 0, "", "").await;
         let _ = board.board_hal.set_charge_indicator(false).await;
+
     }
 }
 
@@ -959,7 +948,7 @@ async fn publish_battery_state(
     let state = board
         .board_hal
         .get_battery_monitor()
-        .get_battery_state()
+        .get_state()
         .await;
     let value = match state {
         Ok(state) => {

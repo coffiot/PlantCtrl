@@ -167,7 +167,6 @@ export interface BatteryState {
     temperature: string
     voltage_milli_volt: string,
     current_milli_ampere: string,
-    cycle_count: string,
     design_milli_ampere: string,
     remaining_milli_ampere: string,
     state_of_charge: string,

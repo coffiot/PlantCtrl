@@ -95,12 +95,12 @@ embedded-can = "0.4.1"
 nb = "1.1.0"
 
 # Concrete hardware drivers and sensors/IO expanders
+lib-bms-protocol = {git = "https://gitea.wlandt.de/judge/ch32-bms.git" , default-features = false }
 onewire = "0.4.0"
 ds323x = "0.7.0"
 eeprom24x = "0.7.2"
 pca9535 = { version = "2.0.0" }
 ina219 = { version = "0.2.0" }
-bq34z100 = { version = "0.4.0", default-features = false }
 
 # Storage and filesystem
 littlefs2 = { version = "0.6.1", features = ["c-stubs", "alloc"] }

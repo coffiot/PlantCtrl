@@ -280,6 +280,8 @@ pub enum LogMessage {
     PumpOpenLoopCurrent,
     #[strum(serialize = "Pump Open current sensor required but did not work: ${number_a}")]
     PumpMissingSensorCurrent,
+    #[strum(serialize = "MPPT Current sensor could not be reached")]
+    MPPTError,
 }
 
 #[derive(Serialize)]

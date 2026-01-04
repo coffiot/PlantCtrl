@@ -131,7 +131,7 @@ pub(crate) async fn get_battery_state<T, const N: usize>(
     let battery_state = board
         .board_hal
         .get_battery_monitor()
-        .get_battery_state()
+        .get_state()
         .await?;
     Ok(Some(serde_json::to_string(&battery_state)?))
 }
