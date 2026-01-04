@@ -88,9 +88,8 @@ pub enum BatteryBoardVersion {
 }
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
 pub enum BoardVersion {
-    #[default]
     Initial,
-    V3,
+    #[default]
     V4,
 }
 

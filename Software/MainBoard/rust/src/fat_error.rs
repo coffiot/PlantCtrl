@@ -194,7 +194,7 @@ impl From<Utf8Error> for FatError {
     }
 }
 
-impl<E: core::fmt::Debug> From<edge_http::io::Error<E>> for FatError {
+impl<E: fmt::Debug> From<edge_http::io::Error<E>> for FatError {
     fn from(value: edge_http::io::Error<E>) -> Self {
         FatError::String {
             error: format!("{value:?}"),
@@ -202,7 +202,7 @@ impl<E: core::fmt::Debug> From<edge_http::io::Error<E>> for FatError {
     }
 }
 
-impl<E: core::fmt::Debug> From<ds323x::Error<E>> for FatError {
+impl<E: fmt::Debug> From<ds323x::Error<E>> for FatError {
     fn from(value: ds323x::Error<E>) -> Self {
         FatError::DS323 {
             error: format!("{value:?}"),
@@ -210,7 +210,7 @@ impl<E: core::fmt::Debug> From<ds323x::Error<E>> for FatError {
     }
 }
 
-impl<E: core::fmt::Debug> From<eeprom24x::Error<E>> for FatError {
+impl<E: fmt::Debug> From<eeprom24x::Error<E>> for FatError {
     fn from(value: eeprom24x::Error<E>) -> Self {
         FatError::Eeprom24x {
             error: format!("{value:?}"),
@@ -218,7 +218,7 @@ impl<E: core::fmt::Debug> From<eeprom24x::Error<E>> for FatError {
     }
 }
 
-impl<E: core::fmt::Debug> From<ExpanderError<I2cDeviceError<E>>> for FatError {
+impl<E: fmt::Debug> From<ExpanderError<I2cDeviceError<E>>> for FatError {
     fn from(value: ExpanderError<I2cDeviceError<E>>) -> Self {
         FatError::ExpanderError {
             error: format!("{value:?}"),
@@ -248,7 +248,7 @@ impl From<ConfigError> for FatError {
     }
 }
 
-impl<E: core::fmt::Debug> From<I2cDeviceError<E>> for FatError {
+impl<E: fmt::Debug> From<I2cDeviceError<E>> for FatError {
     fn from(value: I2cDeviceError<E>) -> Self {
         FatError::String {
             error: format!("{value:?}"),
@@ -256,14 +256,14 @@ impl<E: core::fmt::Debug> From<I2cDeviceError<E>> for FatError {
     }
 }
 
-impl<E: core::fmt::Debug> From<BusVoltageReadError<I2cDeviceError<E>>> for FatError {
+impl<E: fmt::Debug> From<BusVoltageReadError<I2cDeviceError<E>>> for FatError {
     fn from(value: BusVoltageReadError<I2cDeviceError<E>>) -> Self {
         FatError::String {
             error: format!("{value:?}"),
         }
     }
 }
-impl<E: core::fmt::Debug> From<ShuntVoltageReadError<I2cDeviceError<E>>> for FatError {
+impl<E: fmt::Debug> From<ShuntVoltageReadError<I2cDeviceError<E>>> for FatError {
     fn from(value: ShuntVoltageReadError<I2cDeviceError<E>>) -> Self {
         FatError::String {
             error: format!("{value:?}"),

@@ -1,5 +1,5 @@
 import { Controller } from "./main";
-import {TankConfig, TankInfo} from "./api";
+import {DetectionResult, TankConfig, TankInfo} from "./api";
 
 export class TankConfigView {
     private readonly tank_useable_ml: HTMLInputElement;
@@ -157,4 +157,6 @@ export class TankConfigView {
         ml_per_pulse: this.ml_per_pulse.valueAsNumber
       }
     }
-  }
+
+
+}

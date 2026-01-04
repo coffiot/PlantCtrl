@@ -20,6 +20,7 @@ class ToastService {
   }
 
   error(message: string) {
+    console.error(message);
     const el = this.createToast(message, 'error');
     this.container.appendChild(el);
     // Only dismiss on click

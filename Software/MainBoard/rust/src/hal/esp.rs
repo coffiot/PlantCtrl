@@ -560,14 +560,11 @@ impl Esp<'_> {
         duration_in_ms: u64,
         mut rtc: MutexGuard<CriticalSectionRawMutex, Rtc>,
     ) -> ! {
-        // Configure and enter deep sleep using esp-hal. Also keep prior behavior where
-        // duration_in_ms == 0 triggers an immediate reset.
-
         // Mark the current OTA image as valid if we reached here while in pending verify.
         if let Ok(cur) = self.ota.current_ota_state() {
             if cur == OtaImageState::PendingVerify {
                 self.ota
-                    .set_current_ota_state(OtaImageState::Valid)
+                    .set_current_ota_state(Valid)
                     .expect("Could not set image to valid");
             }
         }
@@ -673,12 +670,12 @@ impl Esp<'_> {
                 // is executed before main, no other code will alter these values during printing
                 #[allow(static_mut_refs)]
                 for (i, time) in LAST_WATERING_TIMESTAMP.iter().enumerate() {
-                    log::info!("LAST_WATERING_TIMESTAMP[{i}] = UTC {time}");
+                    info!("LAST_WATERING_TIMESTAMP[{i}] = UTC {time}");
                 }
                 // is executed before main, no other code will alter these values during printing
                 #[allow(static_mut_refs)]
                 for (i, item) in CONSECUTIVE_WATERING_PLANT.iter().enumerate() {
-                    log::info!("CONSECUTIVE_WATERING_PLANT[{i}] = {item}");
+                    info!("CONSECUTIVE_WATERING_PLANT[{i}] = {item}");
                 }
             }
         }
@@ -963,7 +960,7 @@ async fn run_dhcp(stack: Stack<'static>, gw_ip_addr: &'static str) {
             &mut buf,
         )
         .await
-        .inspect_err(|e| log::warn!("DHCP server error: {e:?}"));
+        .inspect_err(|e| warn!("DHCP server error: {e:?}"));
         Timer::after(Duration::from_millis(500)).await;
     }
 }
