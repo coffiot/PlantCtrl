@@ -8333,28 +8333,6 @@
 			)
 		)
 	)
-	(global_label "CONFIG2"
-		(shape input)
-		(at 142.24 44.45 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4aed43a7-6995-42f6-b313-69653f7d36d4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 131.8051 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "3_3V"
 		(shape input)
 		(at 224.79 57.15 0)
@@ -9138,6 +9116,28 @@
 		(uuid "7d1f6969-74d5-4c31-abea-578b57fb10f5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 313.69 128.4049 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BOOT_SEL"
+		(shape input)
+		(at 142.24 44.45 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8202cf4c-8ab8-4793-979c-ae5015ef80e9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 130.6562 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)

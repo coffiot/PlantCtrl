@@ -186,7 +186,6 @@ fn limit_length<const LIMIT: usize>(input: &str, target: &mut heapless::String<L
                         )
                     }
                 }
-                return;
             }
         }
     }
