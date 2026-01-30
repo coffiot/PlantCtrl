@@ -141,6 +141,10 @@ export interface TestPump {
     pump: number
 }
 
+export interface CanPower {
+    state: boolean
+}
+
 export interface SetTime {
     time: string
 }

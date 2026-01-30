@@ -140,4 +140,8 @@ impl<'a> BoardInteraction<'a> for Initial<'a> {
     async fn get_mptt_current(&mut self) -> Result<Current, FatError> {
         bail!("Please configure board revision")
     }
+
+    async fn can_power(&mut self, state: bool) -> FatResult<()> {
+        bail!("Please configure board revision")
+    }
 }
