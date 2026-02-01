@@ -315,7 +315,7 @@ async fn worker(
 
         probe_gnd.set_as_output(Speed::Low);
         probe_gnd.set_low();
-        let probe_duration = Duration::from_millis(1000);
+        let probe_duration = Duration::from_millis(100);
         while Instant::now()
             .checked_duration_since(start)
             .unwrap_or(Duration::from_millis(0))
@@ -352,8 +352,7 @@ async fn worker(
         }
         probe_gnd.set_as_input(Pull::None);
 
-        // Compute frequency from 100 ms window
-        let freq_hz = pulses; // pulses per 0.1s => Hz
+        let freq_hz: u32 = pulses * (1000/probe_duration.as_millis()).into(); // pulses per 0.1s => Hz
 
         let mut msg: heapless::String<128> = heapless::String::new();
         let _ = write!(
@@ -365,7 +364,7 @@ async fn worker(
         );
         log(msg);
 
-        let mut moisture = CanFrame::new(moisture_id, &(freq_hz as u16).to_be_bytes()).unwrap();
+        let mut moisture = CanFrame::new(moisture_id, &(freq_hz as u32).to_be_bytes()).unwrap();
         match can.transmit(&mut moisture) {
             Ok(..) => {
                 let mut msg: heapless::String<128> = heapless::String::new();

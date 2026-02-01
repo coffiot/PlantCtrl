@@ -3,7 +3,6 @@ use esp_hal::uart::{Config as UartConfig};
 pub(crate) mod battery;
 // mod can_api; // replaced by external canapi crate
 pub mod esp;
-mod initial_hal;
 mod little_fs2storage_adapter;
 pub(crate) mod rtc;
 mod shared_flash;
@@ -40,7 +39,7 @@ use esp_hal::peripherals::TWAI0;
 
 use crate::{
     bail,
-    config::{BatteryBoardVersion, BoardVersion, PlantControllerConfig},
+    config::{BatteryBoardVersion, PlantControllerConfig},
     hal::{
         battery::{BatteryInteraction, NoBatteryMonitor},
         esp::Esp,
@@ -50,7 +49,6 @@ use crate::{
 };
 use alloc::boxed::Box;
 use alloc::format;
-use alloc::string::String;
 use alloc::sync::Arc;
 use async_trait::async_trait;
 use bincode::{Decode, Encode};
@@ -682,8 +680,8 @@ pub async fn esp_set_time(time: DateTime<FixedOffset>) -> FatResult<()> {
 
 #[derive(Debug, Clone, Copy, PartialEq, Default, Serialize)]
 pub struct Moistures {
-    pub sensor_a_hz: [f32; PLANT_COUNT],
-    pub sensor_b_hz: [f32; PLANT_COUNT],
+    pub sensor_a_hz: [Option<f32>; PLANT_COUNT],
+    pub sensor_b_hz: [Option<f32>; PLANT_COUNT],
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]

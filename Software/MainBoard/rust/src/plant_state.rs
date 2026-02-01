@@ -9,6 +9,7 @@ const MOIST_SENSOR_MIN_FREQUENCY: f32 = 150.; // this is really, really dry, thi
 
 #[derive(Debug, PartialEq, Serialize)]
 pub enum MoistureSensorError {
+    NoMessage,
     ShortCircuit { hz: f32, max: f32 },
     OpenLoop { hz: f32, min: f32 },
 }
@@ -118,41 +119,56 @@ impl PlantState {
     ) -> Self {
         let sensor_a = if board.board_hal.get_config().plants[plant_id].sensor_a {
             let raw = moistures.sensor_a_hz[plant_id];
-            match map_range_moisture(
-                raw,
-                board.board_hal.get_config().plants[plant_id]
-                    .moisture_sensor_min_frequency
-                    .map(|a| a as f32),
-                board.board_hal.get_config().plants[plant_id]
-                    .moisture_sensor_max_frequency
-                    .map(|b| b as f32),
-            ) {
-                Ok(moisture_percent) => MoistureSensorState::MoistureValue {
-                    raw_hz: raw,
-                    moisture_percent,
-                },
-                Err(err) => MoistureSensorState::SensorError(err),
+            match raw {
+                None => {
+                    MoistureSensorState::SensorError(MoistureSensorError::NoMessage)
+                }
+                Some(raw) => {
+                    match map_range_moisture(
+                        raw,
+                        board.board_hal.get_config().plants[plant_id]
+                            .moisture_sensor_min_frequency
+                            .map(|a| a as f32),
+                        board.board_hal.get_config().plants[plant_id]
+                            .moisture_sensor_max_frequency
+                            .map(|b| b as f32),
+                    ) {
+                        Ok(moisture_percent) => MoistureSensorState::MoistureValue {
+                            raw_hz: raw,
+                            moisture_percent,
+                        },
+                        Err(err) => MoistureSensorState::SensorError(err),
+                    }
+                }
             }
+
         } else {
             MoistureSensorState::Disabled
         };
 
         let sensor_b = if board.board_hal.get_config().plants[plant_id].sensor_b {
             let raw = moistures.sensor_b_hz[plant_id];
-            match map_range_moisture(
-                raw,
-                board.board_hal.get_config().plants[plant_id]
-                    .moisture_sensor_min_frequency
-                    .map(|a| a as f32),
-                board.board_hal.get_config().plants[plant_id]
-                    .moisture_sensor_max_frequency
-                    .map(|b| b as f32),
-            ) {
-                Ok(moisture_percent) => MoistureSensorState::MoistureValue {
-                    raw_hz: raw,
-                    moisture_percent,
-                },
-                Err(err) => MoistureSensorState::SensorError(err),
+            match raw {
+                None => {
+                    MoistureSensorState::SensorError(MoistureSensorError::NoMessage)
+                }
+                Some(raw) => {
+                    match map_range_moisture(
+                        raw,
+                        board.board_hal.get_config().plants[plant_id]
+                            .moisture_sensor_min_frequency
+                            .map(|a| a as f32),
+                        board.board_hal.get_config().plants[plant_id]
+                            .moisture_sensor_max_frequency
+                            .map(|b| b as f32),
+                    ) {
+                        Ok(moisture_percent) => MoistureSensorState::MoistureValue {
+                            raw_hz: raw,
+                            moisture_percent,
+                        },
+                        Err(err) => MoistureSensorState::SensorError(err),
+                    }
+                }
             }
         } else {
             MoistureSensorState::Disabled
