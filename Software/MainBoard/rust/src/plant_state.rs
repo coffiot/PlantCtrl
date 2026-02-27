@@ -117,7 +117,7 @@ impl PlantState {
         plant_id: usize,
         board: &mut HAL<'_>,
     ) -> Self {
-        let sensor_a = if board.board_hal.get_config().plants[plant_id].sensor_a {
+        let sensor_a = { //if board.board_hal.get_config().plants[plant_id].sensor_a {
             let raw = moistures.sensor_a_hz[plant_id];
             match raw {
                 None => {
@@ -142,11 +142,11 @@ impl PlantState {
                 }
             }
 
-        } else {
-            MoistureSensorState::Disabled
-        };
+        }; // else {
+        //    MoistureSensorState::Disabled
+        //};
 
-        let sensor_b = if board.board_hal.get_config().plants[plant_id].sensor_b {
+        let sensor_b = { //if board.board_hal.get_config().plants[plant_id].sensor_b {
             let raw = moistures.sensor_b_hz[plant_id];
             match raw {
                 None => {
@@ -170,9 +170,9 @@ impl PlantState {
                     }
                 }
             }
-        } else {
-            MoistureSensorState::Disabled
-        };
+        }; // else {
+        //    MoistureSensorState::Disabled
+        //};
 
         let previous_pump = board.board_hal.get_esp().last_pump_time(plant_id);
         let consecutive_pump_count = board.board_hal.get_esp().consecutive_pump_count(plant_id);
