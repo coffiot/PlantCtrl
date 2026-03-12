@@ -142,9 +142,6 @@ where
 
     board.board_hal.can_power(can_power_request.state).await?;
     let enable = can_power_request.state;
-    info!(
-        "set can power to {enable}"
-    );
+    info!("set can power to {enable}");
     Ok(None)
 }
-

@@ -323,13 +323,12 @@ impl From<sntpc::Error> for FatError {
     }
 }
 
-
-impl From<BmsProtocolError> for FatError{
+impl From<BmsProtocolError> for FatError {
     fn from(value: BmsProtocolError) -> Self {
         match value {
-            BmsProtocolError::I2cCommunicationError => {
-                FatError::String{error: "I2C communication error".to_string()}
-            }
+            BmsProtocolError::I2cCommunicationError => FatError::String {
+                error: "I2C communication error".to_string(),
+            },
         }
     }
 }
