@@ -510,11 +510,6 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         .unwrap_or(BatteryState::Unknown);
     info!("Battery state is {battery_state:?}");
 
-    let state_of_charge = match &battery_state {
-        BatteryState::Unknown => 0,
-        BatteryState::Info(data) => data.state_of_charge,
-    };
-
     let mut light_state = LightState {
         enabled: board.board_hal.get_config().night_lamp.enabled,
         ..Default::default()
