@@ -51,6 +51,8 @@ esp-storage = { version = "0.8.1", features = ["esp32c6"] }
 esp-radio = { version = "0.17.0", features = ["esp32c6", "log-04", "smoltcp", "wifi", "unstable"] }
 esp-alloc = { version = "0.9.0", features = ["esp32c6", "internal-heap-stats"] }
 
+esp-hal-ota = { version = "0.4.6", features = ["esp32c6"] }
+
 # Async runtime (Embassy core)
 embassy-executor = { version = "0.9.1", features = ["log", "nightly"] }
 embassy-time = { version = "0.5.0", features = ["log"], default-features = false }
@@ -95,7 +97,7 @@ embedded-can = "0.4.1"
 nb = "1.1.0"
 
 # Concrete hardware drivers and sensors/IO expanders
-lib-bms-protocol = {git = "https://gitea.wlandt.de/judge/ch32-bms.git" , default-features = false }
+lib-bms-protocol = { git = "https://gitea.wlandt.de/judge/ch32-bms.git", default-features = false }
 onewire = "0.4.0"
 ds323x = "0.7.0"
 eeprom24x = "0.7.2"
