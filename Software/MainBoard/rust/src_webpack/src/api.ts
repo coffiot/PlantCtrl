@@ -163,7 +163,8 @@ export interface VersionInfo {
     git_hash: string,
     build_time: string,
     current: string,
-    state: string
+    slot0_state: string,
+    slot1_state: string,
 }
 
 export interface BatteryState {
