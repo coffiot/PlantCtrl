@@ -5,6 +5,7 @@ use embassy_sync::blocking_mutex::CriticalSectionMutex;
 use embedded_storage::nor_flash::{ErrorType, NorFlash, ReadNorFlash};
 use embedded_storage::ReadStorage;
 use esp_storage::{FlashStorage, FlashStorageError};
+use log::info;
 
 #[derive(Clone)]
 pub struct MutexFlashStorage {
@@ -52,6 +53,7 @@ impl NorFlash for MutexFlashStorage {
     const ERASE_SIZE: usize = 4096;
 
     fn erase(&mut self, from: u32, to: u32) -> Result<(), Self::Error> {
+        info!("Erasing flash from 0x{:x} to 0x{:x}", from, to);
         self.inner
             .lock(|f| NorFlash::erase(f.borrow_mut().deref_mut(), from, to))
     }

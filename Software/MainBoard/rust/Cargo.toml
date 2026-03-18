@@ -13,6 +13,10 @@ test = false
 bench = false
 doc = false
 
+[features]
+default = ["esp32c6"]
+esp32c6 = []
+
 #this strips the bootloader, we need that tho
 #strip = true
 
@@ -87,6 +91,8 @@ edge-nal = "0.5.0"
 edge-nal-embassy = "0.6.0"
 edge-http = { version = "0.6.1", features = ["log"] }
 
+esp32c6 = { version = "0.22.0" }
+
 # Hardware abstraction traits and HAL adapters
 embedded-hal = "1.0.0"
 embedded-storage = "0.3.1"
@@ -95,7 +101,7 @@ embedded-can = "0.4.1"
 nb = "1.1.0"
 
 # Concrete hardware drivers and sensors/IO expanders
-lib-bms-protocol = {git = "https://gitea.wlandt.de/judge/ch32-bms.git" , default-features = false }
+lib-bms-protocol = { git = "https://gitea.wlandt.de/judge/ch32-bms.git", default-features = false }
 onewire = "0.4.0"
 ds323x = "0.7.0"
 eeprom24x = "0.7.2"
