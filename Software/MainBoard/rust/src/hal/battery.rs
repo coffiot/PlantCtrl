@@ -18,7 +18,7 @@ pub trait BatteryInteraction {
     async fn reset(&mut self) -> FatResult<()>;
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Copy, Clone)]
 pub struct BatteryInfo {
     pub voltage_milli_volt: u32,
     pub average_current_milli_ampere: i32,
