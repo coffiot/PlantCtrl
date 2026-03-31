@@ -241,7 +241,7 @@ async fn main(spawner: Spawner) {
             p.PB9,
             CanFifo::Fifo0,
             CanMode::Normal,
-            125_000,
+            20_000,
             config,
         )
         .expect("Valid");
