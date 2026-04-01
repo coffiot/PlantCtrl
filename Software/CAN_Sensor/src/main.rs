@@ -251,12 +251,12 @@ async fn main(spawner: Spawner) {
         
         // Improve CAN robustness for longer cables:
         // 1. Enable Automatic Bus-Off Management (ABOM)
-        // 2. Ensure No Automatic Retransmission (NART) is DISABLED (i.e. we WANT retransmission)
+        // 2. Disable Automatic Retransmission (NART) as we send regular measurements anyway
         // 3. Enable Receive FIFO Overwrite Mode (RFLM = 0, default)
         // 4. Increase Resync Jump Width (SJW) if possible by patching BTIMR
         hal::pac::CAN1.ctlr().modify(|w| {
-            w.set_abom(true);
-            w.set_nart(false); // HAL default is usually false, but let's be explicit
+            w.set_abom(false);
+            w.set_nart(true); 
         });
         
         // SJW is bits 24-25 of BTIMR. HAL sets it to 0 (SJW=1). 
