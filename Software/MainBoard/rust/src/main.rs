@@ -1049,8 +1049,8 @@ async fn wait_infinity(
                 exit_hold_blink = !exit_hold_blink;
 
                 let progress = core::cmp::min(elapsed, exit_hold_duration);
-                let lit = ((progress.as_millis() as u64 * 8)
-                    / exit_hold_duration.as_millis() as u64)
+                let lit = ((progress.as_millis() * 8)
+                    / exit_hold_duration.as_millis())
                     .saturating_add(1)
                     .min(8) as usize;
 
