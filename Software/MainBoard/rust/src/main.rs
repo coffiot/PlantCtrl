@@ -248,7 +248,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         let reboot_now = Arc::new(AtomicBool::new(false));
         println!("starting webserver");
 
-        spawner.spawn(http_server(reboot_now.clone(), stack))?;
+        let _ = http_server(reboot_now.clone(), stack);
         wait_infinity(board, WaitType::MissingConfig, reboot_now.clone()).await;
     }
 
@@ -642,7 +642,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
     if stay_alive {
         let reboot_now = Arc::new(AtomicBool::new(false));
         if let Some(s) = stack.take() {
-            let _webserver = http_server(reboot_now.clone(), s);
+            spawner.spawn(http_server(reboot_now.clone(), s))?;
             wait_infinity(board, WaitType::MqttConfig, reboot_now.clone()).await;
         } else {
             bail!("Network Stack missing, hard abort");
