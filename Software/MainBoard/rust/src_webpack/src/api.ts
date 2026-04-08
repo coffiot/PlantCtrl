@@ -34,6 +34,11 @@ export interface NetworkConfig {
     max_wait: number
 }
 
+export interface SaveInfo {
+    idx: number,
+    len: number,
+}
+
 export interface FileList {
     total: number,
     used: number,
