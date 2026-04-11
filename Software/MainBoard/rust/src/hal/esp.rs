@@ -570,7 +570,8 @@ impl Esp<'_> {
 
     /// Persist a JSON config blob to the next wear-leveling slot.
     pub(crate) async fn save_config(&mut self, mut config: Vec<u8>) -> FatResult<()> {
-        self.savegame.save(config.as_mut_slice())?;
+        let timestamp = self.get_time().to_rfc3339();
+        self.savegame.save(config.as_mut_slice(), &timestamp)?;
         Ok(())
     }
 

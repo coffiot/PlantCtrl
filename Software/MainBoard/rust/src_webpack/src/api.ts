@@ -37,6 +37,7 @@ export interface NetworkConfig {
 export interface SaveInfo {
     idx: number,
     len: number,
+    created_at: string | null,
 }
 
 export interface FileList {
