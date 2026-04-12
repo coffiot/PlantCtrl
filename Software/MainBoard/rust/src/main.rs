@@ -749,6 +749,7 @@ pub async fn do_secure_pump(
                 }
                 None => Duration::from_millis(1),
             };
+            hal::PlantHal::feed_watchdog();
             Timer::after(sleep_time).await;
             pump_time_ms += 50;
         }
@@ -1118,6 +1119,8 @@ async fn wait_infinity(
         }
 
         Timer::after_millis(delay).await;
+
+        hal::PlantHal::feed_watchdog();
 
         if wait_type == WaitType::MqttConfig && !MQTT_STAY_ALIVE.load(Ordering::Relaxed) {
             reboot_now.store(true, Ordering::Relaxed);

@@ -240,7 +240,10 @@ export class Controller {
             .then(_ => {
                 controller.progressview.removeProgress("set_config");
                 setTimeout(() => {
-                    controller.downloadConfig()
+                    controller.downloadConfig().then(r => {
+                        controller.updateSaveList().then(r => {
+                        });
+                    });
                 }, 250)
             })
     }
