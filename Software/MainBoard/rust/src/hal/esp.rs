@@ -607,16 +607,14 @@ impl Esp<'_> {
                     0,
                     "",
                     "",
-                )
-                .await;
+                );
                 log(
                     LogMessage::LowVoltage,
                     LOW_VOLTAGE_DETECTED as u32,
                     0,
                     "",
                     "",
-                )
-                .await;
+                );
                 // is executed before main, no other code will alter these values during printing
                 #[allow(static_mut_refs)]
                 for (i, time) in LAST_WATERING_TIMESTAMP.iter().enumerate() {
@@ -695,9 +693,9 @@ impl Esp<'_> {
         ))?;
         spawner.spawn(mqtt_runner(task))?;
 
-        log(LogMessage::StayAlive, 0, 0, "", &stay_alive_topic).await;
+        log(LogMessage::StayAlive, 0, 0, "", &stay_alive_topic);
 
-        log(LogMessage::MqttInfo, 0, 0, "", mqtt_url).await;
+        log(LogMessage::MqttInfo, 0, 0, "", mqtt_url);
 
         let mqtt_timeout = 15000;
         let res = async {
@@ -839,10 +837,10 @@ async fn mqtt_incoming_task(
                             true => 1,
                             false => 0,
                         };
-                        log(LogMessage::MqttStayAliveRec, a, 0, "", "").await;
+                        log(LogMessage::MqttStayAliveRec, a, 0, "", "");
                         MQTT_STAY_ALIVE.store(value, Ordering::Relaxed);
                     } else {
-                        log(LogMessage::UnknownTopic, 0, 0, "", &topic).await;
+                        log(LogMessage::UnknownTopic, 0, 0, "", &topic);
                     }
                 }
             },

@@ -136,9 +136,7 @@ impl SavegameManager {
         let slot = self.storage.scan()?;
         match slot {
             None => Ok(None),
-            Some(slot) => {
-                self.load_slot(slot.idx)
-            }
+            Some(slot) => self.load_slot(slot.idx),
         }
     }
 

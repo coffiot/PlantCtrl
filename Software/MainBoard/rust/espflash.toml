@@ -1,8 +1,6 @@
-[connection]
+format = "EspIdf"
 
-[[usb_device]]
-vid = "303a"
-pid = "1001"
+[idf_format_args]
 
 [flash]
 size = "16MB"
