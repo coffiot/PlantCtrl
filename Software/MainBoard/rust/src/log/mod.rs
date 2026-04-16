@@ -319,6 +319,8 @@ pub enum LogMessage {
     Trace,
     #[strum(serialize = "Parsing error reading message")]
     UnknownMessage,
+    #[strum(serialize = "Going to deep sleep for ${number_a} minutes")]
+    DeepSleep,
 }
 
 #[derive(Serialize)]
