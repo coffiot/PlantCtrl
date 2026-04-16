@@ -64,8 +64,8 @@ impl Flash for SavegameFlashAdapter<'_> {
             data.len()
         );
         let error = NorFlash::write(self.region, addr, data);
-        if error.is_err() {
-            error!("error {:?}", error.unwrap_err())
+        if let Err(err) = error {
+            error!("error {:?}", err);
         }
         error.map_err(SavegameFlashError)
     }
