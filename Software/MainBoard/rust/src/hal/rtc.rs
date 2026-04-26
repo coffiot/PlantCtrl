@@ -1,7 +1,6 @@
 use crate::fat_error::FatResult;
 use crate::hal::Box;
 use async_trait::async_trait;
-use bincode::{Decode, Encode};
 use chrono::{DateTime, Utc};
 use ds323x::ic::DS3231;
 use ds323x::interface::I2cInterface;
@@ -29,7 +28,7 @@ pub trait RTCModuleInteraction {
     fn read(&mut self, offset: u32, data: &mut [u8]) -> FatResult<()>;
 }
 
-#[derive(Serialize, Deserialize, PartialEq, Debug, Default, Encode, Decode)]
+#[derive(Serialize, Deserialize, PartialEq, Debug, Default)]
 pub struct BackupHeader {
     pub timestamp: i64,
     pub(crate) crc16: u16,

@@ -582,7 +582,15 @@ impl Esp<'_> {
     /// Retries once on flash error.
     pub(crate) async fn save_config(&mut self, config: Vec<u8>) -> FatResult<()> {
         let timestamp = self.get_time().to_rfc3339();
-        self.savegame.save(config.as_slice(), &timestamp)
+        self.savegame.save(config.as_slice(), &timestamp)?;
+
+        match self.savegame.load_latest()? {
+            None => bail!("Config save verification failed: no latest save found"),
+            Some(data) => {
+                let _: PlantControllerConfig = serde_json::from_slice(&data)?;
+                Ok(())
+            }
+        }
     }
 
     /// Delete a specific save slot by erasing it on flash.
