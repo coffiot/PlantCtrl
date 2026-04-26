@@ -95,7 +95,6 @@ use esp_hal::system::reset_reason;
 use esp_hal::timer::timg::{MwdtStage, TimerGroup, Wdt};
 use esp_hal::uart::Uart;
 use esp_hal::Blocking;
-use esp_radio::{init, Controller};
 use esp_storage::FlashStorage;
 use log::{info, warn};
 use portable_atomic::AtomicBool;
@@ -280,19 +279,11 @@ impl PlantHal {
         let wake_gpio1 = peripherals.GPIO1;
 
         let rng = Rng::new();
-        let esp_wifi_ctrl = &*mk_static!(
-            Controller<'static>,
-            init().map_err(|e| FatError::String {
-                error: format!("Could not init wifi controller: {:?}", e)
-            })?
-        );
 
-        let (controller, interfaces) =
-            esp_radio::wifi::new(esp_wifi_ctrl, peripherals.WIFI, Default::default()).map_err(
-                |e| FatError::String {
-                    error: format!("Could not init wifi: {:?}", e),
-                },
-            )?;
+        let (controller, interfaces) = esp_radio::wifi::new(peripherals.WIFI, Default::default())
+            .map_err(|e| FatError::String {
+            error: format!("Could not init wifi: {:?}", e),
+        })?;
 
         let pcnt_module = Pcnt::new(peripherals.PCNT);
 
@@ -349,16 +340,13 @@ impl PlantHal {
             .context("No OTA data partition found")?
         );
 
-        let ota_data = mk_static!(
-            FlashRegion<RmwNorFlashStorage<&mut MutexFlashStorage>>,
-            ota_data.as_embedded_storage(mk_static!(
-                RmwNorFlashStorage<&mut MutexFlashStorage>,
-                RmwNorFlashStorage::new(flash_storage_2, mk_static!([u8; 4096], [0_u8; 4096]))
-            ))
-        );
+        let mut ota_data = ota_data.as_embedded_storage(mk_static!(
+            RmwNorFlashStorage<&mut MutexFlashStorage>,
+            RmwNorFlashStorage::new(flash_storage_2, mk_static!([u8; 4096], [0_u8; 4096]))
+        ));
 
-        let state_0 = ota_state(AppPartitionSubType::Ota0, ota_data);
-        let state_1 = ota_state(AppPartitionSubType::Ota1, ota_data);
+        let state_0 = ota_state(AppPartitionSubType::Ota0, &mut ota_data);
+        let state_1 = ota_state(AppPartitionSubType::Ota1, &mut ota_data);
         let mut ota = Ota::new(ota_data, 2)?;
         let running = get_current_slot(&pt, &mut ota)?;
         let target = next_partition(running)?;
@@ -411,8 +399,8 @@ impl PlantHal {
                 error: "Uart creation failed".to_string(),
             })?;
 
-        let ap = interfaces.ap;
-        let sta = interfaces.sta;
+        let ap = interfaces.access_point;
+        let sta = interfaces.station;
         let mut esp = Esp {
             savegame,
             rng,
