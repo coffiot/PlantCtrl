@@ -831,6 +831,7 @@ impl Esp<'_> {
                         Error::TooLarge => false,
                         Error::PacketError => false,
                         Error::Invalid => false,
+                        Error::Rejected => false,
                     };
                     if !retry {
                         bail!(
@@ -924,9 +925,6 @@ async fn mqtt_incoming_task(
             MqttMessage::Disconnected => {
                 MQTT_CONNECTED_EVENT_RECEIVED.store(false, Ordering::Relaxed);
                 info!("Mqtt disconnected");
-            }
-            MqttMessage::HomeAssistantOnline => {
-                info!("Home assistant is online");
             }
         }
     }
