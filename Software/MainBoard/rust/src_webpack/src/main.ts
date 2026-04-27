@@ -29,7 +29,7 @@ import {
     SetTime, SSIDList, TankInfo,
     TestPump,
     VersionInfo,
-    SaveInfo, SolarState, PumpTestResult, Detection, CanPower
+    SaveInfo, SolarState, PumpTestResult, Detection, DetectionRequest, CanPower
 } from "./api";
 import {SolarView} from "./solarview";
 import {toast} from "./toast";
@@ -339,7 +339,7 @@ export class Controller {
             )
     }
 
-    async detectSensors(detection: Detection, silent: boolean = false) {
+    async detectSensors(detection: DetectionRequest, silent: boolean = false) {
         let counter = 0
         let limit = 5
         if (!silent) {
@@ -577,7 +577,7 @@ export class Controller {
         this.hardwareView = new HardwareConfigView(this)
         this.detectBtn = document.getElementById("detect_sensors") as HTMLButtonElement
         this.detectBtn.onclick = () => {
-            const detection: Detection = {
+            const detection: DetectionRequest = {
                 plant: Array.from({length: PLANT_COUNT}, () => ({
                     sensor_a: true,
                     sensor_b: true,
@@ -615,7 +615,7 @@ export class Controller {
 
         try {
             await this.measure_moisture(true);
-            const detection: Detection = {
+            const detection: DetectionRequest = {
                 plant: Array.from({length: PLANT_COUNT}, () => ({
                     sensor_a: true,
                     sensor_b: true,
