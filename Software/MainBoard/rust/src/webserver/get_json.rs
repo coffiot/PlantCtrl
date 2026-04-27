@@ -109,7 +109,7 @@ pub(crate) async fn get_solar_state<T, const N: usize>(
     Ok(Some(serde_json::to_string(&state)?))
 }
 
-pub(crate) async fn get_version_web<T, const N: usize>(
+pub(crate) async fn get_firmware_info_web<T, const N: usize>(
     _request: &mut Connection<'_, T, N>,
 ) -> FatResult<Option<String>> {
     let mut board = BOARD_ACCESS.get().await.lock().await;
