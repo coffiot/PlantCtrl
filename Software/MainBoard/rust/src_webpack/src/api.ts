@@ -1,6 +1,17 @@
 export interface LogArray extends Array<LogEntry> {
 }
 
+export interface LiveLogEntry {
+    seq: number,
+    text: string,
+}
+
+export interface LiveLogResponse {
+    entries: LiveLogEntry[],
+    dropped: boolean,
+    next_seq: number,
+}
+
 export interface LogEntry {
     timestamp: string,
     message_id: number,

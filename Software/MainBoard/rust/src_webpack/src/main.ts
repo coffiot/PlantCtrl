@@ -668,7 +668,8 @@ async function executeTasksSequentially() {
 }
 
 executeTasksSequentially().then(() => {
-    controller.progressview.removeProgress("initial")
+    controller.progressview.removeProgress("initial");
+    controller.logView.startLivePoll(PUBLIC_URL);
 });
 
 controller.progressview.removeProgress("rebooting");
