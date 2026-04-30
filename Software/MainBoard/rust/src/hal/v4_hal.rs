@@ -320,7 +320,7 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
         self.charger.set_charge_indicator(charging)
     }
 
-    async fn deep_sleep(&mut self, duration_in_ms: u64) -> ! {
+    async fn deep_sleep_ms(&mut self, duration_in_ms: u64) -> ! {
         self.awake.set_low();
         self.charger.power_save();
         self.esp.deep_sleep(duration_in_ms);

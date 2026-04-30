@@ -692,7 +692,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         board.board_hal.get_esp().set_restart_to_conf(false);
         board
             .board_hal
-            .deep_sleep(1000 * 1000 * 60 * deep_sleep_duration_minutes as u64)
+            .deep_sleep_ms(1000 * 60 * deep_sleep_duration_minutes as u64)
             .await;
     }
 }
@@ -1122,7 +1122,7 @@ async fn wait_infinity(
                     board.board_hal.get_esp().set_restart_to_conf(false);
                     // ensure clean http answer / visible confirmation
                     Timer::after_millis(500).await;
-                    board.board_hal.deep_sleep(0).await;
+                    board.board_hal.deep_sleep_ms(0).await;
                 }
 
                 // Short tick while holding so the pattern updates smoothly.
@@ -1231,7 +1231,7 @@ async fn wait_infinity(
                 .lock()
                 .await
                 .board_hal
-                .deep_sleep(0)
+                .deep_sleep_ms(0)
                 .await;
         }
     }
