@@ -130,6 +130,7 @@ pub struct PlantConfig {
     pub max_pump_current_ma: u16,
     pub ignore_current_error: bool,
     pub fertilizer_s: u16,
+    pub fertilizer_cooldown_min: u16,
 }
 
 impl Default for PlantConfig {
@@ -152,6 +153,7 @@ impl Default for PlantConfig {
             max_pump_current_ma: 3000,
             ignore_current_error: true,
             fertilizer_s: 0,
+            fertilizer_cooldown_min: 1440, // 1 day default
         }
     }
 }
