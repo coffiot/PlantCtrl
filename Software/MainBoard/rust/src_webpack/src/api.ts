@@ -128,6 +128,7 @@ export interface PlantConfig {
     min_moisture: number,
     pump_time_s: number,
     pump_cooldown_min: number,
+    fertilizer_s: number,
     pump_hour_start: number,
     pump_hour_end: number,
     pump_limit_ml: number,

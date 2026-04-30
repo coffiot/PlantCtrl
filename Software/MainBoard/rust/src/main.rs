@@ -715,6 +715,15 @@ pub async fn do_secure_pump(
     let mut pump_time_ms: u32 = 0;
 
     if !dry_run {
+        // Run fertilizer pump first if configured
+        if plant_config.fertilizer_s > 0 {
+            info!("Starting fertilizer pump for {} seconds", plant_config.fertilizer_s);
+            board.board_hal.extra2(true).await?;
+            Timer::after_millis(plant_config.fertilizer_s as u64 * 1000).await;
+            board.board_hal.extra2(false).await?;
+            info!("Fertilizer pump stopped");
+        }
+
         board.board_hal.get_tank_sensor()?.reset_flow_meter();
         board.board_hal.get_tank_sensor()?.start_flow_meter();
         board.board_hal.pump(plant_id, true).await?;
