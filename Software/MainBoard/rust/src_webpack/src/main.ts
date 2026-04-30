@@ -304,6 +304,12 @@ export class Controller {
         })
     }
 
+    testFertilizerPump() {
+        fetch(PUBLIC_URL + "/fertilizerpumptest", {
+            method: "POST"
+        })
+    }
+
     testPlant(plantId: number) {
         let counter = 0
         let limit = 30
