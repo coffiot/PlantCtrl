@@ -164,7 +164,7 @@ pub trait BoardInteraction<'a> {
     async fn get_mptt_voltage(&mut self) -> FatResult<Voltage>;
     async fn get_mptt_current(&mut self) -> FatResult<Current>;
     async fn can_power(&mut self, state: bool) -> FatResult<()>;
-    async fn extra2(&mut self, enable: bool) -> FatResult<()>;
+    async fn extra1(&mut self, enable: bool) -> FatResult<()>;
 
     async fn backup_config(&mut self, config: &PlantControllerConfig) -> FatResult<()>;
     async fn read_backup(&mut self) -> FatResult<PlantControllerConfig>;
@@ -176,12 +176,7 @@ pub trait BoardInteraction<'a> {
     }
 
     /// Return the last known firmware build timestamps per sensor, set during detect_sensors.
-    fn get_sensor_build_minutes(
-        &self,
-    ) -> (
-        [Option<u32>; PLANT_COUNT],
-        [Option<u32>; PLANT_COUNT],
-    ) {
+    fn get_sensor_build_minutes(&self) -> ([Option<u32>; PLANT_COUNT], [Option<u32>; PLANT_COUNT]) {
         ([None; PLANT_COUNT], [None; PLANT_COUNT])
     }
 

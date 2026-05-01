@@ -109,9 +109,9 @@ where
     T: Read + Write,
 {
     let mut board = BOARD_ACCESS.get().await.lock().await;
-    board.board_hal.extra2(true).await?;
+    board.board_hal.extra1(true).await?;
     embassy_time::Timer::after_millis(1000).await;
-    board.board_hal.extra2(false).await?;
+    board.board_hal.extra1(false).await?;
     Ok(None)
 }
 
