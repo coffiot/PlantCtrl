@@ -733,9 +733,9 @@ pub async fn do_secure_pump(
                     &elapsed_minutes.to_string(),
                     "",
                 );
-                board.board_hal.extra1(true).await?;
+                board.board_hal.fertilizer_pump(true).await?;
                 Timer::after_millis(plant_config.fertilizer_s as u64 * 1000).await;
-                board.board_hal.extra1(false).await?;
+                board.board_hal.fertilizer_pump(false).await?;
                 info!("Fertilizer pump stopped");
 
                 // Store the current time as last fertilizer time

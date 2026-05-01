@@ -484,11 +484,11 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
         Ok(())
     }
 
-    async fn extra1(&mut self, enable: bool) -> FatResult<()> {
+    async fn fertilizer_pump(&mut self, enable: bool) -> FatResult<()> {
         if enable {
-            self.extra1.set_high();
+            self.extra2.set_high();
         } else {
-            self.extra1.set_low();
+            self.extra2.set_low();
         }
         Ok(())
     }
