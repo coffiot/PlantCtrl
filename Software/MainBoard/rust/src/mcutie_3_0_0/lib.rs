@@ -220,7 +220,7 @@ impl<'t, T: Deref<Target = str> + 't, L: Publishable + 't, const S: usize>
                 username: self.username,
                 password: self.password,
                 subscriptions: self.subscriptions,
-                keep_alive
+                keep_alive,
             },
         )
     }

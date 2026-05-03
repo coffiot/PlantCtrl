@@ -391,7 +391,7 @@ impl<'a> BoardInteraction<'a> for V4<'a> {
 
             let mut moistures = Moistures::default();
             let _ = wait_for_can_measurements(&mut twai, &mut moistures)
-                .with_timeout(Duration::from_millis(1000))
+                .with_timeout(Duration::from_millis(5000))
                 .await;
             Ok(moistures)
         })
