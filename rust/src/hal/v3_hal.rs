@@ -146,7 +146,7 @@ pub(crate) fn create_v3(
 
     let signal_counter = peripherals.pcnt0;
 
-    signal_counter.set_low_limit(Some(0))?;
+    signal_counter.set_low_limit(None)?;
     signal_counter.set_high_limit(Some(i16::MAX))?;
 
     let ch0 = &signal_counter.channel0;
