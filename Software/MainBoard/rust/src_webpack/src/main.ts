@@ -29,7 +29,7 @@ import {
     SetTime, SSIDList, TankInfo,
     TestPump,
     VersionInfo,
-    FileList, SolarState, PumpTestResult, Detection, CanPower
+    SaveInfo, SolarState, PumpTestResult, Detection, DetectionRequest, CanPower
 } from "./api";
 import {SolarView} from "./solarview";
 import {toast} from "./toast";
@@ -47,28 +47,26 @@ export class Controller {
             });
     }
 
-    loadLogLocaleConfig() {
-        return fetch(PUBLIC_URL + "/log_localization")
-            .then(response => response.json())
-            .then(json => json as LogLocalisation)
-            .then(loglocale => {
-                controller.logView.setLogLocalisation(loglocale)
-            })
-            .catch(error => {
-                console.log(error);
-            });
+    async loadLogLocaleConfig() {
+        try {
+            const response = await fetch(PUBLIC_URL + "/log_localization");
+            const json = await response.json();
+            const loglocale = json as LogLocalisation;
+            controller.logView.setLogLocalisation(loglocale);
+        } catch (error) {
+            console.log(error);
+        }
     }
 
-    loadLog() {
-        return fetch(PUBLIC_URL + "/log")
-            .then(response => response.json())
-            .then(json => json as LogArray)
-            .then(logs => {
-                controller.logView.setLog(logs)
-            })
-            .catch(error => {
-                console.log(error);
-            });
+    async loadLog() {
+        try {
+            const response = await fetch(PUBLIC_URL + "/log");
+            const json = await response.json();
+            const logs = json as LogArray;
+            controller.logView.setLog(logs);
+        } catch (error) {
+            console.log(error);
+        }
     }
 
     async getBackupInfo(): Promise<void> {
@@ -93,65 +91,36 @@ export class Controller {
         }
     }
 
-    async updateFileList(): Promise<void> {
+    async updateSaveList(): Promise<void> {
         try {
-            const response = await fetch(PUBLIC_URL + "/files");
+            const response = await fetch(PUBLIC_URL + "/list_saves");
             const json = await response.json();
-            const filelist = json as FileList;
-            controller.fileview.setFileList(filelist, PUBLIC_URL);
+            const saves = json as SaveInfo[];
+            controller.fileview.setSaveList(saves, PUBLIC_URL);
         } catch (error) {
             console.log(error);
         }
     }
 
-    uploadFile(file: File, name: string) {
-        let current = 0;
-        let max = 100;
-        controller.progressview.addProgress("file_upload", (current / max) * 100, "Uploading File " + name + "(" + current + "/" + max + ")")
+    deleteSlot(idx: number) {
+        controller.progressview.addIndeterminate("slot_delete", "Deleting slot " + idx);
         const ajax = new XMLHttpRequest();
-        ajax.upload.addEventListener("progress", event => {
-            current = event.loaded / 1000;
-            max = event.total / 1000;
-            controller.progressview.addProgress("file_upload", (current / max) * 100, "Uploading File " + name + "(" + current + "/" + max + ")")
-        }, false);
-        ajax.addEventListener("load", () => {
-            controller.progressview.removeProgress("file_upload")
-            controller.updateFileList()
-        }, false);
-        ajax.addEventListener("error", () => {
-            alert("Error upload")
-            controller.progressview.removeProgress("file_upload")
-            controller.updateFileList()
-        }, false);
-        ajax.addEventListener("abort", () => {
-            alert("abort upload")
-            controller.progressview.removeProgress("file_upload")
-            controller.updateFileList()
-        }, false);
-        ajax.open("POST", PUBLIC_URL + "/file?filename=" + name);
-        ajax.send(file);
-    }
-
-    deleteFile(name: string) {
-        controller.progressview.addIndeterminate("file_delete", "Deleting " + name);
-        const ajax = new XMLHttpRequest();
-        ajax.open("DELETE", PUBLIC_URL + "/file?filename=" + name);
+        ajax.open("DELETE", PUBLIC_URL + "/delete_save?idx=" + idx);
         ajax.send();
         ajax.addEventListener("error", () => {
-            controller.progressview.removeProgress("file_delete")
-            alert("Error delete")
-            controller.updateFileList()
+            controller.progressview.removeProgress("slot_delete");
+            alert("Error deleting slot");
+            controller.updateSaveList();
         }, false);
         ajax.addEventListener("abort", () => {
-            controller.progressview.removeProgress("file_delete")
-            alert("Error upload")
-            controller.updateFileList()
+            controller.progressview.removeProgress("slot_delete");
+            alert("Aborted deleting slot");
+            controller.updateSaveList();
         }, false);
         ajax.addEventListener("load", () => {
-            controller.progressview.removeProgress("file_delete")
-            controller.updateFileList()
+            controller.progressview.removeProgress("slot_delete");
+            controller.updateSaveList();
         }, false);
-        controller.updateFileList()
     }
 
     async updateRTCData(): Promise<void> {
@@ -225,7 +194,7 @@ export class Controller {
 
     async version(): Promise<void> {
         controller.progressview.addIndeterminate("version", "Getting buildVersion")
-        const response = await fetch(PUBLIC_URL + "/version");
+        const response = await fetch(PUBLIC_URL + "/firmware_info");
         const json = await response.json();
         const versionInfo = json as VersionInfo;
         controller.progressview.removeProgress("version");
@@ -264,13 +233,21 @@ export class Controller {
             method: "POST",
             body: json,
         })
-            .then(response => response.text())
-            .then(text => statusCallback(text))
-            .then(_ => {
+            .then(async response => {
+                let text = response.text();
+                statusCallback(await text)
+                return response.status
+            })
+            .then(status => {
                 controller.progressview.removeProgress("set_config");
-                setTimeout(() => {
-                    controller.downloadConfig()
-                }, 250)
+                if (status == 200) {
+                    setTimeout(() => {
+                        controller.downloadConfig().then(() => {
+                            controller.updateSaveList().then(() => {
+                            });
+                        });
+                    }, 250)
+                }
             })
     }
 
@@ -327,6 +304,12 @@ export class Controller {
         })
     }
 
+    testFertilizerPump() {
+        fetch(PUBLIC_URL + "/fertilizerpumptest", {
+            method: "POST"
+        })
+    }
+
     testPlant(plantId: number) {
         let counter = 0
         let limit = 30
@@ -362,7 +345,7 @@ export class Controller {
             )
     }
 
-    async detectSensors(detection: Detection, silent: boolean = false) {
+    async detectSensors(detection: DetectionRequest, silent: boolean = false) {
         let counter = 0
         let limit = 5
         if (!silent) {
@@ -522,7 +505,7 @@ export class Controller {
 
     waitForReboot() {
         console.log("Check if controller online again")
-        fetch(PUBLIC_URL + "/version", {
+        fetch(PUBLIC_URL + "/firmware_info", {
             method: "GET",
             signal: AbortSignal.timeout(5000)
         }).then(response => {
@@ -600,7 +583,7 @@ export class Controller {
         this.hardwareView = new HardwareConfigView(this)
         this.detectBtn = document.getElementById("detect_sensors") as HTMLButtonElement
         this.detectBtn.onclick = () => {
-            const detection: Detection = {
+            const detection: DetectionRequest = {
                 plant: Array.from({length: PLANT_COUNT}, () => ({
                     sensor_a: true,
                     sensor_b: true,
@@ -638,7 +621,7 @@ export class Controller {
 
         try {
             await this.measure_moisture(true);
-            const detection: Detection = {
+            const detection: DetectionRequest = {
                 plant: Array.from({length: PLANT_COUNT}, () => ({
                     sensor_a: true,
                     sensor_b: true,
@@ -668,7 +651,7 @@ const tasks = [
     {task: controller.updateSolarData, displayString: "Updating Solar Data"},
     {task: controller.downloadConfig, displayString: "Downloading Configuration"},
     {task: controller.version, displayString: "Fetching Version Information"},
-    {task: controller.updateFileList, displayString: "Updating File List"},
+    {task: controller.updateSaveList, displayString: "Updating Save Slots"},
     {task: controller.getBackupInfo, displayString: "Fetching Backup Information"},
     {task: controller.loadLogLocaleConfig, displayString: "Loading Log Localization Config"},
     {task: controller.loadTankInfo, displayString: "Loading Tank Information"},
@@ -690,8 +673,9 @@ async function executeTasksSequentially() {
     }
 }
 
-executeTasksSequentially().then(r => {
-    controller.progressview.removeProgress("initial")
+executeTasksSequentially().then(() => {
+    controller.progressview.removeProgress("initial");
+    controller.logView.startLivePoll(PUBLIC_URL);
 });
 
 controller.progressview.removeProgress("rebooting");

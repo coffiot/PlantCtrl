@@ -8,6 +8,7 @@
     reason = "mem::forget is generally not safe to do with esp_hal types, especially those \
     holding buffers for the duration of a data transfer."
 )]
+#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 //TODO insert version here and read it in other parts, also read this for the ota webview
 esp_bootloader_esp_idf::esp_app_desc!();
@@ -17,8 +18,7 @@ use crate::config::{NetworkConfig, PlantConfig, PlantControllerConfig};
 use crate::fat_error::FatResult;
 use crate::hal::esp::MQTT_STAY_ALIVE;
 use crate::hal::PROGRESS_ACTIVE;
-use crate::hal::{esp_time, TIME_ACCESS};
-use crate::log::{log, LOG_ACCESS};
+use crate::log::log;
 use crate::tank::{determine_tank_state, TankError, TankState, WATER_FROZEN_THRESH};
 use crate::webserver::http_server;
 use crate::{
@@ -39,10 +39,10 @@ use embassy_net::Stack;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::mutex::{Mutex, MutexGuard};
 use embassy_sync::once_lock::OnceLock;
-use embassy_time::{Duration, Instant, Timer, WithTimeout};
+use embassy_time::{Duration, Instant, Timer};
 use esp_hal::rom::ets_delay_us;
 use esp_hal::system::software_reset;
-use esp_println::{logger, println};
+use esp_println::println;
 use hal::battery::BatteryState;
 use log::LogMessage;
 use option_lock::OptionLock;
@@ -122,6 +122,7 @@ struct PumpInfo {
     median_current_ma: u16,
     max_current_ma: u16,
     min_current_ma: u16,
+    error: String,
 }
 
 #[derive(Serialize)]
@@ -129,10 +130,11 @@ pub struct PumpResult {
     median_current_ma: u16,
     max_current_ma: u16,
     min_current_ma: u16,
-    error: bool,
+    error: String,
     flow_value_ml: f32,
     flow_value_count: i16,
     pump_time_s: u16,
+    overcurrent_ma: Option<u16>,
 }
 
 #[derive(Serialize, Debug, PartialEq)]
@@ -167,26 +169,25 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
     let cur = match board.board_hal.get_rtc_module().get_rtc_time().await {
         Ok(value) => {
             {
-                let guard = TIME_ACCESS.get().await.lock().await;
-                guard.set_current_time_us(value.timestamp_micros() as u64);
+                board
+                    .board_hal
+                    .get_esp()
+                    .rtc
+                    .set_current_time_us(value.timestamp_micros() as u64);
             }
             value
         }
         Err(err) => {
             info!("rtc module error: {err:?}");
             board.board_hal.general_fault(true).await;
-            esp_time().await
+            board.board_hal.get_time().await
         }
     };
 
     //check if we know the time current > 2020 (plausibility checks, this code is newer than 2020)
     if cur.year() < 2020 {
         to_config = true;
-        LOG_ACCESS
-            .lock()
-            .await
-            .log(LogMessage::YearInplausibleForceConfig, 0, 0, "", "")
-            .await;
+        log(LogMessage::YearInplausibleForceConfig, 0, 0, "", "");
     }
     info!("cur is {cur}");
     match update_charge_indicator(&mut board).await {
@@ -194,16 +195,12 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         Err(error) => {
             board.board_hal.general_fault(true).await;
             error!("Error updating charge indicator: {error}");
-            log(LogMessage::MPPTError, 0, 0, "", "").await;
+            log(LogMessage::MPPTError, 0, 0, "", "");
             let _ = board.board_hal.set_charge_indicator(false).await;
         }
     }
     if board.board_hal.get_esp().get_restart_to_conf() {
-        LOG_ACCESS
-            .lock()
-            .await
-            .log(LogMessage::ConfigModeSoftwareOverride, 0, 0, "", "")
-            .await;
+        log(LogMessage::ConfigModeSoftwareOverride, 0, 0, "", "");
         for _i in 0..2 {
             board.board_hal.general_fault(true).await;
             Timer::after_millis(100).await;
@@ -215,11 +212,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         board.board_hal.get_esp().set_restart_to_conf(false);
     } else if board.board_hal.get_esp().mode_override_pressed() {
         board.board_hal.general_fault(true).await;
-        LOG_ACCESS
-            .lock()
-            .await
-            .log(LogMessage::ConfigModeButtonOverride, 0, 0, "", "")
-            .await;
+        log(LogMessage::ConfigModeButtonOverride, 0, 0, "", "");
         for _i in 0..5 {
             board.board_hal.general_fault(true).await;
             Timer::after_millis(100).await;
@@ -247,8 +240,8 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         let reboot_now = Arc::new(AtomicBool::new(false));
         println!("starting webserver");
 
-        spawner.spawn(http_server(reboot_now.clone(), stack))?;
-        wait_infinity(board, WaitType::MissingConfig, reboot_now.clone()).await;
+        let _ = http_server(reboot_now.clone(), stack);
+        wait_infinity(board, WaitType::MissingConfig, reboot_now.clone(), UTC).await;
     }
 
     let mut stack: OptionLock<Stack> = OptionLock::empty();
@@ -285,7 +278,6 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         }),
         None => UTC, // Fallback to UTC if no timezone is set
     };
-    let _timezone = UTC;
 
     let timezone_time = cur.with_timezone(&timezone);
     info!(
@@ -297,46 +289,45 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
 
     if let NetworkMode::Wifi { ref ip_address, .. } = network_mode {
         publish_firmware_info(&mut board, version, ip_address, &timezone_time.to_rfc3339()).await;
-        publish_battery_state(&mut board).await;
+        publish_battery_state(&mut board).await.unwrap_or_else(|e| {
+            error!("Error publishing battery state {e}");
+        });
         let _ = publish_mppt_state(&mut board).await;
     }
 
-    LOG_ACCESS
-        .lock()
-        .await
-        .log(
-            LogMessage::StartupInfo,
-            matches!(network_mode, NetworkMode::Wifi { .. }) as u32,
-            matches!(
-                network_mode,
-                NetworkMode::Wifi {
-                    sntp: SntpMode::Sync { .. },
-                    ..
-                }
-            ) as u32,
-            matches!(network_mode, NetworkMode::Wifi { mqtt: true, .. })
-                .to_string()
-                .as_str(),
-            "",
-        )
-        .await;
+    log(
+        LogMessage::StartupInfo,
+        matches!(network_mode, NetworkMode::Wifi { .. }) as u32,
+        matches!(
+            network_mode,
+            NetworkMode::Wifi {
+                sntp: SntpMode::Sync { .. },
+                ..
+            }
+        ) as u32,
+        matches!(network_mode, NetworkMode::Wifi { mqtt: true, .. })
+            .to_string()
+            .as_str(),
+        "",
+    );
 
     if to_config {
         //check if client or ap mode and init Wi-Fi
         info!("executing config mode override");
         //config upload will trigger reboot!
         let reboot_now = Arc::new(AtomicBool::new(false));
-        spawner.spawn(http_server(reboot_now.clone(), stack.take().unwrap()))?;
-        wait_infinity(board, WaitType::ConfigButton, reboot_now.clone()).await;
+        let stack_val = stack.take();
+        if let Some(s) = stack_val {
+            spawner.spawn(http_server(reboot_now.clone(), s)?);
+        } else {
+            bail!("Network stack missing, hard abort")
+        }
+        wait_infinity(board, WaitType::ConfigButton, reboot_now.clone(), timezone).await;
     } else {
-        LOG_ACCESS
-            .lock()
-            .await
-            .log(LogMessage::NormalRun, 0, 0, "", "")
-            .await;
+        log(LogMessage::NormalRun, 0, 0, "", "");
     }
 
-    let dry_run = false;
+    let dry_run = MQTT_STAY_ALIVE.load(Ordering::Relaxed);
 
     let tank_state = determine_tank_state(&mut board).await;
 
@@ -344,38 +335,22 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         if let Some(err) = tank_state.got_error(&board.board_hal.get_config().tank) {
             match err {
                 TankError::SensorDisabled => { /* unreachable */ }
-                TankError::SensorMissing(raw_value_mv) => {
-                    LOG_ACCESS
-                        .lock()
-                        .await
-                        .log(
-                            LogMessage::TankSensorMissing,
-                            raw_value_mv as u32,
-                            0,
-                            "",
-                            "",
-                        )
-                        .await
-                }
-                TankError::SensorValueError { value, min, max } => {
-                    LOG_ACCESS
-                        .lock()
-                        .await
-                        .log(
-                            LogMessage::TankSensorValueRangeError,
-                            min as u32,
-                            max as u32,
-                            &format!("{value}"),
-                            "",
-                        )
-                        .await
-                }
+                TankError::SensorMissing(raw_value_mv) => log(
+                    LogMessage::TankSensorMissing,
+                    raw_value_mv as u32,
+                    0,
+                    "",
+                    "",
+                ),
+                TankError::SensorValueError { value, min, max } => log(
+                    LogMessage::TankSensorValueRangeError,
+                    min as u32,
+                    max as u32,
+                    &format!("{value}"),
+                    "",
+                ),
                 TankError::BoardError(err) => {
-                    LOG_ACCESS
-                        .lock()
-                        .await
-                        .log(LogMessage::TankSensorBoardError, 0, 0, "", &err.to_string())
-                        .await
+                    log(LogMessage::TankSensorBoardError, 0, 0, "", &err.to_string())
                 }
             }
             // disabled cannot trigger this because of wrapping if is_enabled
@@ -384,11 +359,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
             .warn_level(&board.board_hal.get_config().tank)
             .is_ok_and(|warn| warn)
         {
-            LOG_ACCESS
-                .lock()
-                .await
-                .log(LogMessage::TankWaterLevelLow, 0, 0, "", "")
-                .await;
+            log(LogMessage::TankWaterLevelLow, 0, 0, "", "");
             board.board_hal.general_fault(true).await;
         }
     }
@@ -406,22 +377,30 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
     }
     info!("Water temp is {}", water_temp.as_ref().unwrap_or(&0.));
 
-    publish_tank_state(&mut board, &tank_state, water_temp).await;
+    publish_tank_state(&mut board, &tank_state, water_temp)
+        .await
+        .unwrap_or_else(|e| {
+            error!("Error publishing tank state {e}");
+        });
 
     let moisture = board.board_hal.measure_moisture_hz().await?;
 
-    let plantstate: [PlantState; PLANT_COUNT] = [
-        PlantState::read_hardware_state(moisture, 0, &mut board).await,
-        PlantState::read_hardware_state(moisture, 1, &mut board).await,
-        PlantState::read_hardware_state(moisture, 2, &mut board).await,
-        PlantState::read_hardware_state(moisture, 3, &mut board).await,
-        PlantState::read_hardware_state(moisture, 4, &mut board).await,
-        PlantState::read_hardware_state(moisture, 5, &mut board).await,
-        PlantState::read_hardware_state(moisture, 6, &mut board).await,
-        PlantState::read_hardware_state(moisture, 7, &mut board).await,
+    let mut plantstate: [PlantState; PLANT_COUNT] = [
+        PlantState::interpret_raw_values(moisture, 0, &mut board).await,
+        PlantState::interpret_raw_values(moisture, 1, &mut board).await,
+        PlantState::interpret_raw_values(moisture, 2, &mut board).await,
+        PlantState::interpret_raw_values(moisture, 3, &mut board).await,
+        PlantState::interpret_raw_values(moisture, 4, &mut board).await,
+        PlantState::interpret_raw_values(moisture, 5, &mut board).await,
+        PlantState::interpret_raw_values(moisture, 6, &mut board).await,
+        PlantState::interpret_raw_values(moisture, 7, &mut board).await,
     ];
 
-    publish_plant_states(&mut board, &timezone_time.clone(), &plantstate).await;
+    publish_plant_states(&mut board, &timezone_time.clone(), &plantstate)
+        .await
+        .unwrap_or_else(|e| {
+            error!("Error publishing plant states {e}");
+        });
 
     let pump_required = plantstate
         .iter()
@@ -429,11 +408,8 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
         .any(|(it, conf)| it.needs_to_be_watered(conf, &timezone_time))
         && !water_frozen;
     if pump_required {
-        LOG_ACCESS
-            .lock()
-            .await
-            .log(LogMessage::EnableMain, dry_run as u32, 0, "", "")
-            .await;
+        log(LogMessage::EnableMain, dry_run as u32, 0, "", "");
+        let mut overcurrent_results: [Option<u16>; PLANT_COUNT] = [None; PLANT_COUNT];
         for (plant_id, (state, plant_config)) in plantstate
             .iter()
             .zip(&board.board_hal.get_config().plants.clone())
@@ -454,8 +430,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
                         plant_config.max_consecutive_pump_count as u32,
                         &(plant_id + 1).to_string(),
                         "",
-                    )
-                    .await;
+                    );
                     board.board_hal.fault(plant_id, true).await?;
                 }
                 log(
@@ -464,8 +439,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
                     plant_config.pump_time_s as u32,
                     &dry_run.to_string(),
                     "",
-                )
-                .await;
+                );
                 board
                     .board_hal
                     .get_esp()
@@ -473,21 +447,50 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
                 board.board_hal.get_esp().last_pump_time(plant_id);
                 //state.active = true;
 
-                pump_info(plant_id, true, pump_ineffective, 0, 0, 0, false).await;
-
-                let result = do_secure_pump(&mut board, plant_id, plant_config, dry_run).await?;
-                //stop pump regardless of prior result//todo refactor to inner?
-                board.board_hal.pump(plant_id, false).await?;
                 pump_info(
+                    &mut board,
                     plant_id,
-                    false,
+                    true,
                     pump_ineffective,
-                    result.median_current_ma,
-                    result.max_current_ma,
-                    result.min_current_ma,
-                    result.error,
+                    0,
+                    0,
+                    0,
+                    String::new(),
                 )
                 .await;
+
+                let result = do_secure_pump(&mut board, plant_id, plant_config, dry_run).await;
+                match result {
+                    Ok(state) => {
+                        overcurrent_results[plant_id] = state.overcurrent_ma;
+                        pump_info(
+                            &mut board,
+                            plant_id,
+                            false,
+                            pump_ineffective,
+                            state.median_current_ma,
+                            state.max_current_ma,
+                            state.min_current_ma,
+                            state.error,
+                        )
+                        .await;
+                    }
+                    Err(err) => {
+                        pump_info(
+                            &mut board,
+                            plant_id,
+                            false,
+                            pump_ineffective,
+                            0,
+                            0,
+                            0,
+                            format!("{err:?}"),
+                        )
+                        .await;
+                    }
+                }
+                //stop pump regardless of prior result//todo refactor to inner?
+                board.board_hal.pump(plant_id, false).await?;
             } else if !state.pump_in_timeout(plant_config, &timezone_time) {
                 // plant does not need to be watered and is not in timeout
                 // -> reset consecutive pump count
@@ -495,6 +498,64 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
                     .board_hal
                     .get_esp()
                     .store_consecutive_pump_count(plant_id, 0);
+            }
+        }
+        for (plant_id, overcurrent) in overcurrent_results.iter().enumerate() {
+            if let Some(current_ma) = *overcurrent {
+                plantstate[plant_id].pump.overcurrent_error = Some(current_ma);
+            }
+        }
+        publish_plant_states(&mut board, &timezone_time.clone(), &plantstate)
+            .await
+            .unwrap_or_else(|e| {
+                error!("Error publishing plant states after pumping {e}");
+            });
+    } else {
+        // Pump corrosion protection: pulses each pump once a week for 2s around midday.
+        let last_check_day = board
+            .board_hal
+            .get_esp()
+            .get_last_corrosion_protection_check_day();
+        if board
+            .board_hal
+            .get_config()
+            .hardware
+            .pump_corrosion_protection
+        {
+            let current_day = timezone_time.weekday().number_from_monday() as i8;
+            let current_hour = timezone_time.hour();
+
+            // Monday (1) and around midday (11-13)
+            if current_day == 1 && (11..14).contains(&current_hour) {
+                if last_check_day != current_day {
+                    info!("Running pump corrosion protection");
+                    for plant_id in 0..PLANT_COUNT {
+                        let mut plant_config =
+                            board.board_hal.get_config().plants[plant_id].clone();
+                        plant_config.pump_time_s = 2;
+                        plant_config.pump_limit_ml = 1000; // high limit to ensure it runs for 2s
+
+                        log(
+                            LogMessage::PumpPlant,
+                            (plant_id + 1) as u32,
+                            2,
+                            "corrosion_prot",
+                            "",
+                        );
+                        let _ = do_secure_pump(&mut board, plant_id, &plant_config, dry_run).await;
+                        let _ = board.board_hal.pump(plant_id, false).await;
+                    }
+                    board
+                        .board_hal
+                        .get_esp()
+                        .set_last_corrosion_protection_check_day(current_day);
+                }
+            } else if last_check_day != current_day && current_day != 1 {
+                // Reset check day if it's a different day (and not Monday), so it can trigger again next week
+                board
+                    .board_hal
+                    .get_esp()
+                    .set_last_corrosion_protection_check_day(-1);
             }
         }
     }
@@ -606,35 +667,45 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
                 .mqtt_publish("/deepsleep", "night 1h").await;
             60
         };
+
     let _ = board
         .board_hal
         .get_esp()
         .mqtt_publish("/state", "sleep")
         .await;
-
     info!("Go to sleep for {deep_sleep_duration_minutes} minutes");
+
     //determine next event
     //is light out of work trigger soon?
     //is battery low ??
     //is deep sleep
-    //TODO
-    //mark_app_valid();
 
     let stay_alive = MQTT_STAY_ALIVE.load(Ordering::Relaxed);
     info!("Check stay alive, current state is {stay_alive}");
 
     if stay_alive {
         let reboot_now = Arc::new(AtomicBool::new(false));
-        spawner.spawn(http_server(reboot_now.clone(), stack.take().unwrap()))?;
-        wait_infinity(board, WaitType::MqttConfig, reboot_now.clone()).await;
+        if let Some(s) = stack.take() {
+            spawner.spawn(http_server(reboot_now.clone(), s)?);
+            wait_infinity(board, WaitType::MqttConfig, reboot_now.clone(), timezone).await;
+        } else {
+            bail!("Network Stack missing, hard abort");
+        }
     } else {
         //TODO wait for all mqtt publishes?
+        log(
+            LogMessage::DeepSleep,
+            deep_sleep_duration_minutes,
+            0,
+            "",
+            "",
+        );
         Timer::after_millis(5000).await;
 
         board.board_hal.get_esp().set_restart_to_conf(false);
         board
             .board_hal
-            .deep_sleep(1000 * 1000 * 60 * deep_sleep_duration_minutes as u64)
+            .deep_sleep_ms(1000 * 60 * deep_sleep_duration_minutes as u64)
             .await;
     }
 }
@@ -652,11 +723,50 @@ pub async fn do_secure_pump(
 
     let mut current_collector = vec![0_u16; steps_in_50ms];
     let mut flow_collector = vec![0_i16; steps_in_50ms];
-    let mut error = false;
+    let mut error = String::new();
     let mut first_error = true;
     let mut pump_time_ms: u32 = 0;
+    let mut overcurrent_ma: Option<u16> = None;
 
     if !dry_run {
+        // Run fertilizer pump first if configured and not in cooldown
+        if plant_config.fertilizer_s > 0 {
+            let current_time = board.board_hal.get_time().await;
+            let last_fertilizer = board.board_hal.get_esp().last_fertilizer_time(plant_id);
+            let elapsed_minutes = (current_time.timestamp() - last_fertilizer) / 60;
+
+            if elapsed_minutes >= plant_config.fertilizer_cooldown_min as i64 {
+                info!(
+                    "Starting fertilizer pump for {} seconds (last fertilizer was {} minutes ago)",
+                    plant_config.fertilizer_s, elapsed_minutes
+                );
+                log(
+                    LogMessage::FertilizerApplied,
+                    plant_config.fertilizer_s as u32,
+                    (plant_id + 1) as u32,
+                    &elapsed_minutes.to_string(),
+                    "",
+                );
+                board.board_hal.fertilizer_pump(true).await?;
+                Timer::after_millis(plant_config.fertilizer_s as u64 * 1000).await;
+                board.board_hal.fertilizer_pump(false).await?;
+                info!("Fertilizer pump stopped");
+
+                // Store the current time as last fertilizer time
+                board
+                    .board_hal
+                    .get_esp()
+                    .store_last_fertilizer_time(plant_id, current_time);
+            } else {
+                let remaining_minutes =
+                    plant_config.fertilizer_cooldown_min as i64 - elapsed_minutes;
+                info!(
+                    "Skipping fertilizer (cooldown: {} minutes remaining)",
+                    remaining_minutes
+                );
+            }
+        }
+
         board.board_hal.get_tank_sensor()?.reset_flow_meter();
         board.board_hal.get_tank_sensor()?.start_flow_meter();
         board.board_hal.pump(plant_id, true).await?;
@@ -686,46 +796,48 @@ pub async fn do_secure_pump(
                         && high_current
                         && current_ma > STARTUP_ABORT_CURRENT_MA
                     {
+                        let err_msg = format!("OverCurrent startup: {}mA", current_ma);
                         log(
                             LogMessage::PumpOverCurrent,
                             plant_id as u32 + 1,
                             current_ma as u32,
                             plant_config.max_pump_current_ma.to_string().as_str(),
                             step.to_string().as_str(),
-                        )
-                        .await;
-                        error = true;
+                        );
+                        overcurrent_ma = Some(current_ma);
+                        error = err_msg;
                     } else if high_current && first_error {
+                        let err_msg = format!("OverCurrent: {}mA", current_ma);
                         log(
                             LogMessage::PumpOverCurrent,
                             plant_id as u32 + 1,
                             current_ma as u32,
                             plant_config.max_pump_current_ma.to_string().as_str(),
                             step.to_string().as_str(),
-                        )
-                        .await;
+                        );
+                        overcurrent_ma = Some(current_ma);
                         board.board_hal.general_fault(true).await;
                         board.board_hal.fault(plant_id, true).await?;
                         if !plant_config.ignore_current_error {
-                            error = true;
+                            error = err_msg;
                             break;
                         }
                         first_error = false;
                     }
                     let low_current = current_ma < plant_config.min_pump_current_ma;
                     if low_current && first_error {
+                        let err_msg = format!("OpenLoop: {}mA", current_ma);
                         log(
                             LogMessage::PumpOpenLoopCurrent,
                             plant_id as u32 + 1,
                             current_ma as u32,
                             plant_config.min_pump_current_ma.to_string().as_str(),
                             step.to_string().as_str(),
-                        )
-                        .await;
+                        );
                         board.board_hal.general_fault(true).await;
                         board.board_hal.fault(plant_id, true).await?;
                         if !plant_config.ignore_current_error {
-                            error = true;
+                            error = err_msg;
                             break;
                         }
                         first_error = false;
@@ -734,15 +846,15 @@ pub async fn do_secure_pump(
                 Err(err) => {
                     if !plant_config.ignore_current_error {
                         info!("Error getting pump current: {err}");
+                        let err_msg = format!("MissingSensor: {err:?}");
                         log(
                             LogMessage::PumpMissingSensorCurrent,
                             plant_id as u32,
                             0,
                             "",
                             "",
-                        )
-                        .await;
-                        error = true;
+                        );
+                        error = err_msg;
                         break;
                     } else {
                         error!("Error getting pump current: {err}");
@@ -764,9 +876,13 @@ pub async fn do_secure_pump(
                 }
                 None => Duration::from_millis(1),
             };
+            hal::PlantHal::feed_watchdog();
             Timer::after(sleep_time).await;
             pump_time_ms += 50;
         }
+    } else {
+        //noticable dummy value
+        pump_time_ms = 1337;
     }
     board.board_hal.get_tank_sensor()?.stop_flow_meter();
     let final_flow_value = board.board_hal.get_tank_sensor()?.get_flow_meter_value();
@@ -781,6 +897,7 @@ pub async fn do_secure_pump(
         flow_value_count: final_flow_value,
         pump_time_s: (pump_time_ms / 1000) as u16,
         error,
+        overcurrent_ma,
     })
 }
 
@@ -801,30 +918,29 @@ async fn publish_tank_state(
     board: &mut MutexGuard<'_, CriticalSectionRawMutex, HAL<'static>>,
     tank_state: &TankState,
     water_temp: FatResult<f32>,
-) {
+) -> FatResult<()> {
     let state = serde_json::to_string(
         &tank_state.as_mqtt_info(&board.board_hal.get_config().tank, &water_temp),
-    )
-    .unwrap();
+    )?;
     board
         .board_hal
         .get_esp()
         .mqtt_publish("/water", &state)
         .await;
+    Ok(())
 }
 
 async fn publish_plant_states(
     board: &mut MutexGuard<'_, CriticalSectionRawMutex, HAL<'static>>,
     timezone_time: &DateTime<Tz>,
     plantstate: &[PlantState; 8],
-) {
+) -> FatResult<()> {
     for (plant_id, (plant_state, plant_conf)) in plantstate
         .iter()
         .zip(&board.board_hal.get_config().plants.clone())
         .enumerate()
     {
-        let state =
-            serde_json::to_string(&plant_state.to_mqtt_info(plant_conf, timezone_time)).unwrap();
+        let state = serde_json::to_string(&plant_state.to_mqtt_info(plant_conf, timezone_time))?;
         let plant_topic = format!("/plant{}", plant_id + 1);
         let _ = board
             .board_hal
@@ -832,6 +948,7 @@ async fn publish_plant_states(
             .mqtt_publish(&plant_topic, &state)
             .await;
     }
+    Ok(())
 }
 
 async fn publish_firmware_info(
@@ -927,13 +1044,14 @@ async fn try_connect_wifi_sntp_mqtt(
 }
 
 async fn pump_info(
+    board: &mut MutexGuard<'_, CriticalSectionRawMutex, HAL<'static>>,
     plant_id: usize,
     pump_active: bool,
     pump_ineffective: bool,
     median_current_ma: u16,
     max_current_ma: u16,
     min_current_ma: u16,
-    _error: bool,
+    error: String,
 ) {
     let pump_info = PumpInfo {
         enabled: pump_active,
@@ -941,16 +1059,13 @@ async fn pump_info(
         median_current_ma,
         max_current_ma,
         min_current_ma,
+        error,
     };
     let pump_topic = format!("/pump{}", plant_id + 1);
 
     match serde_json::to_string(&pump_info) {
         Ok(state) => {
-            BOARD_ACCESS
-                .get()
-                .await
-                .lock()
-                .await
+            board
                 .board_hal
                 .get_esp()
                 .mqtt_publish(&pump_topic, &state)
@@ -983,11 +1098,11 @@ async fn publish_mppt_state(
 
 async fn publish_battery_state(
     board: &mut MutexGuard<'_, CriticalSectionRawMutex, HAL<'static>>,
-) -> () {
+) -> FatResult<()> {
     let state = board.board_hal.get_battery_monitor().get_state().await;
     let value = match state {
         Ok(state) => {
-            let json = serde_json::to_string(&state).unwrap().to_owned();
+            let json = serde_json::to_string(&state)?.to_owned();
             json.to_owned()
         }
         Err(_) => "error".to_owned(),
@@ -999,12 +1114,14 @@ async fn publish_battery_state(
             .mqtt_publish("/battery", &value)
             .await;
     }
+    Ok(())
 }
 
 async fn wait_infinity(
     board: MutexGuard<'_, CriticalSectionRawMutex, HAL<'static>>,
     wait_type: WaitType,
     reboot_now: Arc<AtomicBool>,
+    timezone: Tz,
 ) -> ! {
     //since we force to have the lock when entering, we can release it to ensure the caller does not forget to dispose of it
     drop(board);
@@ -1014,6 +1131,7 @@ async fn wait_infinity(
     let mut pattern_step = 0;
     let serial_config_receive = AtomicBool::new(false);
     let mut suppress_further_mppt_error = false;
+    let mut last_mqtt_update: Option<Instant> = None;
 
     // Long-press exit (for webserver config modes): hold boot button for 5 seconds.
     let mut exit_hold_started: Option<Instant> = None;
@@ -1045,8 +1163,7 @@ async fn wait_infinity(
                 exit_hold_blink = !exit_hold_blink;
 
                 let progress = core::cmp::min(elapsed, exit_hold_duration);
-                let lit = ((progress.as_millis() as u64 * 8)
-                    / exit_hold_duration.as_millis() as u64)
+                let lit = ((progress.as_millis() * 8) / exit_hold_duration.as_millis())
                     .saturating_add(1)
                     .min(8) as usize;
 
@@ -1060,7 +1177,7 @@ async fn wait_infinity(
                     board.board_hal.get_esp().set_restart_to_conf(false);
                     // ensure clean http answer / visible confirmation
                     Timer::after_millis(500).await;
-                    board.board_hal.deep_sleep(0).await;
+                    board.board_hal.deep_sleep_ms(0).await;
                 }
 
                 // Short tick while holding so the pattern updates smoothly.
@@ -1089,6 +1206,22 @@ async fn wait_infinity(
                 Err(e) => {
                     error!("Error handling serial config: {e}");
                 }
+            }
+
+            // MQTT updates in config mode
+            let now = Instant::now();
+            if last_mqtt_update.is_none()
+                || now.duration_since(last_mqtt_update.unwrap_or(Instant::from_secs(0)))
+                    >= Duration::from_secs(60)
+            {
+                let cur = board.board_hal.get_time().await;
+                let timezone_time = cur.with_timezone(&timezone);
+
+                let esp = board.board_hal.get_esp();
+                esp.mqtt_publish("/state", "config").await;
+                esp.mqtt_publish("/firmware/last_online", &timezone_time.to_rfc3339())
+                    .await;
+                last_mqtt_update = Some(now);
             }
 
             // Skip default blink code when a progress display is active
@@ -1138,6 +1271,8 @@ async fn wait_infinity(
 
         Timer::after_millis(delay).await;
 
+        hal::PlantHal::feed_watchdog();
+
         if wait_type == WaitType::MqttConfig && !MQTT_STAY_ALIVE.load(Ordering::Relaxed) {
             reboot_now.store(true, Ordering::Relaxed);
         }
@@ -1151,7 +1286,7 @@ async fn wait_infinity(
                 .lock()
                 .await
                 .board_hal
-                .deep_sleep(0)
+                .deep_sleep_ms(0)
                 .await;
         }
     }
@@ -1196,10 +1331,13 @@ async fn handle_serial_config(
     }
 }
 
+use embassy_time::WithTimeout;
+#[allow(clippy::panic, clippy::unwrap_used, clippy::expect_used)]
 #[esp_rtos::main]
 async fn main(spawner: Spawner) -> ! {
     // intialize embassy
-    logger::init_logger_from_env();
+    crate::log::INTERCEPTOR.init();
+    spawner.spawn(log::log_task().unwrap());
     //force init here!
     match BOARD_ACCESS.init(
         PlantHal::create()
@@ -1244,12 +1382,17 @@ async fn get_version(
     let hash = &env!("VERGEN_GIT_SHA")[0..8];
 
     let board = board.board_hal.get_esp();
+    let heap = esp_alloc::HEAP.stats();
     VersionInfo {
         git_hash: branch + "@" + hash,
         build_time: env!("VERGEN_BUILD_TIMESTAMP").to_owned(),
         current: format!("{:?}", board.current),
         slot0_state: format!("{:?}", board.slot0_state),
         slot1_state: format!("{:?}", board.slot1_state),
+        heap_total: heap.size,
+        heap_used: heap.current_usage,
+        heap_free: heap.size.saturating_sub(heap.current_usage),
+        heap_max_used: heap.max_usage,
     }
 }
 
@@ -1260,4 +1403,8 @@ struct VersionInfo {
     current: String,
     slot0_state: String,
     slot1_state: String,
+    heap_total: usize,
+    heap_used: usize,
+    heap_free: usize,
+    heap_max_used: usize,
 }

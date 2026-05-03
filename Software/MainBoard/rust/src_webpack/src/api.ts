@@ -1,6 +1,17 @@
 export interface LogArray extends Array<LogEntry> {
 }
 
+export interface LiveLogEntry {
+    seq: number,
+    text: string,
+}
+
+export interface LiveLogResponse {
+    entries: LiveLogEntry[],
+    dropped: boolean,
+    next_seq: number,
+}
+
 export interface LogEntry {
     timestamp: string,
     message_id: number,
@@ -32,6 +43,12 @@ export interface NetworkConfig {
     mqtt_user: string | null,
     mqtt_password: string | null,
     max_wait: number
+}
+
+export interface SaveInfo {
+    idx: number,
+    len: number,
+    created_at: string | null,
 }
 
 export interface FileList {
@@ -92,6 +109,7 @@ export enum BoardVersion {
 export interface BoardHardware {
     board: BoardVersion,
     battery: BatteryBoardVersion,
+    pump_corrosion_protection: boolean,
 }
 
 export interface PlantControllerConfig {
@@ -110,6 +128,8 @@ export interface PlantConfig {
     min_moisture: number,
     pump_time_s: number,
     pump_cooldown_min: number,
+    fertilizer_s: number,
+    fertilizer_cooldown_min: number,
     pump_hour_start: number,
     pump_hour_end: number,
     pump_limit_ml: number,
@@ -165,6 +185,10 @@ export interface VersionInfo {
     current: string,
     slot0_state: string,
     slot1_state: string,
+    heap_total: number,
+    heap_used: number,
+    heap_free: number,
+    heap_max_used: number,
 }
 
 export interface BatteryState {
@@ -177,9 +201,22 @@ export interface BatteryState {
     state_of_health: string
 }
 
-export interface DetectionPlant {
+/// Request: which sensors to send IDENTIFY_CMD to.
+export interface SensorRequest {
     sensor_a: boolean,
-    sensor_b: boolean
+    sensor_b: boolean,
+}
+
+export interface DetectionRequest {
+    plant: SensorRequest[]
+}
+
+/// Response: detection result per plant.
+/// sensor_a / sensor_b: firmware build timestamp in minutes since Unix epoch,
+/// or null if the sensor did not respond.
+export interface DetectionPlant {
+    sensor_a: number | null,
+    sensor_b: number | null,
 }
 
 export interface Detection {
