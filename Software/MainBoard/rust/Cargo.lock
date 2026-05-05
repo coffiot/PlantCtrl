@@ -1901,6 +1901,7 @@ dependencies = [
  "chrono",
  "chrono-tz",
  "crc",
+ "critical-section",
  "deranged",
  "ds323x",
  "edge-dhcp",
