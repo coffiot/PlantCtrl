@@ -926,7 +926,7 @@ async fn publish_firmware_info(
     timezone_time: &str,
 ) {
     mqtt::publish("/firmware/address", ip_address).await;
-    mqtt::publish("/firmware/state", format!("{:?}", &version).as_str())
+    mqtt::publish("/firmware/state", &serde_json::to_string(&version).unwrap())
         .await;
     mqtt::publish("/firmware/last_online", timezone_time)
         .await;
