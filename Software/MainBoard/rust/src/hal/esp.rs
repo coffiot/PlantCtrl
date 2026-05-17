@@ -40,7 +40,9 @@ use esp_radio::wifi::sta::StationConfig;
 use esp_radio::wifi::{AuthenticationMethod, Config, Interface, WifiController};
 use log::{error, info, warn};
 use portable_atomic::AtomicBool;
-use sntpc::{get_time, NtpContext, NtpTimestampGenerator, NtpUdpSocket};
+use sntpc::{NtpContext, NtpTimestampGenerator, NtpUdpSocket, get_time};
+
+use crate::network::net_task;
 
 #[esp_hal::ram(unstable(rtc_fast), unstable(persistent))]
 static mut LAST_WATERING_TIMESTAMP: [i64; PLANT_COUNT] = [0; PLANT_COUNT];
@@ -656,11 +658,6 @@ impl Esp<'_> {
         }
     }
 
-}
-
-#[embassy_executor::task(pool_size = 2)]
-async fn net_task(mut runner: Runner<'static, Interface<'static>>) {
-    runner.run().await;
 }
 
 #[embassy_executor::task]
