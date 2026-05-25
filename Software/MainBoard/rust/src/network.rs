@@ -1,7 +1,7 @@
 use crate::bail;
 use crate::config::NetworkConfig;
 use crate::fat_error::{ContextExt, FatError, FatResult};
-use crate::hal::{PlantHal, HAL};
+use crate::hal::{HAL};
 use crate::mqtt;
 use crate::util::mk_static;
 use alloc::string::{String, ToString};
@@ -142,12 +142,14 @@ pub async fn sntp(max_wait_ms: u32, stack: Stack<'_>) -> FatResult<DateTime<Utc>
 }
 
 #[derive(Serialize, Debug, PartialEq)]
+#[allow(clippy::upper_case_acronyms)]
 pub enum SntpMode {
     OFFLINE,
     SYNC { current: DateTime<Utc> },
 }
 
 #[derive(Serialize, Debug, PartialEq)]
+#[allow(clippy::upper_case_acronyms)]
 pub enum NetworkMode {
     WIFI {
         sntp: SntpMode,

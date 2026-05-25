@@ -17,7 +17,7 @@ use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::mutex::MutexGuard;
 use embassy_sync::once_lock::OnceLock;
 use embassy_time::{Duration, Timer, WithTimeout};
-use log::{info, warn};
+use log::{error, info, warn};
 use mcutie::{
     Error, McutieBuilder, McutieReceiver, McutieTask, MqttMessage, PublishDisplay, Publishable,
     QoS, Topic,
@@ -266,7 +266,7 @@ pub async fn publish_tank_state(
     let state = serde_json::to_string(
         &tank_state.as_mqtt_info(&board.board_hal.get_config().tank, &water_temp),
     )?;
-    let _ = publish("/water", &*state).await;
+    let _ = publish("/water", &state).await;
     Ok(())
 }
 
@@ -288,13 +288,16 @@ pub async fn publish_plant_states(
 }
 
 pub async fn publish_firmware_info(
-    board: &mut MutexGuard<'_, CriticalSectionRawMutex, HAL<'static>>,
     version: VersionInfo,
     ip_address: &str,
     timezone_time: &str,
 ) {
     publish("/firmware/address", ip_address).await;
-    publish("/firmware/state", &serde_json::to_string(&version).unwrap()).await;
+    let version = &serde_json::to_string(&version);
+    match version {
+        Ok(version_str) => publish("/firmware/state", version_str).await,
+        Err(e) => error!("Failed to serialize version info: {}", e),
+    }
     publish("/firmware/last_online", timezone_time).await;
     publish("/state", "online").await;
 }
@@ -312,8 +315,8 @@ pub struct PumpInfo {
     pub flow_ml: f32,
 }
 
+#[allow(clippy::too_many_arguments)]
 pub async fn pump_info(
-    board: &mut MutexGuard<'_, CriticalSectionRawMutex, HAL<'static>>,
     plant_id: usize,
     pump_active: bool,
     pump_ineffective: bool,

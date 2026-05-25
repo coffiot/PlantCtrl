@@ -161,10 +161,11 @@ pub async fn determine_tank_state(
     if board.board_hal.get_config().tank.tank_sensor_enabled {
         match board
             .board_hal
-            .get_tank_sensor()
-            .and_then(|f| core::prelude::v1::Ok(f.tank_sensor_voltage()))
+            .get_tank_sensor().tank_sensor_voltage().await
         {
-            Ok(raw_sensor_value_mv) => TankState::Present(raw_sensor_value_mv.await.unwrap()),
+            Ok(raw_sensor_value_mv) => {
+                TankState::Present(raw_sensor_value_mv)
+            },
             Err(err) => TankState::Error(TankError::BoardError { message: err.to_string() }),
         }
     } else {

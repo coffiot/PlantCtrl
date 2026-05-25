@@ -7,10 +7,10 @@ use esp_hal::delay::Delay;
 use esp_hal::gpio::{DriveMode, Flex, Input, InputConfig, Output, OutputConfig, Pull};
 use esp_hal::pcnt::channel::CtrlMode::Keep;
 use esp_hal::pcnt::channel::EdgeMode::{Hold, Increment};
-use esp_hal::pcnt::unit::Unit;
+use esp_hal::pcnt::unit::{Unit};
 use esp_hal::peripherals::GPIO5;
 use esp_hal::Async;
-use log::info;
+use log::{error, info};
 use onewire::{ds18b20, Device, DeviceSearch, OneWire, DS18B20};
 use portable_atomic::{AtomicUsize, Ordering};
 
@@ -61,7 +61,12 @@ impl<'a> TankSensor<'a> {
         info!("tank: pcnt high limit ok");
         // Reject pulses shorter than ~12.8 µs (1023 APB cycles @ 80 MHz) to suppress EMI noise
         // on the sensor cable. Real flow pulses are in the millisecond range.
-        pcnt1.set_filter(Some(1023)).unwrap();
+        match pcnt1.set_filter(Some(1023)) {
+            Ok(_) => {}
+            Err(err) => {
+                error!("tank: failed to set pcnt filter: {:?}", err);
+            }
+        }
 
         let ch0 = &pcnt1.channel0;
         ch0.set_edge_signal(flow_sensor.peripheral_input());

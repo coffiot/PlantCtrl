@@ -300,8 +300,8 @@ pub(crate) async fn create_v4(
 
 #[async_trait(?Send)]
 impl<'a> BoardInteraction<'a> for V4<'a> {
-    fn get_tank_sensor(&mut self) -> Result<&mut TankSensor<'a>, FatError> {
-        Ok(&mut self.tank_sensor)
+    fn get_tank_sensor(&mut self) -> &mut TankSensor<'a> {
+        &mut self.tank_sensor
     }
 
     fn get_esp(&mut self) -> &mut Esp<'a> {
