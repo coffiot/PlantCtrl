@@ -368,6 +368,11 @@ impl Esp<'_> {
                 for (i, item) in CONSECUTIVE_WATERING_PLANT.iter().enumerate() {
                     info!("CONSECUTIVE_WATERING_PLANT[{i}] = {item}");
                 }
+                // is executed before main, no other code will alter these values during printing
+                #[allow(static_mut_refs)]
+                for (i, item) in LAST_FERTILIZER_TIMESTAMP.iter().enumerate() {
+                    info!("LAST_FERTILIZER_TIMESTAMP[{i}] = {item}");
+                }
             }
         }
     }
