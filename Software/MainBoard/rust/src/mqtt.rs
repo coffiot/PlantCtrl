@@ -6,8 +6,9 @@ use crate::log::{log, LogMessage};
 use crate::plant_state::PlantState;
 use crate::tank::TankState;
 use crate::{bail, VersionInfo};
-use alloc::string::String;
-use alloc::{format, string::ToString};
+use alloc::format;
+use alloc::string::{String, ToString};
+use alloc::vec::Vec;
 use chrono::DateTime;
 use chrono_tz::Tz;
 use core::sync::atomic::Ordering;
@@ -349,6 +350,16 @@ pub async fn pump_info(
     };
 }
 
+/// Wi-Fi scan result details for MQTT
+#[derive(Serialize, Debug, PartialEq)]
+pub struct WifiScanResult {
+    pub ssid: String,
+    pub bssid: String,
+    pub rssi: i32,
+    pub channel: u8,
+    pub auth_method: String,
+}
+
 #[derive(Serialize, Debug, PartialEq)]
 pub struct Solar {
     pub current_ma: u32,
@@ -405,5 +416,32 @@ pub async fn publish_battery_state(
     };
     let json = serde_json::to_string(&telemetry)?; 
     publish("/battery", &json).await;
+    Ok(())
+}
+
+/// Publish Wi-Fi scan details to MQTT
+pub async fn publish_wifi_scan(
+    board: &mut MutexGuard<'_, CriticalSectionRawMutex, HAL<'static>>,
+) -> FatResult<()> {
+    let mut wifi_details = board.board_hal.get_esp().wifi_scan_details().await?;
+    
+    // Sort by RSSI in descending order (strongest first)
+    wifi_details.sort_by(|a, b| b.rssi.cmp(&a.rssi));
+    
+    // Take only the strongest 10 results
+    let wifi_results: Vec<WifiScanResult> = wifi_details
+        .iter()
+        .take(10)
+        .map(|d| WifiScanResult {
+            ssid: d.ssid.clone(),
+            bssid: d.bssid.clone(),
+            rssi: d.rssi,
+            channel: d.channel,
+            auth_method: d.auth_method.clone(),
+        })
+        .collect();
+
+    let json = serde_json::to_string(&wifi_results)?;
+    publish("/wifi_scan", &json).await;
     Ok(())
 }

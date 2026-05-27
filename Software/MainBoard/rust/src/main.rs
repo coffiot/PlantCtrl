@@ -280,6 +280,7 @@ async fn safe_main(spawner: Spawner) -> FatResult<()> {
             error!("Error publishing battery state {e}");
         });
         let _ = mqtt::publish_mppt_state(&mut board).await;
+        let _ = mqtt::publish_wifi_scan(&mut board).await;
     }
 
     log(
